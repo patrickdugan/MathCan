@@ -215,4 +215,30 @@ theorem totalBudget (c : CompactificationCost) (e s d v : Nat)
   unfold CompactificationCost.total
   omega
 
+/-- If the ordinary cost is expressed as the new cost plus a saving,
+    strict amortized advantage is exactly setup < accumulated savings. -/
+theorem breakEvenSavings (setup n newCost saving : Nat) :
+    setup + n * newCost < n * (newCost + saving) ↔
+    setup < n * saving := by
+  rw [Nat.mul_add]
+  omega
+
+/-- At zero per-query savings there is no strict amortized advantage. -/
+theorem noSavingsNoAdvantage (setup n cost : Nat) :
+    ¬ (setup + n * cost < n * cost) := by
+  omega
+
+/-- The savings criterion remains true when additional queries are served. -/
+theorem savingsMonotone (setup n extra saving : Nat)
+    (h : setup < n * saving) :
+    setup < (n + extra) * saving := by
+  rw [Nat.add_mul]
+  omega
+
+/-- Conservative cost certificates justify an actual strict advantage. -/
+theorem certifiedAdvantage (actual upper baseline : Nat)
+    (h : actual ≤ upper) (h' : upper < baseline) :
+    actual < baseline := by
+  omega
+
 end MathCan.ContractionCertificates
