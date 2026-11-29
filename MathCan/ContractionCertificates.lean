@@ -61,4 +61,42 @@ theorem collapsedObservationCounterexample :
       Q true = Q false ∧ true ≠ false := by
   exact ⟨fun _ => (), id, id, fun _ => rfl, rfl, rfl, rfl, by decide⟩
 
+/-- A finite Boolean state space, represented recursively. -/
+def BooleanState : Nat → Type
+  | 0 => Unit
+  | n + 1 => Bool × BooleanState n
+
+/-- Number of leaves in an explicit enumeration of Boolean states. -/
+def explicitLeaves : Nat → Nat
+  | 0 => 1
+  | n + 1 => explicitLeaves n + explicitLeaves n
+
+theorem explicitLeavesPow (n : Nat) : explicitLeaves n = 2 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [explicitLeaves, ih, Nat.pow_succ, Nat.mul_two]
+
+/-- A decoder that recovers every concrete state forces injectivity. -/
+theorem losslessEncodingInjective {A B : Type}
+    (encode : A → B) (decode : B → A)
+    (roundtrip : ∀ a, decode (encode a) = a)
+    (a b : A) (collision : encode a = encode b) : a = b := by
+  calc
+    a = decode (encode a) := (roundtrip a).symm
+    _ = decode (encode b) := congrArg decode collision
+    _ = b := roundtrip b
+
+/-- Exact quotient dynamics and a lossless decoder recover the concrete
+    fixed point whenever the quotient fixed point is unique. -/
+theorem decodedQuotientFixed {A B : Type}
+    (T : A → A) (U : B → B) (Q : A → B) (D : B → A)
+    (x : A) (y : B)
+    (commutes : ∀ a, Q (T a) = U (Q a))
+    (fixed : T x = x)
+    (unique : ∀ z, U z = z → z = y)
+    (roundtrip : D (Q x) = x) : D y = x := by
+  rw [← quotientUnique T U Q x y commutes fixed unique]
+  exact roundtrip
+
 end MathCan.ContractionCertificates
