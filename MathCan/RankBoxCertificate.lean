@@ -106,10 +106,10 @@ theorem cheapest_challenger_sound
       ∀ a, compliant a → cost a ≤ threshold → benefit a ≤ benefit p := by
   refine ⟨hp.1, hp.2, ?_⟩
   intro a ha hc
-  by_contra h
-  have hbetter : benefit p < benefit a := by omega
-  have hcost := qmin a ha hbetter
-  omega
+  by_cases h : benefit p < benefit a
+  · have hcost := qmin a ha h
+    omega
+  · omega
 
 /-- The rank-only counterexample: equal relative benefit and cost ranks,
     yet crossing the threshold removes the previous optimum. -/
