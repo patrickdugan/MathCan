@@ -322,4 +322,85 @@ theorem prefixSolventFinal (reserve : Int) (xs : List QueryCost)
     0 ≤ reserve + netSavings xs :=
   h xs [] (by simp)
 
+/-- Signed savings of an individual query. -/
+def querySaving (x : QueryCost) : Int :=
+  (x.ordinary : Int) - (x.compact : Int)
+
+/-- Solvency decomposes into the empty prefix and the remaining workload. -/
+theorem prefixSolventCons (r : Int) (x : QueryCost) (xs : List QueryCost) :
+    PrefixSolvent r (x :: xs) ↔
+      0 ≤ r ∧ PrefixSolvent (r + querySaving x) xs := by
+  constructor
+  · intro h
+    constructor
+    · have h0 := h [] (x :: xs) rfl
+      simpa [netSavings] using h0
+    · intro pre suf hs
+      have hfull : x :: xs = (x :: pre) ++ suf :=
+        congrArg (List.cons x) hs
+      have hp := h (x :: pre) suf hfull
+      simp only [netSavings] at hp
+      unfold querySaving
+      omega
+  · rintro ⟨h0, ht⟩ pre suf hs
+    cases pre with
+    | nil => simpa [netSavings] using h0
+    | cons y pre =>
+      change x :: xs = y :: (pre ++ suf) at hs
+      have he := (List.cons.inj hs).1
+      have htail := (List.cons.inj hs).2
+      subst y
+      have hp := ht pre suf htail
+      simp only [netSavings]
+      unfold querySaving at hp
+      omega
+
+theorem prefixSolventNil (r : Int) :
+    PrefixSolvent r [] ↔ 0 ≤ r := by
+  constructor
+  · intro h
+    have h0 := h [] [] rfl
+    simpa [netSavings] using h0
+  · intro hr pre suf hs
+    cases pre with
+    | nil => simpa [netSavings] using hr
+    | cons x pre => simp at hs
+
+/-- Minimum initial compute reserve, including the empty prefix. -/
+def minimumReserve : List QueryCost → Int
+  | [] => 0
+  | x :: xs =>
+    let need := minimumReserve xs - querySaving x
+    if 0 ≤ need then need else 0
+
+/-- The backward recurrence is both necessary and sufficient. -/
+theorem prefixSolventIffMinimum (r : Int) (xs : List QueryCost) :
+    PrefixSolvent r xs ↔ minimumReserve xs ≤ r := by
+  induction xs generalizing r with
+  | nil =>
+    simpa only [minimumReserve] using prefixSolventNil r
+  | cons x xs ih =>
+    rw [prefixSolventCons, ih]
+    simp only [minimumReserve]
+    split <;> omega
+
+theorem minimumReserveSufficient (xs : List QueryCost) :
+    PrefixSolvent (minimumReserve xs) xs :=
+  (prefixSolventIffMinimum _ xs).2 (Int.le_refl _)
+
+theorem minimumReserveNecessary (r : Int) (xs : List QueryCost)
+    (h : PrefixSolvent r xs) : minimumReserve xs ≤ r :=
+  (prefixSolventIffMinimum r xs).1 h
+
+theorem minimumReserveNonnegative (xs : List QueryCost) :
+    0 ≤ minimumReserve xs := by
+  have h := minimumReserveSufficient xs [] xs rfl
+  simpa [netSavings] using h
+
+/-- The terminal balance alone can understate the required reserve. -/
+theorem minimumReserveWorkingCapitalWitness :
+    minimumReserve [⟨1, 4⟩, ⟨6, 1⟩] = 3 ∧
+      netSavings [⟨1, 4⟩, ⟨6, 1⟩] = 2 := by
+  decide
+
 end MathCan.ContractionCertificates
