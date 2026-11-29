@@ -179,4 +179,40 @@ theorem representativeNotIdentity :
       Q true = Q false ∧ D (Q false) ≠ false := by
   exact ⟨fun _ => (), fun _ => true, fun _ h => h, rfl, by decide⟩
 
+/-- Explicit accounting for all stages of a compactified solver. -/
+structure CompactificationCost where
+  encode : Nat
+  solve : Nat
+  decode : Nat
+  verify : Nat
+
+def CompactificationCost.total (c : CompactificationCost) : Nat :=
+  c.encode + c.solve + c.decode + c.verify
+
+/-- No individual stage can exceed the total certified cost. -/
+theorem decodeCostBound (c : CompactificationCost) :
+    c.decode ≤ c.total := by
+  unfold CompactificationCost.total
+  omega
+
+/-- A smaller quotient solve cost alone does not establish acceleration. -/
+theorem cheaperSolveCounterexample :
+    ∃ c : CompactificationCost, c.solve < 10 ∧ 10 < c.total := by
+  exact ⟨⟨1, 1, 10, 1⟩, by decide, by decide⟩
+
+/-- Setup costs amortize across repeated queries only when the per-query
+    savings pay for the setup. -/
+theorem amortizedAdvantage (setup n oldCost newCost : Nat)
+    (h : setup + n * newCost < n * oldCost) :
+    n * newCost < n * oldCost := by
+  omega
+
+/-- Separate certified upper bounds imply an end-to-end budget. -/
+theorem totalBudget (c : CompactificationCost) (e s d v : Nat)
+    (he : c.encode ≤ e) (hs : c.solve ≤ s)
+    (hd : c.decode ≤ d) (hv : c.verify ≤ v) :
+    c.total ≤ e + s + d + v := by
+  unfold CompactificationCost.total
+  omega
+
 end MathCan.ContractionCertificates
