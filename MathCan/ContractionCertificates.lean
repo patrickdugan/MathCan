@@ -174,10 +174,12 @@ theorem factorImpliesFiber {A B : Type} (S : A → Prop) (Q : A → B)
     representative while losing the identity of individual solutions.
     The decoder in this example is supplied as part of the certificate. -/
 theorem representativeNotIdentity :
-    ∃ (Q : Bool → Unit) (D : Unit → Bool),
-      (∀ a : Bool, True → True) ∧
+    ∃ (Q : Bool → Unit) (D : Unit → Bool) (S : Bool → Prop),
+      S true ∧ S false ∧
+      (∀ a, S a → S (D (Q a))) ∧
       Q true = Q false ∧ D (Q false) ≠ false := by
-  exact ⟨fun _ => (), fun _ => true, fun _ h => h, rfl, by decide⟩
+  exact ⟨fun _ => (), fun _ => true, fun _ => True,
+    True.intro, True.intro, fun _ _ => True.intro, rfl, by decide⟩
 
 /-- Explicit accounting for all stages of a compactified solver. -/
 structure CompactificationCost where
@@ -240,5 +242,84 @@ theorem certifiedAdvantage (actual upper baseline : Nat)
     (h : actual ≤ upper) (h' : upper < baseline) :
     actual < baseline := by
   omega
+
+/-- Costs are nonnegative; savings may be negative on a cache miss. -/
+structure QueryCost where
+  ordinary : Nat
+  compact : Nat
+
+def ordinaryTotal : List QueryCost → Int
+  | [] => 0
+  | x :: xs => (x.ordinary : Int) + ordinaryTotal xs
+
+def compactTotal : List QueryCost → Int
+  | [] => 0
+  | x :: xs => (x.compact : Int) + compactTotal xs
+
+def netSavings : List QueryCost → Int
+  | [] => 0
+  | x :: xs => (x.ordinary : Int) - (x.compact : Int) + netSavings xs
+
+theorem netSavings_eq (xs : List QueryCost) :
+    netSavings xs = ordinaryTotal xs - compactTotal xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [netSavings, ordinaryTotal, compactTotal, ih]
+    omega
+
+/-- Exact heterogeneous break-even condition, including negative savings. -/
+theorem heterogeneousBreakEven (setup : Nat) (xs : List QueryCost) :
+    (setup : Int) + compactTotal xs < ordinaryTotal xs ↔
+    (setup : Int) < netSavings xs := by
+  rw [netSavings_eq]
+  omega
+
+theorem netSavingsAppend (xs ys : List QueryCost) :
+    netSavings (xs ++ ys) = netSavings xs + netSavings ys := by
+  induction xs with
+  | nil => simp [netSavings]
+  | cons x xs ih =>
+    simp only [List.cons_append, netSavings, ih]
+    omega
+
+/-- A previously profitable cache remains profitable if future work
+    contributes nonnegative net savings. -/
+theorem extensionPreservesAdvantage (setup : Nat) (xs ys : List QueryCost)
+    (profitable : (setup : Int) < netSavings xs)
+    (nonnegative : 0 ≤ netSavings ys) :
+    (setup : Int) < netSavings (xs ++ ys) := by
+  rw [netSavingsAppend]
+  omega
+
+/-- Setup and retention costs both need to be paid by the signed savings. -/
+theorem cacheAdmission (setup retention : Nat) (xs : List QueryCost) :
+    (setup : Int) + (retention : Int) + compactTotal xs < ordinaryTotal xs ↔
+    (setup : Int) + (retention : Int) < netSavings xs := by
+  rw [netSavings_eq]
+  omega
+
+/-- A cache hit can pay the setup cost and a later miss can erase that gain. -/
+theorem heterogeneousNonmonotone :
+    ∃ xs ys : List QueryCost,
+      1 < netSavings xs ∧ netSavings (xs ++ ys) ≤ 1 := by
+  exact ⟨[⟨5, 2⟩], [⟨1, 5⟩], by decide, by decide⟩
+
+/-- A workload with positive final savings may require working capital. -/
+theorem positiveFinalNegativePrefix :
+    ∃ xs ys : List QueryCost,
+      0 < netSavings (xs ++ ys) ∧ netSavings xs < 0 := by
+  exact ⟨[⟨1, 4⟩], [⟨6, 1⟩], by decide, by decide⟩
+
+/-- Solvency requires the cumulative signed savings to stay within
+    the available reserve at every prefix, including the full workload. -/
+def PrefixSolvent (reserve : Int) (xs : List QueryCost) : Prop :=
+  ∀ pre suf : List QueryCost, xs = pre ++ suf →
+    0 ≤ reserve + netSavings pre
+
+theorem prefixSolventFinal (reserve : Int) (xs : List QueryCost)
+    (h : PrefixSolvent reserve xs) :
+    0 ≤ reserve + netSavings xs :=
+  h xs [] (by simp)
 
 end MathCan.ContractionCertificates
