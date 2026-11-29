@@ -137,4 +137,46 @@ theorem metricResidualScaled (q p d r step : Int)
   apply residualScaled
   omega
 
+/-- A quotient verifier is complete on concrete solutions and sound on
+    decoded accepted states. A concrete solution supplies an accepted code. -/
+theorem certificateRelativeRecovery {A B : Type}
+    (S : A → Prop) (V : B → Prop) (Q : A → B) (D : B → A)
+    (complete : ∀ a, S a → V (Q a))
+    (sound : ∀ b, V b → S (D b))
+    (a : A) (ha : S a) : S (D (Q a)) :=
+  sound (Q a) (complete a ha)
+
+/-- Validity factors through Q exactly when it is constant on its fibers.
+    The constructed verifier uses existential quantification; this theorem
+    makes no claim about its computational cost. -/
+theorem validityFactors {A B : Type} (S : A → Prop) (Q : A → B)
+    (fiber : ∀ a b, Q a = Q b → (S a ↔ S b)) :
+    ∃ V : B → Prop, ∀ a, V (Q a) ↔ S a := by
+  refine ⟨fun y => ∃ b, Q b = y ∧ S b, ?_⟩
+  intro a
+  constructor
+  · rintro ⟨b, h, hb⟩
+    exact (fiber b a h).mp hb
+  · intro ha
+    exact ⟨a, rfl, ha⟩
+
+/-- Conversely, a quotient verifier agreeing with concrete validity
+    rules out collisions between valid and invalid states. -/
+theorem factorImpliesFiber {A B : Type} (S : A → Prop) (Q : A → B)
+    (V : B → Prop) (agree : ∀ a, V (Q a) ↔ S a)
+    (a b : A) (h : Q a = Q b) : S a ↔ S b := by
+  calc
+    S a ↔ V (Q a) := (agree a).symm
+    _ ↔ V (Q b) := by rw [h]
+    _ ↔ S b := agree b
+
+/-- A constant quotient can preserve existence and recover a valid
+    representative while losing the identity of individual solutions.
+    The decoder in this example is supplied as part of the certificate. -/
+theorem representativeNotIdentity :
+    ∃ (Q : Bool → Unit) (D : Unit → Bool),
+      (∀ a : Bool, True → True) ∧
+      Q true = Q false ∧ D (Q false) ≠ false := by
+  exact ⟨fun _ => (), fun _ => true, fun _ h => h, rfl, by decide⟩
+
 end MathCan.ContractionCertificates
