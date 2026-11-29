@@ -99,4 +99,42 @@ theorem decodedQuotientFixed {A B : Type}
   rw [← quotientUnique T U Q x y commutes fixed unique]
   exact roundtrip
 
+/-- A decoder exists on the image of the solution set when a given
+    decoder is correct on that set. This yields solution-relative injectivity. -/
+theorem solutionRelativeInjective {A B : Type}
+    (S : A → Prop) (Q : A → B) (D : B → A)
+    (correct : ∀ a, S a → D (Q a) = a)
+    (a b : A) (ha : S a) (hb : S b)
+    (collision : Q a = Q b) : a = b := by
+  calc
+    a = D (Q a) := (correct a ha).symm
+    _ = D (Q b) := congrArg D collision
+    _ = b := correct b hb
+
+/-- Solution validity can descend to the quotient even when state
+    identity is lost, provided validity is constant on each fiber. -/
+theorem validityTransport {A B : Type}
+    (S : A → Prop) (Q : A → B)
+    (fiber : ∀ a b, Q a = Q b → (S a ↔ S b))
+    (a b : A) (h : Q a = Q b) (ha : S a) : S b :=
+  (fiber a b h).mp ha
+
+/-- A sufficient certificate for lifting a quotient solution. -/
+theorem certifiedLift {A B : Type}
+    (S : A → Prop) (V : B → Prop) (Q : A → B) (D : B → A)
+    (sound : ∀ a, V (Q a) → S a)
+    (y : B) (hy : V y) (roundtrip : Q (D y) = y) : S (D y) := by
+  apply sound
+  rw [roundtrip]
+  exact hy
+
+/-- The discrete-time metric argument, separated from any particular metric
+    library: scaled triangle and contraction premises imply a residual bound. -/
+theorem metricResidualScaled (q p d r step : Int)
+    (triangle : q * d ≤ q * r + step)
+    (contract : step ≤ p * d) :
+    (q - p) * d ≤ q * r := by
+  apply residualScaled
+  omega
+
 end MathCan.ContractionCertificates
