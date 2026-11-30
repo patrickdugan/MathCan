@@ -1,0 +1,18 @@
+{
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "algorithm": "SLH-DSA-SHA2-128s",
+  "n": 4,
+  "q": 3,
+  "f": 1,
+  "certificate_signature_bytes": 23568,
+  "sign_ms_total": 905.977,
+  "verify_ms_total": 17.789,
+  "results": {
+    "valid": true,
+    "wrong_outcome_rejected": true,
+    "mutation_rejected": true,
+    "insufficient_quorum_rejected": true,
+    "timeout_refund_accepted": true
+  },
+  "scope": "CLI wall clock, synthetic keys, ideal covenant; no consensus or deployment"
+}
