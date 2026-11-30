@@ -1,0 +1,215 @@
+{
+  "id": "LTS-GYM-03-navigation",
+  "whole_library_size": 51,
+  "atom_library_size": 8,
+  "atoms": [
+    {
+      "c": [
+        "1",
+        "-1"
+      ],
+      "training_support": 140
+    },
+    {
+      "c": [
+        "1",
+        "1"
+      ],
+      "training_support": 84
+    },
+    {
+      "c": [
+        "1",
+        "1",
+        "1"
+      ],
+      "training_support": 57
+    },
+    {
+      "c": [
+        "1",
+        "0",
+        "1"
+      ],
+      "training_support": 40
+    },
+    {
+      "c": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "-7"
+      ],
+      "training_support": 17
+    },
+    {
+      "c": [
+        "1",
+        "0",
+        "-2"
+      ],
+      "training_support": 15
+    },
+    {
+      "c": [
+        "1",
+        "0",
+        "-3"
+      ],
+      "training_support": 15
+    },
+    {
+      "c": [
+        "1",
+        "0",
+        "-5"
+      ],
+      "training_support": 12
+    }
+  ],
+  "splits": {
+    "dev": {
+      "n": 50,
+      "whole_signature_overlap": 0,
+      "policies": {
+        "every": {
+          "success": 50,
+          "mean_terms": 15.92,
+          "mean_verifier_calls": 3.98,
+          "candidate_library_trials": 0,
+          "cpu_seconds": 0.0495,
+          "solved_by": {
+            "bm": 50
+          },
+          "rejected_by": {
+            "bm": 149
+          }
+        },
+        "overdetermined": {
+          "success": 50,
+          "mean_terms": 19.2,
+          "mean_verifier_calls": 1,
+          "candidate_library_trials": 0,
+          "cpu_seconds": 0.0591,
+          "solved_by": {
+            "bm": 50
+          },
+          "rejected_by": {}
+        },
+        "whole": {
+          "success": 50,
+          "mean_terms": 19.2,
+          "mean_verifier_calls": 1,
+          "candidate_library_trials": 8598,
+          "cpu_seconds": 0.7377,
+          "solved_by": {
+            "bm": 50
+          },
+          "rejected_by": {}
+        },
+        "composed": {
+          "success": 50,
+          "mean_terms": 29.12,
+          "mean_verifier_calls": 4.32,
+          "candidate_library_trials": 17603,
+          "cpu_seconds": 5.0547,
+          "solved_by": {
+            "composed": 37,
+            "bm_fallback": 13
+          },
+          "rejected_by": {
+            "composed": 166
+          }
+        },
+        "gated": {
+          "success": 50,
+          "mean_terms": 16.96,
+          "mean_verifier_calls": 1.02,
+          "candidate_library_trials": 7346,
+          "cpu_seconds": 0.6763,
+          "solved_by": {
+            "composed": 28,
+            "bm": 22
+          },
+          "rejected_by": {
+            "composed": 1
+          }
+        }
+      }
+    },
+    "test": {
+      "n": 120,
+      "whole_signature_overlap": 0,
+      "policies": {
+        "every": {
+          "success": 120,
+          "mean_terms": 14.5,
+          "mean_verifier_calls": 3.625,
+          "candidate_library_trials": 0,
+          "cpu_seconds": 0.1259,
+          "solved_by": {
+            "bm": 120
+          },
+          "rejected_by": {
+            "bm": 315
+          }
+        },
+        "overdetermined": {
+          "success": 120,
+          "mean_terms": 18.133333333333333,
+          "mean_verifier_calls": 1,
+          "candidate_library_trials": 0,
+          "cpu_seconds": 0.1598,
+          "solved_by": {
+            "bm": 120
+          },
+          "rejected_by": {}
+        },
+        "whole": {
+          "success": 120,
+          "mean_terms": 26.833333333333332,
+          "mean_verifier_calls": 3.3333333333333335,
+          "candidate_library_trials": 32444,
+          "cpu_seconds": 6.0371,
+          "solved_by": {
+            "bm": 101,
+            "bm_fallback": 19
+          },
+          "rejected_by": {
+            "whole": 280
+          }
+        },
+        "composed": {
+          "success": 120,
+          "mean_terms": 22.366666666666667,
+          "mean_verifier_calls": 3.05,
+          "candidate_library_trials": 31023,
+          "cpu_seconds": 9.6273,
+          "solved_by": {
+            "composed": 98,
+            "bm_fallback": 22
+          },
+          "rejected_by": {
+            "composed": 246
+          }
+        },
+        "gated": {
+          "success": 120,
+          "mean_terms": 14.9,
+          "mean_verifier_calls": 1,
+          "candidate_library_trials": 16453,
+          "cpu_seconds": 1.9753,
+          "solved_by": {
+            "composed": 97,
+            "bm": 23
+          },
+          "rejected_by": {}
+        }
+      }
+    }
+  },
+  "actual_pocket_goblin": false,
+  "lean_compiled": false,
+  "gated_status": "exploratory after inspection of fresh test; requires new confirmation"
+}
