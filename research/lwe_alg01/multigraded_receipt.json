@@ -1,0 +1,505 @@
+{
+  "field": 17,
+  "roots": [
+    2,
+    8,
+    9,
+    15
+  ],
+  "scope": "abstract polynomial contraction only",
+  "scalingChecks": 3152,
+  "cases": [
+    {
+      "support": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 0,
+      "dimension": 16,
+      "single_rank": 11,
+      "orbit_rank": 11
+    },
+    {
+      "support": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 1,
+      "dimension": 16,
+      "single_rank": 11,
+      "orbit_rank": 11
+    },
+    {
+      "support": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 2,
+      "dimension": 16,
+      "single_rank": 11,
+      "orbit_rank": 11
+    },
+    {
+      "support": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 3,
+      "dimension": 16,
+      "single_rank": 8,
+      "orbit_rank": 8
+    },
+    {
+      "support": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 0,
+      "dimension": 16,
+      "single_rank": 5,
+      "orbit_rank": 5
+    },
+    {
+      "support": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 1,
+      "dimension": 16,
+      "single_rank": 5,
+      "orbit_rank": 5
+    },
+    {
+      "support": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 2,
+      "dimension": 16,
+      "single_rank": 5,
+      "orbit_rank": 5
+    },
+    {
+      "support": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 3,
+      "dimension": 16,
+      "single_rank": 2,
+      "orbit_rank": 2
+    },
+    {
+      "support": [
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 0,
+      "dimension": 36,
+      "single_rank": 31,
+      "orbit_rank": 31
+    },
+    {
+      "support": [
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 1,
+      "dimension": 36,
+      "single_rank": 31,
+      "orbit_rank": 31
+    },
+    {
+      "support": [
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 2,
+      "dimension": 36,
+      "single_rank": 31,
+      "orbit_rank": 31
+    },
+    {
+      "support": [
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 3,
+      "dimension": 36,
+      "single_rank": 24,
+      "orbit_rank": 24
+    },
+    {
+      "support": [
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 0,
+      "dimension": 36,
+      "single_rank": 23,
+      "orbit_rank": 23
+    },
+    {
+      "support": [
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 1,
+      "dimension": 36,
+      "single_rank": 23,
+      "orbit_rank": 23
+    },
+    {
+      "support": [
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 2,
+      "dimension": 36,
+      "single_rank": 23,
+      "orbit_rank": 23
+    },
+    {
+      "support": [
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 3,
+      "dimension": 36,
+      "single_rank": 12,
+      "orbit_rank": 12
+    },
+    {
+      "support": [
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 0,
+      "dimension": 8,
+      "single_rank": 4,
+      "orbit_rank": 4
+    },
+    {
+      "support": [
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 1,
+      "dimension": 8,
+      "single_rank": 4,
+      "orbit_rank": 4
+    },
+    {
+      "support": [
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 2,
+      "dimension": 8,
+      "single_rank": 4,
+      "orbit_rank": 4
+    },
+    {
+      "support": [
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 3,
+      "dimension": 8,
+      "single_rank": 2,
+      "orbit_rank": 2
+    },
+    {
+      "support": [
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 0,
+      "dimension": 24,
+      "single_rank": 13,
+      "orbit_rank": 16
+    },
+    {
+      "support": [
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 1,
+      "dimension": 24,
+      "single_rank": 13,
+      "orbit_rank": 16
+    },
+    {
+      "support": [
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 2,
+      "dimension": 24,
+      "single_rank": 13,
+      "orbit_rank": 16
+    },
+    {
+      "support": [
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "r": 2,
+      "coefficient_case": 3,
+      "dimension": 24,
+      "single_rank": 9,
+      "orbit_rank": 9
+    },
+    {
+      "support": [
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 0,
+      "dimension": 48,
+      "single_rank": 18,
+      "orbit_rank": 24
+    },
+    {
+      "support": [
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 1,
+      "dimension": 48,
+      "single_rank": 18,
+      "orbit_rank": 24
+    },
+    {
+      "support": [
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 2,
+      "dimension": 48,
+      "single_rank": 18,
+      "orbit_rank": 24
+    },
+    {
+      "support": [
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "r": 3,
+      "coefficient_case": 3,
+      "dimension": 48,
+      "single_rank": 11,
+      "orbit_rank": 11
+    }
+  ]
+}
