@@ -1,0 +1,99 @@
+name: PQR signer and proof follow-up
+on:
+  pull_request:
+    paths:
+      - 'research/pq_resilience/followup/**'
+      - '.github/workflows/pqr-followup.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  persistence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: cd research/pq_resilience/followup && python -m unittest -v
+  reference-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SHRINCS/shrincs-bip
+          ref: fdf8a5be0dcc5e19806b4b4b04a1a0e4b212ebd6
+          path: _shrincs_ref
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Benchmark exact draft implementation
+        run: |
+          set -euo pipefail
+          python research/pq_resilience/followup/bench_shrincs.py --source _shrincs_ref/impl/shrincs.py | tee shrincs_reference_receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shrincs-reference-receipt
+          path: shrincs_reference_receipt.json
+  native-older-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: BlockstreamResearch/shrincs-cpp
+          ref: 7643d9530c568f8671b21b9502e51bd9722b2e8d
+          path: _shrincs_cpp
+          persist-credentials: false
+      - name: Build and run older-profile native benchmark
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev build-essential
+          make -C _shrincs_cpp benchmark OPENSSL_PREFIX=/usr | tee shrincs_cpp_receipt.txt
+          if grep -q 'Error!' shrincs_cpp_receipt.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shrincs-older-native-receipt
+          path: shrincs_cpp_receipt.txt
+  audit-pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: microsoft/Nova
+          ref: 01b1e2d662a847ed7029770ecbaf6687398899dd
+          path: _proof_pins/microsoft--Nova
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Plonky3/Plonky3
+          ref: 0d803737b681774186cd283b1fd2d8e493655c82
+          path: _proof_pins/Plonky3--Plonky3
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: risc0/risc0
+          ref: 83ce70900394ccbbde0c50796f5da1bcb01dd850
+          path: _proof_pins/risc0--risc0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python research/pq_resilience/followup/replay_proof_pins.py --root _proof_pins > proof_pin_receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-pin-receipt
+          path: proof_pin_receipt.json
