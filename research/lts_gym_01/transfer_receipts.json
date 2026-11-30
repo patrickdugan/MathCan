@@ -1,0 +1,341 @@
+{
+  "transfer": {
+    "id": "LTS-GYM-02",
+    "tasks": 250,
+    "splits": {
+      "train": {
+        "families": [
+          "poly",
+          "geom",
+          "affine",
+          "weighted_geom"
+        ],
+        "n": 120,
+        "fixed64": {
+          "success": 120,
+          "n": 120,
+          "mean_terms": 64
+        },
+        "stable2": {
+          "success": 120,
+          "n": 120,
+          "mean_terms": 18.4
+        },
+        "oracle_lower_bound": {
+          "success": 120,
+          "n": 120,
+          "mean_terms": 14.4
+        },
+        "max_minimal_order": 16
+      },
+      "dev": {
+        "families": [
+          "two_geom",
+          "poly_geom"
+        ],
+        "n": 50,
+        "fixed64": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 64
+        },
+        "stable2": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 19.92
+        },
+        "oracle_lower_bound": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 15.92
+        },
+        "max_minimal_order": 12
+      },
+      "test": {
+        "families": [
+          "phase_mixed_affine",
+          "phase_mixed_weighted"
+        ],
+        "n": 80,
+        "fixed64": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 64
+        },
+        "stable2": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 28.9
+        },
+        "oracle_lower_bound": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9
+        },
+        "max_minimal_order": 20
+      }
+    },
+    "certificate_checks": 4000,
+    "wrong_coefficient_mutations_rejected": 250,
+    "lean_compiled": false,
+    "llm_rollouts": 0,
+    "dataset_sha256": "a5ef59d6a0499d5764d25f6af58f36276399384c32599a81e1435b42fe542d73"
+  },
+  "controller": {
+    "id": "LTS-GYM-02-controller",
+    "architecture": "GRUCell(6,16)+Linear(16,1)",
+    "parameters": 1169,
+    "seeds": [
+      {
+        "seed": 0,
+        "threshold": 0.5,
+        "train_loss": 0.053989,
+        "dev": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 16.16
+        },
+        "test": {
+          "success": 79,
+          "n": 80,
+          "mean_terms": 24.85
+        },
+        "test_verify_retry_posthoc": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9,
+          "mean_verifier_calls": 1.0125
+        }
+      },
+      {
+        "seed": 1,
+        "threshold": 0.5,
+        "train_loss": 0.058186,
+        "dev": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 16.24
+        },
+        "test": {
+          "success": 79,
+          "n": 80,
+          "mean_terms": 24.85
+        },
+        "test_verify_retry_posthoc": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9,
+          "mean_verifier_calls": 1.0125
+        }
+      },
+      {
+        "seed": 2,
+        "threshold": 0.5,
+        "train_loss": 0.053591,
+        "dev": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 16.16
+        },
+        "test": {
+          "success": 79,
+          "n": 80,
+          "mean_terms": 24.85
+        },
+        "test_verify_retry_posthoc": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9,
+          "mean_verifier_calls": 1.0125
+        }
+      },
+      {
+        "seed": 3,
+        "threshold": 0.5,
+        "train_loss": 0.053709,
+        "dev": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 16.24
+        },
+        "test": {
+          "success": 79,
+          "n": 80,
+          "mean_terms": 24.85
+        },
+        "test_verify_retry_posthoc": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9,
+          "mean_verifier_calls": 1.0125
+        }
+      },
+      {
+        "seed": 4,
+        "threshold": 0.5,
+        "train_loss": 0.057547,
+        "dev": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 16.16
+        },
+        "test": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 25.05
+        },
+        "test_verify_retry_posthoc": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 25.05,
+          "mean_verifier_calls": 1
+        }
+      },
+      {
+        "seed": 5,
+        "threshold": 0.5,
+        "train_loss": 0.055837,
+        "dev": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 16.16
+        },
+        "test": {
+          "success": 79,
+          "n": 80,
+          "mean_terms": 24.85
+        },
+        "test_verify_retry_posthoc": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9,
+          "mean_verifier_calls": 1.0125
+        }
+      },
+      {
+        "seed": 6,
+        "threshold": 0.5,
+        "train_loss": 0.050267,
+        "dev": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 16
+        },
+        "test": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9
+        },
+        "test_verify_retry_posthoc": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9,
+          "mean_verifier_calls": 1
+        }
+      },
+      {
+        "seed": 7,
+        "threshold": 0.5,
+        "train_loss": 0.050011,
+        "dev": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 16.08
+        },
+        "test": {
+          "success": 79,
+          "n": 80,
+          "mean_terms": 24.85
+        },
+        "test_verify_retry_posthoc": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9,
+          "mean_verifier_calls": 1.0125
+        }
+      }
+    ],
+    "mean_test_success": 79.25,
+    "mean_test_terms": 24.88125,
+    "posthoc_retry_mean_success": 80,
+    "posthoc_retry_mean_terms": 24.91875,
+    "posthoc_retry_mean_verifier_calls": 1.009375,
+    "baselines": {
+      "dev": {
+        "overdetermined": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 19.2
+        },
+        "stable2": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 19.92
+        },
+        "fixed64": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 64
+        },
+        "oracle_lower_bound": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 15.92
+        },
+        "verify_every_stage": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 15.92,
+          "mean_verifier_calls": 3.98
+        },
+        "overdetermined_verify_retry": {
+          "success": 50,
+          "n": 50,
+          "mean_terms": 19.2,
+          "mean_verifier_calls": 1
+        }
+      },
+      "test": {
+        "overdetermined": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 27.4
+        },
+        "stable2": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 28.9
+        },
+        "fixed64": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 64
+        },
+        "oracle_lower_bound": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9
+        },
+        "verify_every_stage": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 24.9,
+          "mean_verifier_calls": 6.225
+        },
+        "overdetermined_verify_retry": {
+          "success": 80,
+          "n": 80,
+          "mean_terms": 27.4,
+          "mean_verifier_calls": 1
+        }
+      }
+    },
+    "elapsed_seconds": 3.29,
+    "torch_version": "2.10.0+cpu",
+    "device": "cpu",
+    "actual_DataGoblin_TRM": false,
+    "actual_LDT": false,
+    "lean_compiled": false,
+    "llm_rollouts": 0
+  }
+}
