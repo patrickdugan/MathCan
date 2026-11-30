@@ -1,0 +1,35 @@
+{
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "reps": 5,
+  "scope": "CLI wall time including process startup; synthetic keys only",
+  "results": {
+    "ML-DSA-44": {
+      "bytes": 2420,
+      "keygen_ms": 7.247,
+      "sign_median_ms": 6.733,
+      "verify_median_ms": 4.927,
+      "mutated_message_rejected": true
+    },
+    "SLH-DSA-SHA2-128s": {
+      "bytes": 7856,
+      "keygen_ms": 45.234,
+      "sign_median_ms": 294.778,
+      "verify_median_ms": 5.701,
+      "mutated_message_rejected": true
+    },
+    "SLH-DSA-SHA2-192s": {
+      "bytes": 16224,
+      "keygen_ms": 69.783,
+      "sign_median_ms": 588.815,
+      "verify_median_ms": 6.594,
+      "mutated_message_rejected": true
+    },
+    "SLH-DSA-SHA2-256s": {
+      "bytes": 29792,
+      "keygen_ms": 41.674,
+      "sign_median_ms": 535.925,
+      "verify_median_ms": 6.196,
+      "mutated_message_rejected": true
+    }
+  }
+}
