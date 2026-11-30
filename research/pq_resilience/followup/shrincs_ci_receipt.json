@@ -1,0 +1,161 @@
+{
+  "commit": "fdf8a5be0dcc5e19806b4b4b04a1a0e4b212ebd6",
+  "blob": "4081dcd0114617f4d8ce3857dbb37067fa1adff9",
+  "python": "3.13.18",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "rows": [
+    {
+      "shape": 0,
+      "depth": 4,
+      "slot": 0,
+      "mode": "primary",
+      "keygen_ms": 751.415,
+      "reserve_ms": 1.313,
+      "sign_ms": 5.969,
+      "verify_ms": 0.639,
+      "bytes": 548
+    },
+    {
+      "shape": 0,
+      "depth": 4,
+      "slot": 1,
+      "mode": "primary",
+      "keygen_ms": 751.415,
+      "reserve_ms": 2.352,
+      "sign_ms": 6.005,
+      "verify_ms": 0.626,
+      "bytes": 564
+    },
+    {
+      "shape": 0,
+      "depth": 4,
+      "slot": 2,
+      "mode": "primary",
+      "keygen_ms": 751.415,
+      "reserve_ms": 1.35,
+      "sign_ms": 6.145,
+      "verify_ms": 0.634,
+      "bytes": 580
+    },
+    {
+      "shape": 0,
+      "depth": 4,
+      "slot": 3,
+      "mode": "primary",
+      "keygen_ms": 751.415,
+      "reserve_ms": 1.391,
+      "sign_ms": 5.819,
+      "verify_ms": 0.63,
+      "bytes": 596
+    },
+    {
+      "shape": 0,
+      "depth": 4,
+      "slot": 4,
+      "mode": "primary",
+      "keygen_ms": 751.415,
+      "reserve_ms": 1.374,
+      "sign_ms": 6.545,
+      "verify_ms": 0.632,
+      "bytes": 596
+    },
+    {
+      "shape": 0,
+      "depth": 4,
+      "slot": null,
+      "mode": "exhausted",
+      "keygen_ms": 751.415,
+      "wrapper_sign_and_self_verify_ms": 4458.002,
+      "verify_ms": 4.01,
+      "bytes": 5777
+    },
+    {
+      "shape": 0,
+      "depth": 4,
+      "slot": null,
+      "mode": "missing",
+      "keygen_ms": 751.415,
+      "wrapper_sign_and_self_verify_ms": 4470.97,
+      "verify_ms": 4.217,
+      "bytes": 5777
+    },
+    {
+      "shape": 1,
+      "depth": 2,
+      "slot": 0,
+      "mode": "primary",
+      "keygen_ms": 753.482,
+      "reserve_ms": 1.272,
+      "sign_ms": 4.85,
+      "verify_ms": 0.62,
+      "bytes": 564
+    },
+    {
+      "shape": 1,
+      "depth": 2,
+      "slot": 1,
+      "mode": "primary",
+      "keygen_ms": 753.482,
+      "reserve_ms": 1.356,
+      "sign_ms": 5.146,
+      "verify_ms": 0.615,
+      "bytes": 564
+    },
+    {
+      "shape": 1,
+      "depth": 2,
+      "slot": 2,
+      "mode": "primary",
+      "keygen_ms": 753.482,
+      "reserve_ms": 1.284,
+      "sign_ms": 5.609,
+      "verify_ms": 0.637,
+      "bytes": 564
+    },
+    {
+      "shape": 1,
+      "depth": 2,
+      "slot": 3,
+      "mode": "primary",
+      "keygen_ms": 753.482,
+      "reserve_ms": 1.308,
+      "sign_ms": 5.131,
+      "verify_ms": 0.628,
+      "bytes": 564
+    },
+    {
+      "shape": 1,
+      "depth": 2,
+      "slot": null,
+      "mode": "exhausted",
+      "keygen_ms": 753.482,
+      "wrapper_sign_and_self_verify_ms": 4343.62,
+      "verify_ms": 4.225,
+      "bytes": 5777
+    },
+    {
+      "shape": 1,
+      "depth": 2,
+      "slot": null,
+      "mode": "missing",
+      "keygen_ms": 753.482,
+      "wrapper_sign_and_self_verify_ms": 4309.337,
+      "verify_ms": 4.081,
+      "bytes": 5777
+    }
+  ],
+  "scope": "unoptimized Python reference, synthetic keys, one sample per slot; fallback wrapper includes self-verification",
+  "ci": {
+    "run_id": 46461299909,
+    "job_id": 141997952985,
+    "artifact_id": 15398603039,
+    "head": "fd33fad13894fb47fb7445ba841502fc31f5feeb",
+    "native_older_profile": {
+      "job_id": 141997953038,
+      "stateful_sign_ms": 73.9301,
+      "stateful_verify_ms": 0.184504,
+      "stateless_sign_ms": 679.23,
+      "stateless_verify_ms": 0.760247
+    }
+  }
+}
