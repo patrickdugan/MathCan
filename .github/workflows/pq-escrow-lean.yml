@@ -1,0 +1,17 @@
+name: PQ escrow Lean proof
+on:
+  pull_request:
+    paths: ['MathCan/PQEscrow.lean', '.github/workflows/pq-escrow-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - run: lake env lean MathCan/PQEscrow.lean
