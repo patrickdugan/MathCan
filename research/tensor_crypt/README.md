@@ -61,3 +61,8 @@ Every candidate report must include: threat model, allowed interface, instance d
 ## Open blockers
 
 No Lean file yet; local kernel verification and proof dependency audit remain open. No actual masked tensor construction, obfuscation experiment, average-case reduction, or unrestricted classical/quantum lower bound. Formalize theorem A and D first; then extend beyond matrix gauge controls.
+
+## Continuation results
+
+- [TC-02 / TC-03: tensor orbit and pencil hierarchy](TENSOR_LOCAL.md).
+- [TC-04: global-mask commutants and exact posterior ambiguity](BATCH_COMMUTANT.md).
