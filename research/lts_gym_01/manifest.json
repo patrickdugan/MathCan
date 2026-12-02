@@ -1,0 +1,52 @@
+{
+  "id": "LTS-GYM-01",
+  "date": "2026-11-30",
+  "status": "finite_pilot_passed_lean_pending",
+  "source_repo": "https://github.com/lefttosolve2/open-math-agents",
+  "source_license": "Apache-2.0 for Lean files; OEIS source text CC BY-SA 4.0",
+  "reference_policy": "public solved, retrospective, reference proof unavailable to solving agents; split by mathematical family; prospective set not yet frozen",
+  "seeds": [
+    {
+      "id": "oeis-a322108",
+      "oeis": "https://oeis.org/A322108",
+      "sequence_author": "Drew Edgette",
+      "conjecture_author": "Colin Barker",
+      "shortening_pr": 66184,
+      "merge_commit": "723d17e0c1b62d7d4de9e6691b0150566ec09b1d",
+      "statement_blob": "200d83045ea17c3cbc7a55e27c732e1f17a442ff",
+      "proof_blob": "b7753c62dddd96d0f4314b8554fcc1c684fe3676",
+      "reported_reference_chars": 1632,
+      "reported_shorter_chars": 781,
+      "split": "retrospective",
+      "family": "periodic-polynomial"
+    },
+    {
+      "id": "oeis-a262147",
+      "oeis": "https://oeis.org/A262147",
+      "sequence_author": "Bradley Klee",
+      "conjecture_author": "Colin Barker",
+      "shortening_pr": 66182,
+      "merge_commit": "1e7914a9e3755810ea1aba0aa60d32a7894e051c",
+      "statement_blob": "291f18008042286223df223fe642976fb7d4fe0b",
+      "proof_blob": "82a1b5d5f73f08b8af8263622e3618cb18df8903",
+      "reported_reference_chars": 867,
+      "reported_shorter_chars": 246,
+      "split": "retrospective",
+      "family": "periodic-affine"
+    }
+  ],
+  "receipt": {
+    "id": "LTS-GYM-01",
+    "status": "finite_checks_passed",
+    "spiral_iterations": 256,
+    "spiral_geometry_segments": 32896,
+    "flowsnake_blocks": 128,
+    "flowsnake_closed_terms": 768,
+    "flowsnake_recurrence_checks": 756,
+    "omitted_spiral_correction_detected": 192,
+    "wrong_flowsnake_coefficient_detected": 756,
+    "lean_compiled": false,
+    "model_rollouts": 0,
+    "novelty_claim": false
+  }
+}
