@@ -1,0 +1,4446 @@
+{
+  "schema": "NPC-05E-v1",
+  "config": {
+    "trainRoots": 240,
+    "testRootsPerFamily": 120,
+    "queriesPerRoot": 36,
+    "horizon": 3,
+    "trainRootStart": 10000,
+    "testRootStart": 50000,
+    "trainFamilies": [
+      "iid",
+      "cluster",
+      "alternate"
+    ],
+    "testFamilies": [
+      "iid",
+      "cluster",
+      "alternate",
+      "shift"
+    ],
+    "featureCells": 56,
+    "trainingLabels": 31680,
+    "prior": 0.5493686868686869
+  },
+  "exhaustiveChecks": 80,
+  "groups": {
+    "iid": {
+      "n": 120,
+      "offline": 8717,
+      "values": {
+        "greedy": 6035,
+        "recency": 4677,
+        "frequency": 4892,
+        "learned": 5803
+      },
+      "negative": {
+        "greedy": 0,
+        "recency": 16,
+        "frequency": 17,
+        "learned": 9
+      },
+      "learnedWins": 47,
+      "learnedLosses": 60,
+      "brier": {
+        "recency": 5585.921785476113,
+        "frequency": 5218.01644246707,
+        "learned": 4259.299015297506
+      },
+      "predN": 15840
+    },
+    "cluster": {
+      "n": 120,
+      "offline": 15663,
+      "values": {
+        "greedy": 12715,
+        "recency": 14047,
+        "frequency": 12257,
+        "learned": 13381
+      },
+      "negative": {
+        "greedy": 0,
+        "recency": 2,
+        "frequency": 6,
+        "learned": 6
+      },
+      "learnedWins": 81,
+      "learnedLosses": 33,
+      "brier": {
+        "recency": 2899.1851179024716,
+        "frequency": 4143.7528706341955,
+        "learned": 3018.7803627516737
+      },
+      "predN": 15840
+    },
+    "alternate": {
+      "n": 120,
+      "offline": 7004,
+      "values": {
+        "greedy": 5021,
+        "recency": 2957,
+        "frequency": 4291,
+        "learned": 5188
+      },
+      "negative": {
+        "greedy": 0,
+        "recency": 19,
+        "frequency": 15,
+        "learned": 9
+      },
+      "learnedWins": 55,
+      "learnedLosses": 48,
+      "brier": {
+        "recency": 6778.629649843524,
+        "frequency": 4865.690581455722,
+        "learned": 2375.8269108018267
+      },
+      "predN": 15840
+    },
+    "shift": {
+      "n": 120,
+      "offline": 11970,
+      "values": {
+        "greedy": 7684,
+        "recency": 10234,
+        "frequency": 10325,
+        "learned": 9950
+      },
+      "negative": {
+        "greedy": 0,
+        "recency": 9,
+        "frequency": 4,
+        "learned": 6
+      },
+      "learnedWins": 75,
+      "learnedLosses": 16,
+      "brier": {
+        "recency": 2735.158865816375,
+        "frequency": 2829.260709620508,
+        "learned": 3030.8494920290914
+      },
+      "predN": 15840
+    }
+  },
+  "rows": [
+    {
+      "root": 50000,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50001,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50002,
+      "family": "iid",
+      "offline": 72,
+      "greedy": 44,
+      "recency": 55,
+      "frequency": 54,
+      "learned": 46
+    },
+    {
+      "root": 50003,
+      "family": "iid",
+      "offline": 14,
+      "greedy": 2,
+      "recency": -2,
+      "frequency": -5,
+      "learned": 4
+    },
+    {
+      "root": 50004,
+      "family": "iid",
+      "offline": 46,
+      "greedy": 36,
+      "recency": 26,
+      "frequency": 25,
+      "learned": 22
+    },
+    {
+      "root": 50005,
+      "family": "iid",
+      "offline": 58,
+      "greedy": 30,
+      "recency": 17,
+      "frequency": 30,
+      "learned": 27
+    },
+    {
+      "root": 50006,
+      "family": "iid",
+      "offline": 53,
+      "greedy": 36,
+      "recency": 37,
+      "frequency": 32,
+      "learned": 43
+    },
+    {
+      "root": 50007,
+      "family": "iid",
+      "offline": 131,
+      "greedy": 69,
+      "recency": 117,
+      "frequency": 116,
+      "learned": 110
+    },
+    {
+      "root": 50008,
+      "family": "iid",
+      "offline": 96,
+      "greedy": 60,
+      "recency": 64,
+      "frequency": -10,
+      "learned": 66
+    },
+    {
+      "root": 50009,
+      "family": "iid",
+      "offline": 81,
+      "greedy": 25,
+      "recency": 49,
+      "frequency": 50,
+      "learned": 55
+    },
+    {
+      "root": 50010,
+      "family": "iid",
+      "offline": 53,
+      "greedy": 26,
+      "recency": 36,
+      "frequency": 26,
+      "learned": -12
+    },
+    {
+      "root": 50011,
+      "family": "iid",
+      "offline": 60,
+      "greedy": 12,
+      "recency": 7,
+      "frequency": 3,
+      "learned": 0
+    },
+    {
+      "root": 50012,
+      "family": "iid",
+      "offline": 73,
+      "greedy": 69,
+      "recency": 51,
+      "frequency": -14,
+      "learned": 60
+    },
+    {
+      "root": 50013,
+      "family": "iid",
+      "offline": 127,
+      "greedy": 100,
+      "recency": 82,
+      "frequency": 120,
+      "learned": 102
+    },
+    {
+      "root": 50014,
+      "family": "iid",
+      "offline": 60,
+      "greedy": 49,
+      "recency": 47,
+      "frequency": 35,
+      "learned": 49
+    },
+    {
+      "root": 50015,
+      "family": "iid",
+      "offline": 79,
+      "greedy": 63,
+      "recency": 28,
+      "frequency": 32,
+      "learned": 60
+    },
+    {
+      "root": 50016,
+      "family": "iid",
+      "offline": 74,
+      "greedy": 53,
+      "recency": 41,
+      "frequency": 46,
+      "learned": 43
+    },
+    {
+      "root": 50017,
+      "family": "iid",
+      "offline": 89,
+      "greedy": 76,
+      "recency": 42,
+      "frequency": 53,
+      "learned": 70
+    },
+    {
+      "root": 50018,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50019,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50020,
+      "family": "iid",
+      "offline": 111,
+      "greedy": 83,
+      "recency": 95,
+      "frequency": 70,
+      "learned": 78
+    },
+    {
+      "root": 50021,
+      "family": "iid",
+      "offline": 84,
+      "greedy": 11,
+      "recency": 57,
+      "frequency": -2,
+      "learned": 47
+    },
+    {
+      "root": 50022,
+      "family": "iid",
+      "offline": 69,
+      "greedy": 59,
+      "recency": 37,
+      "frequency": 35,
+      "learned": 49
+    },
+    {
+      "root": 50023,
+      "family": "iid",
+      "offline": 102,
+      "greedy": 67,
+      "recency": 57,
+      "frequency": 84,
+      "learned": 81
+    },
+    {
+      "root": 50024,
+      "family": "iid",
+      "offline": 72,
+      "greedy": 52,
+      "recency": -7,
+      "frequency": -9,
+      "learned": -9
+    },
+    {
+      "root": 50025,
+      "family": "iid",
+      "offline": 99,
+      "greedy": 71,
+      "recency": 50,
+      "frequency": 84,
+      "learned": 76
+    },
+    {
+      "root": 50026,
+      "family": "iid",
+      "offline": 79,
+      "greedy": 60,
+      "recency": 52,
+      "frequency": 46,
+      "learned": 38
+    },
+    {
+      "root": 50027,
+      "family": "iid",
+      "offline": 61,
+      "greedy": 5,
+      "recency": 2,
+      "frequency": -12,
+      "learned": 2
+    },
+    {
+      "root": 50028,
+      "family": "iid",
+      "offline": 82,
+      "greedy": 67,
+      "recency": 61,
+      "frequency": 52,
+      "learned": 62
+    },
+    {
+      "root": 50029,
+      "family": "iid",
+      "offline": 79,
+      "greedy": 60,
+      "recency": 43,
+      "frequency": 46,
+      "learned": 49
+    },
+    {
+      "root": 50030,
+      "family": "iid",
+      "offline": 82,
+      "greedy": 44,
+      "recency": 45,
+      "frequency": -14,
+      "learned": 64
+    },
+    {
+      "root": 50031,
+      "family": "iid",
+      "offline": 53,
+      "greedy": 38,
+      "recency": 20,
+      "frequency": 30,
+      "learned": 20
+    },
+    {
+      "root": 50032,
+      "family": "iid",
+      "offline": 69,
+      "greedy": 48,
+      "recency": 33,
+      "frequency": 40,
+      "learned": 54
+    },
+    {
+      "root": 50033,
+      "family": "iid",
+      "offline": 50,
+      "greedy": 26,
+      "recency": -12,
+      "frequency": 26,
+      "learned": 21
+    },
+    {
+      "root": 50034,
+      "family": "iid",
+      "offline": 72,
+      "greedy": 13,
+      "recency": 28,
+      "frequency": 21,
+      "learned": 20
+    },
+    {
+      "root": 50035,
+      "family": "iid",
+      "offline": 68,
+      "greedy": 42,
+      "recency": 44,
+      "frequency": 39,
+      "learned": 46
+    },
+    {
+      "root": 50036,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50037,
+      "family": "iid",
+      "offline": 64,
+      "greedy": 62,
+      "recency": 29,
+      "frequency": 39,
+      "learned": 45
+    },
+    {
+      "root": 50038,
+      "family": "iid",
+      "offline": 109,
+      "greedy": 83,
+      "recency": 86,
+      "frequency": 88,
+      "learned": 86
+    },
+    {
+      "root": 50039,
+      "family": "iid",
+      "offline": 64,
+      "greedy": 38,
+      "recency": 16,
+      "frequency": 11,
+      "learned": 40
+    },
+    {
+      "root": 50040,
+      "family": "iid",
+      "offline": 92,
+      "greedy": 78,
+      "recency": 62,
+      "frequency": 60,
+      "learned": 75
+    },
+    {
+      "root": 50041,
+      "family": "iid",
+      "offline": 82,
+      "greedy": 60,
+      "recency": 42,
+      "frequency": 44,
+      "learned": 71
+    },
+    {
+      "root": 50042,
+      "family": "iid",
+      "offline": 118,
+      "greedy": 88,
+      "recency": -10,
+      "frequency": -10,
+      "learned": 100
+    },
+    {
+      "root": 50043,
+      "family": "iid",
+      "offline": 54,
+      "greedy": 26,
+      "recency": 7,
+      "frequency": 37,
+      "learned": 34
+    },
+    {
+      "root": 50044,
+      "family": "iid",
+      "offline": 124,
+      "greedy": 102,
+      "recency": 80,
+      "frequency": 100,
+      "learned": 101
+    },
+    {
+      "root": 50045,
+      "family": "iid",
+      "offline": 55,
+      "greedy": 43,
+      "recency": 30,
+      "frequency": 30,
+      "learned": 34
+    },
+    {
+      "root": 50046,
+      "family": "iid",
+      "offline": 96,
+      "greedy": 38,
+      "recency": 56,
+      "frequency": 62,
+      "learned": 46
+    },
+    {
+      "root": 50047,
+      "family": "iid",
+      "offline": 111,
+      "greedy": 98,
+      "recency": 81,
+      "frequency": 93,
+      "learned": 99
+    },
+    {
+      "root": 50048,
+      "family": "iid",
+      "offline": 121,
+      "greedy": 104,
+      "recency": 95,
+      "frequency": 82,
+      "learned": 111
+    },
+    {
+      "root": 50049,
+      "family": "iid",
+      "offline": 67,
+      "greedy": 64,
+      "recency": 41,
+      "frequency": 52,
+      "learned": 56
+    },
+    {
+      "root": 50050,
+      "family": "iid",
+      "offline": 122,
+      "greedy": 102,
+      "recency": 75,
+      "frequency": 58,
+      "learned": 97
+    },
+    {
+      "root": 50051,
+      "family": "iid",
+      "offline": 83,
+      "greedy": 65,
+      "recency": 58,
+      "frequency": 47,
+      "learned": 44
+    },
+    {
+      "root": 50052,
+      "family": "iid",
+      "offline": 96,
+      "greedy": 62,
+      "recency": 50,
+      "frequency": 69,
+      "learned": 65
+    },
+    {
+      "root": 50053,
+      "family": "iid",
+      "offline": 70,
+      "greedy": 46,
+      "recency": 38,
+      "frequency": 40,
+      "learned": 31
+    },
+    {
+      "root": 50054,
+      "family": "iid",
+      "offline": 52,
+      "greedy": 22,
+      "recency": 10,
+      "frequency": 27,
+      "learned": 19
+    },
+    {
+      "root": 50055,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50056,
+      "family": "iid",
+      "offline": 110,
+      "greedy": 89,
+      "recency": 69,
+      "frequency": 88,
+      "learned": 75
+    },
+    {
+      "root": 50057,
+      "family": "iid",
+      "offline": 23,
+      "greedy": 6,
+      "recency": -5,
+      "frequency": 7,
+      "learned": 20
+    },
+    {
+      "root": 50058,
+      "family": "iid",
+      "offline": 62,
+      "greedy": 41,
+      "recency": -6,
+      "frequency": 44,
+      "learned": 39
+    },
+    {
+      "root": 50059,
+      "family": "iid",
+      "offline": 87,
+      "greedy": 72,
+      "recency": 59,
+      "frequency": -9,
+      "learned": 49
+    },
+    {
+      "root": 50060,
+      "family": "iid",
+      "offline": 123,
+      "greedy": 87,
+      "recency": 91,
+      "frequency": 94,
+      "learned": 108
+    },
+    {
+      "root": 50061,
+      "family": "iid",
+      "offline": 72,
+      "greedy": 46,
+      "recency": 30,
+      "frequency": 46,
+      "learned": 41
+    },
+    {
+      "root": 50062,
+      "family": "iid",
+      "offline": 126,
+      "greedy": 102,
+      "recency": 109,
+      "frequency": 107,
+      "learned": 106
+    },
+    {
+      "root": 50063,
+      "family": "iid",
+      "offline": 68,
+      "greedy": 40,
+      "recency": 26,
+      "frequency": 25,
+      "learned": 39
+    },
+    {
+      "root": 50064,
+      "family": "iid",
+      "offline": 130,
+      "greedy": 112,
+      "recency": 110,
+      "frequency": 110,
+      "learned": 125
+    },
+    {
+      "root": 50065,
+      "family": "iid",
+      "offline": 60,
+      "greedy": 52,
+      "recency": 35,
+      "frequency": 19,
+      "learned": 20
+    },
+    {
+      "root": 50066,
+      "family": "iid",
+      "offline": 70,
+      "greedy": 20,
+      "recency": 14,
+      "frequency": 31,
+      "learned": 61
+    },
+    {
+      "root": 50067,
+      "family": "iid",
+      "offline": 76,
+      "greedy": 59,
+      "recency": 45,
+      "frequency": 49,
+      "learned": 54
+    },
+    {
+      "root": 50068,
+      "family": "iid",
+      "offline": 114,
+      "greedy": 79,
+      "recency": 82,
+      "frequency": 68,
+      "learned": 76
+    },
+    {
+      "root": 50069,
+      "family": "iid",
+      "offline": 60,
+      "greedy": 51,
+      "recency": 37,
+      "frequency": 28,
+      "learned": 46
+    },
+    {
+      "root": 50070,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50071,
+      "family": "iid",
+      "offline": 47,
+      "greedy": 42,
+      "recency": 25,
+      "frequency": 35,
+      "learned": 41
+    },
+    {
+      "root": 50072,
+      "family": "iid",
+      "offline": 105,
+      "greedy": 81,
+      "recency": 67,
+      "frequency": 76,
+      "learned": 77
+    },
+    {
+      "root": 50073,
+      "family": "iid",
+      "offline": 91,
+      "greedy": 73,
+      "recency": 66,
+      "frequency": 71,
+      "learned": 63
+    },
+    {
+      "root": 50074,
+      "family": "iid",
+      "offline": 149,
+      "greedy": 122,
+      "recency": 132,
+      "frequency": 138,
+      "learned": 145
+    },
+    {
+      "root": 50075,
+      "family": "iid",
+      "offline": 91,
+      "greedy": 66,
+      "recency": 72,
+      "frequency": 67,
+      "learned": 80
+    },
+    {
+      "root": 50076,
+      "family": "iid",
+      "offline": 87,
+      "greedy": 56,
+      "recency": -4,
+      "frequency": 49,
+      "learned": 74
+    },
+    {
+      "root": 50077,
+      "family": "iid",
+      "offline": 83,
+      "greedy": 33,
+      "recency": 62,
+      "frequency": 62,
+      "learned": 58
+    },
+    {
+      "root": 50078,
+      "family": "iid",
+      "offline": 51,
+      "greedy": 15,
+      "recency": -10,
+      "frequency": -11,
+      "learned": -11
+    },
+    {
+      "root": 50079,
+      "family": "iid",
+      "offline": 74,
+      "greedy": 55,
+      "recency": 40,
+      "frequency": 52,
+      "learned": 49
+    },
+    {
+      "root": 50080,
+      "family": "iid",
+      "offline": 76,
+      "greedy": 54,
+      "recency": 41,
+      "frequency": 60,
+      "learned": 60
+    },
+    {
+      "root": 50081,
+      "family": "iid",
+      "offline": 32,
+      "greedy": 16,
+      "recency": -5,
+      "frequency": -10,
+      "learned": 11
+    },
+    {
+      "root": 50082,
+      "family": "iid",
+      "offline": 51,
+      "greedy": 22,
+      "recency": -3,
+      "frequency": 8,
+      "learned": -14
+    },
+    {
+      "root": 50083,
+      "family": "iid",
+      "offline": 84,
+      "greedy": 74,
+      "recency": 46,
+      "frequency": 29,
+      "learned": 35
+    },
+    {
+      "root": 50084,
+      "family": "iid",
+      "offline": 96,
+      "greedy": 66,
+      "recency": -12,
+      "frequency": -16,
+      "learned": 92
+    },
+    {
+      "root": 50085,
+      "family": "iid",
+      "offline": 97,
+      "greedy": 53,
+      "recency": 74,
+      "frequency": 72,
+      "learned": 90
+    },
+    {
+      "root": 50086,
+      "family": "iid",
+      "offline": 101,
+      "greedy": 66,
+      "recency": 70,
+      "frequency": 79,
+      "learned": 76
+    },
+    {
+      "root": 50087,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50088,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50089,
+      "family": "iid",
+      "offline": 31,
+      "greedy": 19,
+      "recency": 0,
+      "frequency": -1,
+      "learned": 17
+    },
+    {
+      "root": 50090,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50091,
+      "family": "iid",
+      "offline": 78,
+      "greedy": 64,
+      "recency": 56,
+      "frequency": 54,
+      "learned": 55
+    },
+    {
+      "root": 50092,
+      "family": "iid",
+      "offline": 50,
+      "greedy": 50,
+      "recency": 29,
+      "frequency": 33,
+      "learned": -5
+    },
+    {
+      "root": 50093,
+      "family": "iid",
+      "offline": 47,
+      "greedy": 17,
+      "recency": -4,
+      "frequency": -6,
+      "learned": 4
+    },
+    {
+      "root": 50094,
+      "family": "iid",
+      "offline": 50,
+      "greedy": 26,
+      "recency": -5,
+      "frequency": -9,
+      "learned": -7
+    },
+    {
+      "root": 50095,
+      "family": "iid",
+      "offline": 155,
+      "greedy": 112,
+      "recency": 107,
+      "frequency": 118,
+      "learned": 141
+    },
+    {
+      "root": 50096,
+      "family": "iid",
+      "offline": 83,
+      "greedy": 71,
+      "recency": 31,
+      "frequency": 57,
+      "learned": 55
+    },
+    {
+      "root": 50097,
+      "family": "iid",
+      "offline": 109,
+      "greedy": 96,
+      "recency": 68,
+      "frequency": 90,
+      "learned": 82
+    },
+    {
+      "root": 50098,
+      "family": "iid",
+      "offline": 82,
+      "greedy": 67,
+      "recency": 44,
+      "frequency": 53,
+      "learned": 45
+    },
+    {
+      "root": 50099,
+      "family": "iid",
+      "offline": 109,
+      "greedy": 76,
+      "recency": 84,
+      "frequency": 85,
+      "learned": 82
+    },
+    {
+      "root": 50100,
+      "family": "iid",
+      "offline": 78,
+      "greedy": 35,
+      "recency": 40,
+      "frequency": 68,
+      "learned": 77
+    },
+    {
+      "root": 50101,
+      "family": "iid",
+      "offline": 117,
+      "greedy": 102,
+      "recency": 54,
+      "frequency": 75,
+      "learned": 77
+    },
+    {
+      "root": 50102,
+      "family": "iid",
+      "offline": 68,
+      "greedy": 64,
+      "recency": 45,
+      "frequency": 54,
+      "learned": 56
+    },
+    {
+      "root": 50103,
+      "family": "iid",
+      "offline": 132,
+      "greedy": 114,
+      "recency": 95,
+      "frequency": 125,
+      "learned": 125
+    },
+    {
+      "root": 50104,
+      "family": "iid",
+      "offline": 66,
+      "greedy": 51,
+      "recency": 39,
+      "frequency": 45,
+      "learned": 30
+    },
+    {
+      "root": 50105,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50106,
+      "family": "iid",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 50107,
+      "family": "iid",
+      "offline": 95,
+      "greedy": 90,
+      "recency": 53,
+      "frequency": 85,
+      "learned": 93
+    },
+    {
+      "root": 50108,
+      "family": "iid",
+      "offline": 45,
+      "greedy": 11,
+      "recency": 31,
+      "frequency": 19,
+      "learned": 39
+    },
+    {
+      "root": 50109,
+      "family": "iid",
+      "offline": 116,
+      "greedy": 71,
+      "recency": 98,
+      "frequency": 84,
+      "learned": 104
+    },
+    {
+      "root": 50110,
+      "family": "iid",
+      "offline": 111,
+      "greedy": 90,
+      "recency": 79,
+      "frequency": 69,
+      "learned": 74
+    },
+    {
+      "root": 50111,
+      "family": "iid",
+      "offline": 100,
+      "greedy": 79,
+      "recency": 21,
+      "frequency": 56,
+      "learned": -9
+    },
+    {
+      "root": 50112,
+      "family": "iid",
+      "offline": 33,
+      "greedy": 15,
+      "recency": -10,
+      "frequency": -10,
+      "learned": 5
+    },
+    {
+      "root": 50113,
+      "family": "iid",
+      "offline": 49,
+      "greedy": 28,
+      "recency": 8,
+      "frequency": -10,
+      "learned": -4
+    },
+    {
+      "root": 50114,
+      "family": "iid",
+      "offline": 42,
+      "greedy": 16,
+      "recency": -4,
+      "frequency": 22,
+      "learned": 34
+    },
+    {
+      "root": 50115,
+      "family": "iid",
+      "offline": 54,
+      "greedy": 16,
+      "recency": -7,
+      "frequency": 13,
+      "learned": 42
+    },
+    {
+      "root": 50116,
+      "family": "iid",
+      "offline": 36,
+      "greedy": 23,
+      "recency": 17,
+      "frequency": 3,
+      "learned": -14
+    },
+    {
+      "root": 50117,
+      "family": "iid",
+      "offline": 92,
+      "greedy": 42,
+      "recency": 37,
+      "frequency": 35,
+      "learned": 53
+    },
+    {
+      "root": 50118,
+      "family": "iid",
+      "offline": 93,
+      "greedy": 66,
+      "recency": 83,
+      "frequency": 72,
+      "learned": 80
+    },
+    {
+      "root": 50119,
+      "family": "iid",
+      "offline": 122,
+      "greedy": 97,
+      "recency": 83,
+      "frequency": 87,
+      "learned": 90
+    },
+    {
+      "root": 51000,
+      "family": "cluster",
+      "offline": 162,
+      "greedy": 134,
+      "recency": 151,
+      "frequency": 113,
+      "learned": 135
+    },
+    {
+      "root": 51001,
+      "family": "cluster",
+      "offline": 114,
+      "greedy": 67,
+      "recency": 102,
+      "frequency": 64,
+      "learned": 79
+    },
+    {
+      "root": 51002,
+      "family": "cluster",
+      "offline": 195,
+      "greedy": 176,
+      "recency": 188,
+      "frequency": 178,
+      "learned": 190
+    },
+    {
+      "root": 51003,
+      "family": "cluster",
+      "offline": 126,
+      "greedy": 64,
+      "recency": 106,
+      "frequency": 98,
+      "learned": 112
+    },
+    {
+      "root": 51004,
+      "family": "cluster",
+      "offline": 126,
+      "greedy": 101,
+      "recency": 99,
+      "frequency": -12,
+      "learned": -14
+    },
+    {
+      "root": 51005,
+      "family": "cluster",
+      "offline": 144,
+      "greedy": 131,
+      "recency": 139,
+      "frequency": 115,
+      "learned": 134
+    },
+    {
+      "root": 51006,
+      "family": "cluster",
+      "offline": 83,
+      "greedy": 70,
+      "recency": 71,
+      "frequency": 39,
+      "learned": 71
+    },
+    {
+      "root": 51007,
+      "family": "cluster",
+      "offline": 157,
+      "greedy": 105,
+      "recency": 151,
+      "frequency": 137,
+      "learned": 155
+    },
+    {
+      "root": 51008,
+      "family": "cluster",
+      "offline": 98,
+      "greedy": 74,
+      "recency": 64,
+      "frequency": 58,
+      "learned": 66
+    },
+    {
+      "root": 51009,
+      "family": "cluster",
+      "offline": 133,
+      "greedy": 127,
+      "recency": 128,
+      "frequency": 119,
+      "learned": 121
+    },
+    {
+      "root": 51010,
+      "family": "cluster",
+      "offline": 115,
+      "greedy": 79,
+      "recency": 111,
+      "frequency": 92,
+      "learned": 111
+    },
+    {
+      "root": 51011,
+      "family": "cluster",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 51012,
+      "family": "cluster",
+      "offline": 119,
+      "greedy": 101,
+      "recency": 112,
+      "frequency": 99,
+      "learned": 111
+    },
+    {
+      "root": 51013,
+      "family": "cluster",
+      "offline": 1,
+      "greedy": 1,
+      "recency": -4,
+      "frequency": -5,
+      "learned": -2
+    },
+    {
+      "root": 51014,
+      "family": "cluster",
+      "offline": 151,
+      "greedy": 132,
+      "recency": 131,
+      "frequency": 121,
+      "learned": 136
+    },
+    {
+      "root": 51015,
+      "family": "cluster",
+      "offline": 217,
+      "greedy": 206,
+      "recency": 208,
+      "frequency": 208,
+      "learned": 206
+    },
+    {
+      "root": 51016,
+      "family": "cluster",
+      "offline": 152,
+      "greedy": 120,
+      "recency": 136,
+      "frequency": 116,
+      "learned": 146
+    },
+    {
+      "root": 51017,
+      "family": "cluster",
+      "offline": 148,
+      "greedy": 128,
+      "recency": 140,
+      "frequency": 133,
+      "learned": 132
+    },
+    {
+      "root": 51018,
+      "family": "cluster",
+      "offline": 154,
+      "greedy": 148,
+      "recency": 147,
+      "frequency": 146,
+      "learned": 147
+    },
+    {
+      "root": 51019,
+      "family": "cluster",
+      "offline": 89,
+      "greedy": 60,
+      "recency": 78,
+      "frequency": 61,
+      "learned": 81
+    },
+    {
+      "root": 51020,
+      "family": "cluster",
+      "offline": 160,
+      "greedy": 151,
+      "recency": 145,
+      "frequency": 138,
+      "learned": 142
+    },
+    {
+      "root": 51021,
+      "family": "cluster",
+      "offline": 167,
+      "greedy": 161,
+      "recency": 159,
+      "frequency": 152,
+      "learned": 166
+    },
+    {
+      "root": 51022,
+      "family": "cluster",
+      "offline": 135,
+      "greedy": 118,
+      "recency": 122,
+      "frequency": 84,
+      "learned": 111
+    },
+    {
+      "root": 51023,
+      "family": "cluster",
+      "offline": 135,
+      "greedy": 135,
+      "recency": 103,
+      "frequency": 103,
+      "learned": 130
+    },
+    {
+      "root": 51024,
+      "family": "cluster",
+      "offline": 137,
+      "greedy": 119,
+      "recency": 127,
+      "frequency": 106,
+      "learned": 122
+    },
+    {
+      "root": 51025,
+      "family": "cluster",
+      "offline": 203,
+      "greedy": 150,
+      "recency": 194,
+      "frequency": 177,
+      "learned": 186
+    },
+    {
+      "root": 51026,
+      "family": "cluster",
+      "offline": 89,
+      "greedy": 52,
+      "recency": 70,
+      "frequency": 78,
+      "learned": 85
+    },
+    {
+      "root": 51027,
+      "family": "cluster",
+      "offline": 159,
+      "greedy": 118,
+      "recency": 141,
+      "frequency": 136,
+      "learned": 137
+    },
+    {
+      "root": 51028,
+      "family": "cluster",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 51029,
+      "family": "cluster",
+      "offline": 47,
+      "greedy": 47,
+      "recency": 23,
+      "frequency": 36,
+      "learned": 33
+    },
+    {
+      "root": 51030,
+      "family": "cluster",
+      "offline": 166,
+      "greedy": 158,
+      "recency": 156,
+      "frequency": 140,
+      "learned": 156
+    },
+    {
+      "root": 51031,
+      "family": "cluster",
+      "offline": 133,
+      "greedy": 110,
+      "recency": 125,
+      "frequency": 108,
+      "learned": 118
+    },
+    {
+      "root": 51032,
+      "family": "cluster",
+      "offline": 166,
+      "greedy": 136,
+      "recency": 166,
+      "frequency": 125,
+      "learned": 137
+    },
+    {
+      "root": 51033,
+      "family": "cluster",
+      "offline": 136,
+      "greedy": 117,
+      "recency": 121,
+      "frequency": 95,
+      "learned": 128
+    },
+    {
+      "root": 51034,
+      "family": "cluster",
+      "offline": 97,
+      "greedy": 39,
+      "recency": 73,
+      "frequency": 51,
+      "learned": 67
+    },
+    {
+      "root": 51035,
+      "family": "cluster",
+      "offline": 158,
+      "greedy": 99,
+      "recency": 156,
+      "frequency": 134,
+      "learned": 146
+    },
+    {
+      "root": 51036,
+      "family": "cluster",
+      "offline": 96,
+      "greedy": 42,
+      "recency": 72,
+      "frequency": 95,
+      "learned": 74
+    },
+    {
+      "root": 51037,
+      "family": "cluster",
+      "offline": 157,
+      "greedy": 134,
+      "recency": 141,
+      "frequency": 133,
+      "learned": 120
+    },
+    {
+      "root": 51038,
+      "family": "cluster",
+      "offline": 152,
+      "greedy": 135,
+      "recency": 142,
+      "frequency": 112,
+      "learned": 134
+    },
+    {
+      "root": 51039,
+      "family": "cluster",
+      "offline": 198,
+      "greedy": 181,
+      "recency": 191,
+      "frequency": 176,
+      "learned": 196
+    },
+    {
+      "root": 51040,
+      "family": "cluster",
+      "offline": 172,
+      "greedy": 160,
+      "recency": 172,
+      "frequency": 151,
+      "learned": 166
+    },
+    {
+      "root": 51041,
+      "family": "cluster",
+      "offline": 159,
+      "greedy": 154,
+      "recency": 151,
+      "frequency": 145,
+      "learned": 149
+    },
+    {
+      "root": 51042,
+      "family": "cluster",
+      "offline": 125,
+      "greedy": 107,
+      "recency": 95,
+      "frequency": 113,
+      "learned": 110
+    },
+    {
+      "root": 51043,
+      "family": "cluster",
+      "offline": 170,
+      "greedy": 158,
+      "recency": 154,
+      "frequency": 138,
+      "learned": 150
+    },
+    {
+      "root": 51044,
+      "family": "cluster",
+      "offline": 127,
+      "greedy": 118,
+      "recency": 121,
+      "frequency": 118,
+      "learned": 121
+    },
+    {
+      "root": 51045,
+      "family": "cluster",
+      "offline": 136,
+      "greedy": 119,
+      "recency": 131,
+      "frequency": 105,
+      "learned": 118
+    },
+    {
+      "root": 51046,
+      "family": "cluster",
+      "offline": 140,
+      "greedy": 134,
+      "recency": 133,
+      "frequency": 115,
+      "learned": 130
+    },
+    {
+      "root": 51047,
+      "family": "cluster",
+      "offline": 169,
+      "greedy": 147,
+      "recency": 149,
+      "frequency": 134,
+      "learned": 146
+    },
+    {
+      "root": 51048,
+      "family": "cluster",
+      "offline": 164,
+      "greedy": 152,
+      "recency": 156,
+      "frequency": 158,
+      "learned": 155
+    },
+    {
+      "root": 51049,
+      "family": "cluster",
+      "offline": 158,
+      "greedy": 116,
+      "recency": 145,
+      "frequency": 154,
+      "learned": 134
+    },
+    {
+      "root": 51050,
+      "family": "cluster",
+      "offline": 139,
+      "greedy": 118,
+      "recency": 126,
+      "frequency": 105,
+      "learned": 132
+    },
+    {
+      "root": 51051,
+      "family": "cluster",
+      "offline": 176,
+      "greedy": 159,
+      "recency": 168,
+      "frequency": 150,
+      "learned": 168
+    },
+    {
+      "root": 51052,
+      "family": "cluster",
+      "offline": 107,
+      "greedy": 78,
+      "recency": 68,
+      "frequency": 32,
+      "learned": -8
+    },
+    {
+      "root": 51053,
+      "family": "cluster",
+      "offline": 143,
+      "greedy": 130,
+      "recency": 134,
+      "frequency": 121,
+      "learned": 123
+    },
+    {
+      "root": 51054,
+      "family": "cluster",
+      "offline": 88,
+      "greedy": 56,
+      "recency": 73,
+      "frequency": 70,
+      "learned": 79
+    },
+    {
+      "root": 51055,
+      "family": "cluster",
+      "offline": 154,
+      "greedy": 140,
+      "recency": 119,
+      "frequency": 141,
+      "learned": 117
+    },
+    {
+      "root": 51056,
+      "family": "cluster",
+      "offline": 119,
+      "greedy": 108,
+      "recency": 110,
+      "frequency": 100,
+      "learned": 114
+    },
+    {
+      "root": 51057,
+      "family": "cluster",
+      "offline": 137,
+      "greedy": 89,
+      "recency": 107,
+      "frequency": 67,
+      "learned": -14
+    },
+    {
+      "root": 51058,
+      "family": "cluster",
+      "offline": 127,
+      "greedy": 120,
+      "recency": 113,
+      "frequency": 87,
+      "learned": 109
+    },
+    {
+      "root": 51059,
+      "family": "cluster",
+      "offline": 85,
+      "greedy": 59,
+      "recency": 52,
+      "frequency": 45,
+      "learned": 63
+    },
+    {
+      "root": 51060,
+      "family": "cluster",
+      "offline": 106,
+      "greedy": 95,
+      "recency": 98,
+      "frequency": 91,
+      "learned": 97
+    },
+    {
+      "root": 51061,
+      "family": "cluster",
+      "offline": 118,
+      "greedy": 63,
+      "recency": 95,
+      "frequency": 53,
+      "learned": 89
+    },
+    {
+      "root": 51062,
+      "family": "cluster",
+      "offline": 65,
+      "greedy": 54,
+      "recency": 62,
+      "frequency": 61,
+      "learned": 64
+    },
+    {
+      "root": 51063,
+      "family": "cluster",
+      "offline": 114,
+      "greedy": 105,
+      "recency": 109,
+      "frequency": 95,
+      "learned": 109
+    },
+    {
+      "root": 51064,
+      "family": "cluster",
+      "offline": 36,
+      "greedy": 36,
+      "recency": 36,
+      "frequency": 36,
+      "learned": 36
+    },
+    {
+      "root": 51065,
+      "family": "cluster",
+      "offline": 75,
+      "greedy": 55,
+      "recency": -2,
+      "frequency": -5,
+      "learned": -2
+    },
+    {
+      "root": 51066,
+      "family": "cluster",
+      "offline": 134,
+      "greedy": 117,
+      "recency": 120,
+      "frequency": 127,
+      "learned": 122
+    },
+    {
+      "root": 51067,
+      "family": "cluster",
+      "offline": 110,
+      "greedy": 100,
+      "recency": 110,
+      "frequency": 89,
+      "learned": 110
+    },
+    {
+      "root": 51068,
+      "family": "cluster",
+      "offline": 115,
+      "greedy": 102,
+      "recency": 100,
+      "frequency": -9,
+      "learned": 100
+    },
+    {
+      "root": 51069,
+      "family": "cluster",
+      "offline": 164,
+      "greedy": 150,
+      "recency": 161,
+      "frequency": 152,
+      "learned": 152
+    },
+    {
+      "root": 51070,
+      "family": "cluster",
+      "offline": 147,
+      "greedy": 28,
+      "recency": 140,
+      "frequency": 140,
+      "learned": 130
+    },
+    {
+      "root": 51071,
+      "family": "cluster",
+      "offline": 162,
+      "greedy": 143,
+      "recency": 152,
+      "frequency": 128,
+      "learned": 153
+    },
+    {
+      "root": 51072,
+      "family": "cluster",
+      "offline": 140,
+      "greedy": 133,
+      "recency": 135,
+      "frequency": 135,
+      "learned": 137
+    },
+    {
+      "root": 51073,
+      "family": "cluster",
+      "offline": 132,
+      "greedy": 105,
+      "recency": 89,
+      "frequency": 100,
+      "learned": 85
+    },
+    {
+      "root": 51074,
+      "family": "cluster",
+      "offline": 187,
+      "greedy": 187,
+      "recency": 183,
+      "frequency": 187,
+      "learned": 183
+    },
+    {
+      "root": 51075,
+      "family": "cluster",
+      "offline": 145,
+      "greedy": 142,
+      "recency": 136,
+      "frequency": 132,
+      "learned": 130
+    },
+    {
+      "root": 51076,
+      "family": "cluster",
+      "offline": 136,
+      "greedy": 102,
+      "recency": 120,
+      "frequency": 99,
+      "learned": 106
+    },
+    {
+      "root": 51077,
+      "family": "cluster",
+      "offline": 114,
+      "greedy": 92,
+      "recency": 93,
+      "frequency": 92,
+      "learned": 98
+    },
+    {
+      "root": 51078,
+      "family": "cluster",
+      "offline": 142,
+      "greedy": 109,
+      "recency": 131,
+      "frequency": 110,
+      "learned": 128
+    },
+    {
+      "root": 51079,
+      "family": "cluster",
+      "offline": 113,
+      "greedy": 99,
+      "recency": 101,
+      "frequency": 94,
+      "learned": 104
+    },
+    {
+      "root": 51080,
+      "family": "cluster",
+      "offline": 141,
+      "greedy": 87,
+      "recency": 132,
+      "frequency": 99,
+      "learned": 107
+    },
+    {
+      "root": 51081,
+      "family": "cluster",
+      "offline": 123,
+      "greedy": 97,
+      "recency": 116,
+      "frequency": 91,
+      "learned": 104
+    },
+    {
+      "root": 51082,
+      "family": "cluster",
+      "offline": 123,
+      "greedy": 86,
+      "recency": 116,
+      "frequency": 110,
+      "learned": 108
+    },
+    {
+      "root": 51083,
+      "family": "cluster",
+      "offline": 152,
+      "greedy": 136,
+      "recency": 149,
+      "frequency": 134,
+      "learned": 149
+    },
+    {
+      "root": 51084,
+      "family": "cluster",
+      "offline": 132,
+      "greedy": 96,
+      "recency": 120,
+      "frequency": 109,
+      "learned": 113
+    },
+    {
+      "root": 51085,
+      "family": "cluster",
+      "offline": 159,
+      "greedy": 111,
+      "recency": 145,
+      "frequency": 105,
+      "learned": 118
+    },
+    {
+      "root": 51086,
+      "family": "cluster",
+      "offline": 115,
+      "greedy": 110,
+      "recency": 103,
+      "frequency": 103,
+      "learned": 112
+    },
+    {
+      "root": 51087,
+      "family": "cluster",
+      "offline": 115,
+      "greedy": 101,
+      "recency": 51,
+      "frequency": -10,
+      "learned": -8
+    },
+    {
+      "root": 51088,
+      "family": "cluster",
+      "offline": 156,
+      "greedy": 149,
+      "recency": 151,
+      "frequency": 135,
+      "learned": 153
+    },
+    {
+      "root": 51089,
+      "family": "cluster",
+      "offline": 149,
+      "greedy": 97,
+      "recency": 143,
+      "frequency": 95,
+      "learned": 130
+    },
+    {
+      "root": 51090,
+      "family": "cluster",
+      "offline": 137,
+      "greedy": 119,
+      "recency": 126,
+      "frequency": 120,
+      "learned": 127
+    },
+    {
+      "root": 51091,
+      "family": "cluster",
+      "offline": 136,
+      "greedy": 125,
+      "recency": 134,
+      "frequency": 116,
+      "learned": 132
+    },
+    {
+      "root": 51092,
+      "family": "cluster",
+      "offline": 104,
+      "greedy": 64,
+      "recency": 65,
+      "frequency": 33,
+      "learned": 34
+    },
+    {
+      "root": 51093,
+      "family": "cluster",
+      "offline": 142,
+      "greedy": 114,
+      "recency": 136,
+      "frequency": 116,
+      "learned": 132
+    },
+    {
+      "root": 51094,
+      "family": "cluster",
+      "offline": 106,
+      "greedy": 69,
+      "recency": 89,
+      "frequency": 70,
+      "learned": 68
+    },
+    {
+      "root": 51095,
+      "family": "cluster",
+      "offline": 154,
+      "greedy": 149,
+      "recency": 133,
+      "frequency": 149,
+      "learned": 135
+    },
+    {
+      "root": 51096,
+      "family": "cluster",
+      "offline": 145,
+      "greedy": 127,
+      "recency": 138,
+      "frequency": 130,
+      "learned": 127
+    },
+    {
+      "root": 51097,
+      "family": "cluster",
+      "offline": 191,
+      "greedy": 182,
+      "recency": 187,
+      "frequency": 177,
+      "learned": 190
+    },
+    {
+      "root": 51098,
+      "family": "cluster",
+      "offline": 198,
+      "greedy": 179,
+      "recency": 193,
+      "frequency": 193,
+      "learned": 192
+    },
+    {
+      "root": 51099,
+      "family": "cluster",
+      "offline": 166,
+      "greedy": 134,
+      "recency": 153,
+      "frequency": 159,
+      "learned": 153
+    },
+    {
+      "root": 51100,
+      "family": "cluster",
+      "offline": 173,
+      "greedy": 167,
+      "recency": 144,
+      "frequency": 159,
+      "learned": 163
+    },
+    {
+      "root": 51101,
+      "family": "cluster",
+      "offline": 131,
+      "greedy": 97,
+      "recency": 119,
+      "frequency": 91,
+      "learned": 110
+    },
+    {
+      "root": 51102,
+      "family": "cluster",
+      "offline": 155,
+      "greedy": 126,
+      "recency": 154,
+      "frequency": 147,
+      "learned": 155
+    },
+    {
+      "root": 51103,
+      "family": "cluster",
+      "offline": 106,
+      "greedy": 29,
+      "recency": 83,
+      "frequency": -9,
+      "learned": 84
+    },
+    {
+      "root": 51104,
+      "family": "cluster",
+      "offline": 156,
+      "greedy": 126,
+      "recency": 133,
+      "frequency": 123,
+      "learned": 136
+    },
+    {
+      "root": 51105,
+      "family": "cluster",
+      "offline": 107,
+      "greedy": 71,
+      "recency": 83,
+      "frequency": 49,
+      "learned": 78
+    },
+    {
+      "root": 51106,
+      "family": "cluster",
+      "offline": 117,
+      "greedy": 7,
+      "recency": 113,
+      "frequency": 96,
+      "learned": 109
+    },
+    {
+      "root": 51107,
+      "family": "cluster",
+      "offline": 128,
+      "greedy": 100,
+      "recency": 118,
+      "frequency": 100,
+      "learned": 108
+    },
+    {
+      "root": 51108,
+      "family": "cluster",
+      "offline": 128,
+      "greedy": 55,
+      "recency": 100,
+      "frequency": 107,
+      "learned": 81
+    },
+    {
+      "root": 51109,
+      "family": "cluster",
+      "offline": 126,
+      "greedy": 93,
+      "recency": 101,
+      "frequency": 75,
+      "learned": 94
+    },
+    {
+      "root": 51110,
+      "family": "cluster",
+      "offline": 180,
+      "greedy": 159,
+      "recency": 167,
+      "frequency": 156,
+      "learned": 165
+    },
+    {
+      "root": 51111,
+      "family": "cluster",
+      "offline": 128,
+      "greedy": 112,
+      "recency": 121,
+      "frequency": 77,
+      "learned": 117
+    },
+    {
+      "root": 51112,
+      "family": "cluster",
+      "offline": 159,
+      "greedy": 66,
+      "recency": 135,
+      "frequency": 137,
+      "learned": 136
+    },
+    {
+      "root": 51113,
+      "family": "cluster",
+      "offline": 91,
+      "greedy": 65,
+      "recency": 85,
+      "frequency": 67,
+      "learned": 80
+    },
+    {
+      "root": 51114,
+      "family": "cluster",
+      "offline": 148,
+      "greedy": 138,
+      "recency": 147,
+      "frequency": 139,
+      "learned": 148
+    },
+    {
+      "root": 51115,
+      "family": "cluster",
+      "offline": 7,
+      "greedy": 7,
+      "recency": 6,
+      "frequency": 7,
+      "learned": 6
+    },
+    {
+      "root": 51116,
+      "family": "cluster",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 51117,
+      "family": "cluster",
+      "offline": 132,
+      "greedy": 118,
+      "recency": 130,
+      "frequency": 115,
+      "learned": 130
+    },
+    {
+      "root": 51118,
+      "family": "cluster",
+      "offline": 98,
+      "greedy": 75,
+      "recency": 86,
+      "frequency": 70,
+      "learned": 89
+    },
+    {
+      "root": 51119,
+      "family": "cluster",
+      "offline": 124,
+      "greedy": 107,
+      "recency": 111,
+      "frequency": 102,
+      "learned": 118
+    },
+    {
+      "root": 52000,
+      "family": "alternate",
+      "offline": 24,
+      "greedy": 8,
+      "recency": -14,
+      "frequency": -17,
+      "learned": 5
+    },
+    {
+      "root": 52001,
+      "family": "alternate",
+      "offline": 54,
+      "greedy": 40,
+      "recency": 17,
+      "frequency": 18,
+      "learned": 34
+    },
+    {
+      "root": 52002,
+      "family": "alternate",
+      "offline": 118,
+      "greedy": 94,
+      "recency": 68,
+      "frequency": 93,
+      "learned": 100
+    },
+    {
+      "root": 52003,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52004,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52005,
+      "family": "alternate",
+      "offline": 61,
+      "greedy": 58,
+      "recency": 37,
+      "frequency": 44,
+      "learned": 52
+    },
+    {
+      "root": 52006,
+      "family": "alternate",
+      "offline": 72,
+      "greedy": 55,
+      "recency": 45,
+      "frequency": 53,
+      "learned": -7
+    },
+    {
+      "root": 52007,
+      "family": "alternate",
+      "offline": 42,
+      "greedy": 32,
+      "recency": -6,
+      "frequency": -8,
+      "learned": 31
+    },
+    {
+      "root": 52008,
+      "family": "alternate",
+      "offline": 49,
+      "greedy": 23,
+      "recency": -9,
+      "frequency": 28,
+      "learned": 3
+    },
+    {
+      "root": 52009,
+      "family": "alternate",
+      "offline": 48,
+      "greedy": 32,
+      "recency": 17,
+      "frequency": 43,
+      "learned": 45
+    },
+    {
+      "root": 52010,
+      "family": "alternate",
+      "offline": 78,
+      "greedy": 51,
+      "recency": 36,
+      "frequency": 22,
+      "learned": 45
+    },
+    {
+      "root": 52011,
+      "family": "alternate",
+      "offline": 45,
+      "greedy": 44,
+      "recency": 20,
+      "frequency": 30,
+      "learned": 42
+    },
+    {
+      "root": 52012,
+      "family": "alternate",
+      "offline": 46,
+      "greedy": 26,
+      "recency": -12,
+      "frequency": -12,
+      "learned": 12
+    },
+    {
+      "root": 52013,
+      "family": "alternate",
+      "offline": 61,
+      "greedy": 47,
+      "recency": 27,
+      "frequency": 49,
+      "learned": 48
+    },
+    {
+      "root": 52014,
+      "family": "alternate",
+      "offline": 151,
+      "greedy": 113,
+      "recency": 85,
+      "frequency": 121,
+      "learned": 149
+    },
+    {
+      "root": 52015,
+      "family": "alternate",
+      "offline": 70,
+      "greedy": 44,
+      "recency": 17,
+      "frequency": 51,
+      "learned": 66
+    },
+    {
+      "root": 52016,
+      "family": "alternate",
+      "offline": 110,
+      "greedy": 90,
+      "recency": 70,
+      "frequency": 91,
+      "learned": 101
+    },
+    {
+      "root": 52017,
+      "family": "alternate",
+      "offline": 61,
+      "greedy": 38,
+      "recency": 15,
+      "frequency": 56,
+      "learned": 56
+    },
+    {
+      "root": 52018,
+      "family": "alternate",
+      "offline": 110,
+      "greedy": 75,
+      "recency": 77,
+      "frequency": 67,
+      "learned": 98
+    },
+    {
+      "root": 52019,
+      "family": "alternate",
+      "offline": 74,
+      "greedy": 51,
+      "recency": 38,
+      "frequency": 55,
+      "learned": 59
+    },
+    {
+      "root": 52020,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52021,
+      "family": "alternate",
+      "offline": 88,
+      "greedy": 68,
+      "recency": 81,
+      "frequency": 74,
+      "learned": 70
+    },
+    {
+      "root": 52022,
+      "family": "alternate",
+      "offline": 92,
+      "greedy": 90,
+      "recency": 82,
+      "frequency": 92,
+      "learned": 24
+    },
+    {
+      "root": 52023,
+      "family": "alternate",
+      "offline": 31,
+      "greedy": 20,
+      "recency": -7,
+      "frequency": -7,
+      "learned": -6
+    },
+    {
+      "root": 52024,
+      "family": "alternate",
+      "offline": 83,
+      "greedy": 65,
+      "recency": 32,
+      "frequency": 70,
+      "learned": 67
+    },
+    {
+      "root": 52025,
+      "family": "alternate",
+      "offline": 43,
+      "greedy": 35,
+      "recency": 36,
+      "frequency": 26,
+      "learned": 39
+    },
+    {
+      "root": 52026,
+      "family": "alternate",
+      "offline": 111,
+      "greedy": 54,
+      "recency": 41,
+      "frequency": 85,
+      "learned": 83
+    },
+    {
+      "root": 52027,
+      "family": "alternate",
+      "offline": 69,
+      "greedy": 51,
+      "recency": 10,
+      "frequency": 38,
+      "learned": 63
+    },
+    {
+      "root": 52028,
+      "family": "alternate",
+      "offline": 82,
+      "greedy": 55,
+      "recency": 41,
+      "frequency": -6,
+      "learned": 69
+    },
+    {
+      "root": 52029,
+      "family": "alternate",
+      "offline": 60,
+      "greedy": 28,
+      "recency": 19,
+      "frequency": 44,
+      "learned": 53
+    },
+    {
+      "root": 52030,
+      "family": "alternate",
+      "offline": 126,
+      "greedy": 74,
+      "recency": 70,
+      "frequency": 104,
+      "learned": 97
+    },
+    {
+      "root": 52031,
+      "family": "alternate",
+      "offline": 18,
+      "greedy": 13,
+      "recency": -9,
+      "frequency": -7,
+      "learned": -2
+    },
+    {
+      "root": 52032,
+      "family": "alternate",
+      "offline": 45,
+      "greedy": 17,
+      "recency": 8,
+      "frequency": 20,
+      "learned": 32
+    },
+    {
+      "root": 52033,
+      "family": "alternate",
+      "offline": 59,
+      "greedy": 29,
+      "recency": 17,
+      "frequency": 39,
+      "learned": 56
+    },
+    {
+      "root": 52034,
+      "family": "alternate",
+      "offline": 61,
+      "greedy": 53,
+      "recency": -3,
+      "frequency": 36,
+      "learned": 34
+    },
+    {
+      "root": 52035,
+      "family": "alternate",
+      "offline": 52,
+      "greedy": 37,
+      "recency": 19,
+      "frequency": 22,
+      "learned": 52
+    },
+    {
+      "root": 52036,
+      "family": "alternate",
+      "offline": 40,
+      "greedy": 35,
+      "recency": 17,
+      "frequency": 16,
+      "learned": 40
+    },
+    {
+      "root": 52037,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52038,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52039,
+      "family": "alternate",
+      "offline": 83,
+      "greedy": 77,
+      "recency": 42,
+      "frequency": 40,
+      "learned": 59
+    },
+    {
+      "root": 52040,
+      "family": "alternate",
+      "offline": 40,
+      "greedy": 27,
+      "recency": 18,
+      "frequency": 28,
+      "learned": 26
+    },
+    {
+      "root": 52041,
+      "family": "alternate",
+      "offline": 108,
+      "greedy": 62,
+      "recency": 58,
+      "frequency": 75,
+      "learned": 90
+    },
+    {
+      "root": 52042,
+      "family": "alternate",
+      "offline": 76,
+      "greedy": 60,
+      "recency": 39,
+      "frequency": 71,
+      "learned": 72
+    },
+    {
+      "root": 52043,
+      "family": "alternate",
+      "offline": 52,
+      "greedy": 48,
+      "recency": -2,
+      "frequency": 19,
+      "learned": 46
+    },
+    {
+      "root": 52044,
+      "family": "alternate",
+      "offline": 38,
+      "greedy": 21,
+      "recency": 14,
+      "frequency": 12,
+      "learned": 27
+    },
+    {
+      "root": 52045,
+      "family": "alternate",
+      "offline": 101,
+      "greedy": 80,
+      "recency": 59,
+      "frequency": 93,
+      "learned": 99
+    },
+    {
+      "root": 52046,
+      "family": "alternate",
+      "offline": 69,
+      "greedy": 66,
+      "recency": 58,
+      "frequency": 59,
+      "learned": 43
+    },
+    {
+      "root": 52047,
+      "family": "alternate",
+      "offline": 120,
+      "greedy": 109,
+      "recency": 90,
+      "frequency": 109,
+      "learned": 108
+    },
+    {
+      "root": 52048,
+      "family": "alternate",
+      "offline": 66,
+      "greedy": 50,
+      "recency": 20,
+      "frequency": 26,
+      "learned": 66
+    },
+    {
+      "root": 52049,
+      "family": "alternate",
+      "offline": 110,
+      "greedy": 97,
+      "recency": 55,
+      "frequency": 73,
+      "learned": 108
+    },
+    {
+      "root": 52050,
+      "family": "alternate",
+      "offline": 31,
+      "greedy": 15,
+      "recency": 5,
+      "frequency": 21,
+      "learned": 13
+    },
+    {
+      "root": 52051,
+      "family": "alternate",
+      "offline": 77,
+      "greedy": 62,
+      "recency": 29,
+      "frequency": 35,
+      "learned": 50
+    },
+    {
+      "root": 52052,
+      "family": "alternate",
+      "offline": 64,
+      "greedy": 35,
+      "recency": 28,
+      "frequency": 18,
+      "learned": 15
+    },
+    {
+      "root": 52053,
+      "family": "alternate",
+      "offline": 110,
+      "greedy": 70,
+      "recency": 73,
+      "frequency": 85,
+      "learned": 68
+    },
+    {
+      "root": 52054,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52055,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52056,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52057,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52058,
+      "family": "alternate",
+      "offline": 59,
+      "greedy": 30,
+      "recency": 32,
+      "frequency": 39,
+      "learned": -7
+    },
+    {
+      "root": 52059,
+      "family": "alternate",
+      "offline": 58,
+      "greedy": 45,
+      "recency": 7,
+      "frequency": 45,
+      "learned": 43
+    },
+    {
+      "root": 52060,
+      "family": "alternate",
+      "offline": 57,
+      "greedy": 36,
+      "recency": 26,
+      "frequency": 31,
+      "learned": 52
+    },
+    {
+      "root": 52061,
+      "family": "alternate",
+      "offline": 93,
+      "greedy": 75,
+      "recency": 50,
+      "frequency": 65,
+      "learned": 82
+    },
+    {
+      "root": 52062,
+      "family": "alternate",
+      "offline": 9,
+      "greedy": 8,
+      "recency": 3,
+      "frequency": -4,
+      "learned": -2
+    },
+    {
+      "root": 52063,
+      "family": "alternate",
+      "offline": 67,
+      "greedy": 56,
+      "recency": 3,
+      "frequency": 25,
+      "learned": 44
+    },
+    {
+      "root": 52064,
+      "family": "alternate",
+      "offline": 54,
+      "greedy": 35,
+      "recency": -8,
+      "frequency": -9,
+      "learned": 34
+    },
+    {
+      "root": 52065,
+      "family": "alternate",
+      "offline": 101,
+      "greedy": 67,
+      "recency": 90,
+      "frequency": 92,
+      "learned": 90
+    },
+    {
+      "root": 52066,
+      "family": "alternate",
+      "offline": 50,
+      "greedy": 20,
+      "recency": 36,
+      "frequency": 50,
+      "learned": 50
+    },
+    {
+      "root": 52067,
+      "family": "alternate",
+      "offline": 22,
+      "greedy": 21,
+      "recency": -11,
+      "frequency": -12,
+      "learned": -4
+    },
+    {
+      "root": 52068,
+      "family": "alternate",
+      "offline": 65,
+      "greedy": 50,
+      "recency": 28,
+      "frequency": 38,
+      "learned": 58
+    },
+    {
+      "root": 52069,
+      "family": "alternate",
+      "offline": 113,
+      "greedy": 95,
+      "recency": 78,
+      "frequency": 103,
+      "learned": 98
+    },
+    {
+      "root": 52070,
+      "family": "alternate",
+      "offline": 50,
+      "greedy": 20,
+      "recency": 9,
+      "frequency": 20,
+      "learned": 40
+    },
+    {
+      "root": 52071,
+      "family": "alternate",
+      "offline": 96,
+      "greedy": 74,
+      "recency": 22,
+      "frequency": 62,
+      "learned": 67
+    },
+    {
+      "root": 52072,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52073,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52074,
+      "family": "alternate",
+      "offline": 63,
+      "greedy": 47,
+      "recency": 32,
+      "frequency": 49,
+      "learned": 62
+    },
+    {
+      "root": 52075,
+      "family": "alternate",
+      "offline": 108,
+      "greedy": 93,
+      "recency": 104,
+      "frequency": 101,
+      "learned": 101
+    },
+    {
+      "root": 52076,
+      "family": "alternate",
+      "offline": 45,
+      "greedy": 43,
+      "recency": 4,
+      "frequency": 14,
+      "learned": 40
+    },
+    {
+      "root": 52077,
+      "family": "alternate",
+      "offline": 86,
+      "greedy": 44,
+      "recency": 71,
+      "frequency": 74,
+      "learned": 74
+    },
+    {
+      "root": 52078,
+      "family": "alternate",
+      "offline": 37,
+      "greedy": 12,
+      "recency": -1,
+      "frequency": -8,
+      "learned": 30
+    },
+    {
+      "root": 52079,
+      "family": "alternate",
+      "offline": 66,
+      "greedy": 42,
+      "recency": 21,
+      "frequency": 50,
+      "learned": 19
+    },
+    {
+      "root": 52080,
+      "family": "alternate",
+      "offline": 54,
+      "greedy": 35,
+      "recency": -4,
+      "frequency": 8,
+      "learned": 52
+    },
+    {
+      "root": 52081,
+      "family": "alternate",
+      "offline": 111,
+      "greedy": 94,
+      "recency": 68,
+      "frequency": 95,
+      "learned": 88
+    },
+    {
+      "root": 52082,
+      "family": "alternate",
+      "offline": 20,
+      "greedy": 12,
+      "recency": -9,
+      "frequency": -1,
+      "learned": 10
+    },
+    {
+      "root": 52083,
+      "family": "alternate",
+      "offline": 61,
+      "greedy": 34,
+      "recency": 18,
+      "frequency": 23,
+      "learned": 28
+    },
+    {
+      "root": 52084,
+      "family": "alternate",
+      "offline": 31,
+      "greedy": 26,
+      "recency": 4,
+      "frequency": 20,
+      "learned": 17
+    },
+    {
+      "root": 52085,
+      "family": "alternate",
+      "offline": 73,
+      "greedy": 54,
+      "recency": 0,
+      "frequency": 38,
+      "learned": 68
+    },
+    {
+      "root": 52086,
+      "family": "alternate",
+      "offline": 33,
+      "greedy": 23,
+      "recency": -10,
+      "frequency": 0,
+      "learned": -15
+    },
+    {
+      "root": 52087,
+      "family": "alternate",
+      "offline": 84,
+      "greedy": 70,
+      "recency": 39,
+      "frequency": 71,
+      "learned": 75
+    },
+    {
+      "root": 52088,
+      "family": "alternate",
+      "offline": 44,
+      "greedy": 35,
+      "recency": 16,
+      "frequency": 29,
+      "learned": 29
+    },
+    {
+      "root": 52089,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52090,
+      "family": "alternate",
+      "offline": 61,
+      "greedy": 55,
+      "recency": 41,
+      "frequency": 42,
+      "learned": 55
+    },
+    {
+      "root": 52091,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52092,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52093,
+      "family": "alternate",
+      "offline": 74,
+      "greedy": 56,
+      "recency": 25,
+      "frequency": 50,
+      "learned": 74
+    },
+    {
+      "root": 52094,
+      "family": "alternate",
+      "offline": 46,
+      "greedy": 34,
+      "recency": -6,
+      "frequency": 23,
+      "learned": 21
+    },
+    {
+      "root": 52095,
+      "family": "alternate",
+      "offline": 67,
+      "greedy": 50,
+      "recency": 29,
+      "frequency": 35,
+      "learned": 38
+    },
+    {
+      "root": 52096,
+      "family": "alternate",
+      "offline": 52,
+      "greedy": 43,
+      "recency": -10,
+      "frequency": 18,
+      "learned": 19
+    },
+    {
+      "root": 52097,
+      "family": "alternate",
+      "offline": 83,
+      "greedy": 80,
+      "recency": 67,
+      "frequency": 69,
+      "learned": 68
+    },
+    {
+      "root": 52098,
+      "family": "alternate",
+      "offline": 62,
+      "greedy": 51,
+      "recency": 14,
+      "frequency": 49,
+      "learned": 34
+    },
+    {
+      "root": 52099,
+      "family": "alternate",
+      "offline": 70,
+      "greedy": 39,
+      "recency": 49,
+      "frequency": 52,
+      "learned": 33
+    },
+    {
+      "root": 52100,
+      "family": "alternate",
+      "offline": 124,
+      "greedy": 108,
+      "recency": 78,
+      "frequency": 67,
+      "learned": 112
+    },
+    {
+      "root": 52101,
+      "family": "alternate",
+      "offline": 65,
+      "greedy": 45,
+      "recency": 5,
+      "frequency": 47,
+      "learned": 51
+    },
+    {
+      "root": 52102,
+      "family": "alternate",
+      "offline": 88,
+      "greedy": 80,
+      "recency": 50,
+      "frequency": 68,
+      "learned": 81
+    },
+    {
+      "root": 52103,
+      "family": "alternate",
+      "offline": 61,
+      "greedy": 53,
+      "recency": 26,
+      "frequency": 41,
+      "learned": 46
+    },
+    {
+      "root": 52104,
+      "family": "alternate",
+      "offline": 68,
+      "greedy": 46,
+      "recency": 8,
+      "frequency": 49,
+      "learned": 65
+    },
+    {
+      "root": 52105,
+      "family": "alternate",
+      "offline": 47,
+      "greedy": 23,
+      "recency": 15,
+      "frequency": 12,
+      "learned": 30
+    },
+    {
+      "root": 52106,
+      "family": "alternate",
+      "offline": 42,
+      "greedy": 16,
+      "recency": -18,
+      "frequency": -8,
+      "learned": 14
+    },
+    {
+      "root": 52107,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52108,
+      "family": "alternate",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 52109,
+      "family": "alternate",
+      "offline": 82,
+      "greedy": 61,
+      "recency": 53,
+      "frequency": 67,
+      "learned": 74
+    },
+    {
+      "root": 52110,
+      "family": "alternate",
+      "offline": 18,
+      "greedy": 12,
+      "recency": -3,
+      "frequency": -7,
+      "learned": 9
+    },
+    {
+      "root": 52111,
+      "family": "alternate",
+      "offline": 50,
+      "greedy": 24,
+      "recency": 3,
+      "frequency": 30,
+      "learned": 48
+    },
+    {
+      "root": 52112,
+      "family": "alternate",
+      "offline": 116,
+      "greedy": 90,
+      "recency": 68,
+      "frequency": 95,
+      "learned": 106
+    },
+    {
+      "root": 52113,
+      "family": "alternate",
+      "offline": 55,
+      "greedy": 26,
+      "recency": 27,
+      "frequency": 36,
+      "learned": 36
+    },
+    {
+      "root": 52114,
+      "family": "alternate",
+      "offline": 93,
+      "greedy": 79,
+      "recency": 51,
+      "frequency": 54,
+      "learned": 89
+    },
+    {
+      "root": 52115,
+      "family": "alternate",
+      "offline": 61,
+      "greedy": 37,
+      "recency": 7,
+      "frequency": -11,
+      "learned": -10
+    },
+    {
+      "root": 52116,
+      "family": "alternate",
+      "offline": 95,
+      "greedy": 29,
+      "recency": 80,
+      "frequency": 80,
+      "learned": 90
+    },
+    {
+      "root": 52117,
+      "family": "alternate",
+      "offline": 51,
+      "greedy": 19,
+      "recency": -9,
+      "frequency": -13,
+      "learned": 51
+    },
+    {
+      "root": 52118,
+      "family": "alternate",
+      "offline": 36,
+      "greedy": 20,
+      "recency": 10,
+      "frequency": 4,
+      "learned": -10
+    },
+    {
+      "root": 52119,
+      "family": "alternate",
+      "offline": 48,
+      "greedy": 25,
+      "recency": 11,
+      "frequency": 40,
+      "learned": 41
+    },
+    {
+      "root": 53000,
+      "family": "shift",
+      "offline": 109,
+      "greedy": 56,
+      "recency": 94,
+      "frequency": 95,
+      "learned": 94
+    },
+    {
+      "root": 53001,
+      "family": "shift",
+      "offline": 147,
+      "greedy": 75,
+      "recency": 146,
+      "frequency": 144,
+      "learned": 145
+    },
+    {
+      "root": 53002,
+      "family": "shift",
+      "offline": 127,
+      "greedy": 74,
+      "recency": 119,
+      "frequency": 120,
+      "learned": 92
+    },
+    {
+      "root": 53003,
+      "family": "shift",
+      "offline": 173,
+      "greedy": 139,
+      "recency": 166,
+      "frequency": 161,
+      "learned": 144
+    },
+    {
+      "root": 53004,
+      "family": "shift",
+      "offline": 112,
+      "greedy": 73,
+      "recency": 102,
+      "frequency": 109,
+      "learned": 103
+    },
+    {
+      "root": 53005,
+      "family": "shift",
+      "offline": 166,
+      "greedy": 162,
+      "recency": 166,
+      "frequency": 162,
+      "learned": 166
+    },
+    {
+      "root": 53006,
+      "family": "shift",
+      "offline": 137,
+      "greedy": 102,
+      "recency": 94,
+      "frequency": 116,
+      "learned": 89
+    },
+    {
+      "root": 53007,
+      "family": "shift",
+      "offline": 163,
+      "greedy": 83,
+      "recency": 158,
+      "frequency": 153,
+      "learned": 158
+    },
+    {
+      "root": 53008,
+      "family": "shift",
+      "offline": 103,
+      "greedy": 89,
+      "recency": 71,
+      "frequency": 67,
+      "learned": 77
+    },
+    {
+      "root": 53009,
+      "family": "shift",
+      "offline": 139,
+      "greedy": 83,
+      "recency": 133,
+      "frequency": 131,
+      "learned": 115
+    },
+    {
+      "root": 53010,
+      "family": "shift",
+      "offline": 132,
+      "greedy": 17,
+      "recency": 128,
+      "frequency": 111,
+      "learned": 117
+    },
+    {
+      "root": 53011,
+      "family": "shift",
+      "offline": 105,
+      "greedy": 52,
+      "recency": 65,
+      "frequency": 63,
+      "learned": 63
+    },
+    {
+      "root": 53012,
+      "family": "shift",
+      "offline": 86,
+      "greedy": 83,
+      "recency": 82,
+      "frequency": 76,
+      "learned": 82
+    },
+    {
+      "root": 53013,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53014,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53015,
+      "family": "shift",
+      "offline": 42,
+      "greedy": 30,
+      "recency": -6,
+      "frequency": 41,
+      "learned": 31
+    },
+    {
+      "root": 53016,
+      "family": "shift",
+      "offline": 199,
+      "greedy": 56,
+      "recency": 192,
+      "frequency": 195,
+      "learned": 181
+    },
+    {
+      "root": 53017,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": -2,
+      "frequency": -2,
+      "learned": -2
+    },
+    {
+      "root": 53018,
+      "family": "shift",
+      "offline": 105,
+      "greedy": 91,
+      "recency": 103,
+      "frequency": 103,
+      "learned": 103
+    },
+    {
+      "root": 53019,
+      "family": "shift",
+      "offline": 153,
+      "greedy": 114,
+      "recency": 132,
+      "frequency": 127,
+      "learned": 135
+    },
+    {
+      "root": 53020,
+      "family": "shift",
+      "offline": 162,
+      "greedy": 79,
+      "recency": 154,
+      "frequency": 154,
+      "learned": 148
+    },
+    {
+      "root": 53021,
+      "family": "shift",
+      "offline": 131,
+      "greedy": 61,
+      "recency": 125,
+      "frequency": 99,
+      "learned": 119
+    },
+    {
+      "root": 53022,
+      "family": "shift",
+      "offline": 100,
+      "greedy": 70,
+      "recency": 81,
+      "frequency": 81,
+      "learned": 81
+    },
+    {
+      "root": 53023,
+      "family": "shift",
+      "offline": 156,
+      "greedy": 110,
+      "recency": 154,
+      "frequency": 135,
+      "learned": 154
+    },
+    {
+      "root": 53024,
+      "family": "shift",
+      "offline": 108,
+      "greedy": 89,
+      "recency": 100,
+      "frequency": 96,
+      "learned": 102
+    },
+    {
+      "root": 53025,
+      "family": "shift",
+      "offline": 197,
+      "greedy": 162,
+      "recency": 176,
+      "frequency": 193,
+      "learned": 174
+    },
+    {
+      "root": 53026,
+      "family": "shift",
+      "offline": 106,
+      "greedy": 24,
+      "recency": 80,
+      "frequency": 92,
+      "learned": 53
+    },
+    {
+      "root": 53027,
+      "family": "shift",
+      "offline": 115,
+      "greedy": 41,
+      "recency": 89,
+      "frequency": 97,
+      "learned": 66
+    },
+    {
+      "root": 53028,
+      "family": "shift",
+      "offline": 155,
+      "greedy": 114,
+      "recency": 135,
+      "frequency": 131,
+      "learned": 135
+    },
+    {
+      "root": 53029,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53030,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53031,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53032,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": -1,
+      "frequency": 0,
+      "learned": -5
+    },
+    {
+      "root": 53033,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53034,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53035,
+      "family": "shift",
+      "offline": 87,
+      "greedy": 60,
+      "recency": 55,
+      "frequency": 70,
+      "learned": 66
+    },
+    {
+      "root": 53036,
+      "family": "shift",
+      "offline": 101,
+      "greedy": 52,
+      "recency": 84,
+      "frequency": 92,
+      "learned": 42
+    },
+    {
+      "root": 53037,
+      "family": "shift",
+      "offline": 86,
+      "greedy": 10,
+      "recency": 71,
+      "frequency": -11,
+      "learned": -4
+    },
+    {
+      "root": 53038,
+      "family": "shift",
+      "offline": 129,
+      "greedy": 73,
+      "recency": 107,
+      "frequency": 103,
+      "learned": 102
+    },
+    {
+      "root": 53039,
+      "family": "shift",
+      "offline": 171,
+      "greedy": 159,
+      "recency": 166,
+      "frequency": 168,
+      "learned": 168
+    },
+    {
+      "root": 53040,
+      "family": "shift",
+      "offline": 159,
+      "greedy": 119,
+      "recency": 119,
+      "frequency": 132,
+      "learned": 135
+    },
+    {
+      "root": 53041,
+      "family": "shift",
+      "offline": 151,
+      "greedy": 134,
+      "recency": 125,
+      "frequency": 133,
+      "learned": 119
+    },
+    {
+      "root": 53042,
+      "family": "shift",
+      "offline": 110,
+      "greedy": 94,
+      "recency": 108,
+      "frequency": 108,
+      "learned": 108
+    },
+    {
+      "root": 53043,
+      "family": "shift",
+      "offline": 134,
+      "greedy": 81,
+      "recency": 114,
+      "frequency": 107,
+      "learned": 108
+    },
+    {
+      "root": 53044,
+      "family": "shift",
+      "offline": 167,
+      "greedy": 165,
+      "recency": 167,
+      "frequency": 167,
+      "learned": 165
+    },
+    {
+      "root": 53045,
+      "family": "shift",
+      "offline": 149,
+      "greedy": 127,
+      "recency": 144,
+      "frequency": 144,
+      "learned": 137
+    },
+    {
+      "root": 53046,
+      "family": "shift",
+      "offline": 117,
+      "greedy": 108,
+      "recency": 98,
+      "frequency": 116,
+      "learned": 97
+    },
+    {
+      "root": 53047,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53048,
+      "family": "shift",
+      "offline": 119,
+      "greedy": 67,
+      "recency": 109,
+      "frequency": 101,
+      "learned": 119
+    },
+    {
+      "root": 53049,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53050,
+      "family": "shift",
+      "offline": 59,
+      "greedy": 30,
+      "recency": -1,
+      "frequency": -3,
+      "learned": -7
+    },
+    {
+      "root": 53051,
+      "family": "shift",
+      "offline": 137,
+      "greedy": 114,
+      "recency": 120,
+      "frequency": 130,
+      "learned": 117
+    },
+    {
+      "root": 53052,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53053,
+      "family": "shift",
+      "offline": 99,
+      "greedy": 71,
+      "recency": 68,
+      "frequency": 75,
+      "learned": 75
+    },
+    {
+      "root": 53054,
+      "family": "shift",
+      "offline": 181,
+      "greedy": 149,
+      "recency": 167,
+      "frequency": 181,
+      "learned": 177
+    },
+    {
+      "root": 53055,
+      "family": "shift",
+      "offline": 155,
+      "greedy": 148,
+      "recency": 135,
+      "frequency": 145,
+      "learned": 130
+    },
+    {
+      "root": 53056,
+      "family": "shift",
+      "offline": 156,
+      "greedy": 131,
+      "recency": 139,
+      "frequency": 77,
+      "learned": 148
+    },
+    {
+      "root": 53057,
+      "family": "shift",
+      "offline": 112,
+      "greedy": 28,
+      "recency": 95,
+      "frequency": 95,
+      "learned": -9
+    },
+    {
+      "root": 53058,
+      "family": "shift",
+      "offline": 128,
+      "greedy": 2,
+      "recency": 121,
+      "frequency": 118,
+      "learned": 107
+    },
+    {
+      "root": 53059,
+      "family": "shift",
+      "offline": 99,
+      "greedy": 49,
+      "recency": 80,
+      "frequency": 73,
+      "learned": 59
+    },
+    {
+      "root": 53060,
+      "family": "shift",
+      "offline": 153,
+      "greedy": 130,
+      "recency": 144,
+      "frequency": 143,
+      "learned": 139
+    },
+    {
+      "root": 53061,
+      "family": "shift",
+      "offline": 147,
+      "greedy": 98,
+      "recency": 147,
+      "frequency": 134,
+      "learned": 130
+    },
+    {
+      "root": 53062,
+      "family": "shift",
+      "offline": 180,
+      "greedy": 141,
+      "recency": 177,
+      "frequency": 171,
+      "learned": 167
+    },
+    {
+      "root": 53063,
+      "family": "shift",
+      "offline": 155,
+      "greedy": 120,
+      "recency": 129,
+      "frequency": 120,
+      "learned": 123
+    },
+    {
+      "root": 53064,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53065,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53066,
+      "family": "shift",
+      "offline": 28,
+      "greedy": 21,
+      "recency": 25,
+      "frequency": 22,
+      "learned": 21
+    },
+    {
+      "root": 53067,
+      "family": "shift",
+      "offline": 117,
+      "greedy": 64,
+      "recency": 100,
+      "frequency": 82,
+      "learned": 83
+    },
+    {
+      "root": 53068,
+      "family": "shift",
+      "offline": 129,
+      "greedy": 103,
+      "recency": 124,
+      "frequency": 115,
+      "learned": 103
+    },
+    {
+      "root": 53069,
+      "family": "shift",
+      "offline": 65,
+      "greedy": 54,
+      "recency": 58,
+      "frequency": 39,
+      "learned": 54
+    },
+    {
+      "root": 53070,
+      "family": "shift",
+      "offline": 69,
+      "greedy": 2,
+      "recency": -4,
+      "frequency": 48,
+      "learned": -4
+    },
+    {
+      "root": 53071,
+      "family": "shift",
+      "offline": 69,
+      "greedy": 0,
+      "recency": -6,
+      "frequency": -8,
+      "learned": 18
+    },
+    {
+      "root": 53072,
+      "family": "shift",
+      "offline": 192,
+      "greedy": 180,
+      "recency": 181,
+      "frequency": 173,
+      "learned": 181
+    },
+    {
+      "root": 53073,
+      "family": "shift",
+      "offline": 167,
+      "greedy": 94,
+      "recency": 160,
+      "frequency": 153,
+      "learned": 154
+    },
+    {
+      "root": 53074,
+      "family": "shift",
+      "offline": 147,
+      "greedy": 131,
+      "recency": 132,
+      "frequency": 145,
+      "learned": 132
+    },
+    {
+      "root": 53075,
+      "family": "shift",
+      "offline": 152,
+      "greedy": 119,
+      "recency": 142,
+      "frequency": 139,
+      "learned": 146
+    },
+    {
+      "root": 53076,
+      "family": "shift",
+      "offline": 140,
+      "greedy": 112,
+      "recency": 119,
+      "frequency": 108,
+      "learned": 119
+    },
+    {
+      "root": 53077,
+      "family": "shift",
+      "offline": 128,
+      "greedy": 67,
+      "recency": 124,
+      "frequency": 109,
+      "learned": 99
+    },
+    {
+      "root": 53078,
+      "family": "shift",
+      "offline": 102,
+      "greedy": 50,
+      "recency": 65,
+      "frequency": 87,
+      "learned": 84
+    },
+    {
+      "root": 53079,
+      "family": "shift",
+      "offline": 145,
+      "greedy": 115,
+      "recency": 129,
+      "frequency": 136,
+      "learned": 109
+    },
+    {
+      "root": 53080,
+      "family": "shift",
+      "offline": 132,
+      "greedy": 61,
+      "recency": 93,
+      "frequency": 105,
+      "learned": 95
+    },
+    {
+      "root": 53081,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53082,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53083,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53084,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53085,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53086,
+      "family": "shift",
+      "offline": 105,
+      "greedy": 45,
+      "recency": 91,
+      "frequency": 87,
+      "learned": 103
+    },
+    {
+      "root": 53087,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53088,
+      "family": "shift",
+      "offline": 64,
+      "greedy": 5,
+      "recency": -7,
+      "frequency": 62,
+      "learned": 56
+    },
+    {
+      "root": 53089,
+      "family": "shift",
+      "offline": 122,
+      "greedy": 52,
+      "recency": 114,
+      "frequency": 106,
+      "learned": 112
+    },
+    {
+      "root": 53090,
+      "family": "shift",
+      "offline": 105,
+      "greedy": 103,
+      "recency": -9,
+      "frequency": 94,
+      "learned": 102
+    },
+    {
+      "root": 53091,
+      "family": "shift",
+      "offline": 106,
+      "greedy": 5,
+      "recency": 86,
+      "frequency": 93,
+      "learned": 53
+    },
+    {
+      "root": 53092,
+      "family": "shift",
+      "offline": 124,
+      "greedy": 80,
+      "recency": 78,
+      "frequency": 100,
+      "learned": 84
+    },
+    {
+      "root": 53093,
+      "family": "shift",
+      "offline": 89,
+      "greedy": 45,
+      "recency": 74,
+      "frequency": 75,
+      "learned": 62
+    },
+    {
+      "root": 53094,
+      "family": "shift",
+      "offline": 136,
+      "greedy": 41,
+      "recency": 132,
+      "frequency": 132,
+      "learned": 132
+    },
+    {
+      "root": 53095,
+      "family": "shift",
+      "offline": 174,
+      "greedy": 156,
+      "recency": 166,
+      "frequency": 166,
+      "learned": 160
+    },
+    {
+      "root": 53096,
+      "family": "shift",
+      "offline": 140,
+      "greedy": 91,
+      "recency": 140,
+      "frequency": 128,
+      "learned": 134
+    },
+    {
+      "root": 53097,
+      "family": "shift",
+      "offline": 115,
+      "greedy": 29,
+      "recency": 110,
+      "frequency": 98,
+      "learned": 115
+    },
+    {
+      "root": 53098,
+      "family": "shift",
+      "offline": 134,
+      "greedy": 99,
+      "recency": 134,
+      "frequency": 100,
+      "learned": 117
+    },
+    {
+      "root": 53099,
+      "family": "shift",
+      "offline": 130,
+      "greedy": 109,
+      "recency": 87,
+      "frequency": 116,
+      "learned": 130
+    },
+    {
+      "root": 53100,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53101,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53102,
+      "family": "shift",
+      "offline": 128,
+      "greedy": 78,
+      "recency": 121,
+      "frequency": 100,
+      "learned": 109
+    },
+    {
+      "root": 53103,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53104,
+      "family": "shift",
+      "offline": 121,
+      "greedy": 93,
+      "recency": 97,
+      "frequency": 100,
+      "learned": 115
+    },
+    {
+      "root": 53105,
+      "family": "shift",
+      "offline": 135,
+      "greedy": 82,
+      "recency": 130,
+      "frequency": 119,
+      "learned": 127
+    },
+    {
+      "root": 53106,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": -8,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53107,
+      "family": "shift",
+      "offline": 198,
+      "greedy": 185,
+      "recency": 198,
+      "frequency": 194,
+      "learned": 195
+    },
+    {
+      "root": 53108,
+      "family": "shift",
+      "offline": 174,
+      "greedy": 130,
+      "recency": 152,
+      "frequency": 166,
+      "learned": 166
+    },
+    {
+      "root": 53109,
+      "family": "shift",
+      "offline": 122,
+      "greedy": 40,
+      "recency": 98,
+      "frequency": 105,
+      "learned": 98
+    },
+    {
+      "root": 53110,
+      "family": "shift",
+      "offline": 154,
+      "greedy": 65,
+      "recency": 132,
+      "frequency": 139,
+      "learned": 143
+    },
+    {
+      "root": 53111,
+      "family": "shift",
+      "offline": 173,
+      "greedy": 127,
+      "recency": 159,
+      "frequency": 159,
+      "learned": 111
+    },
+    {
+      "root": 53112,
+      "family": "shift",
+      "offline": 98,
+      "greedy": 46,
+      "recency": 67,
+      "frequency": 80,
+      "learned": 80
+    },
+    {
+      "root": 53113,
+      "family": "shift",
+      "offline": 89,
+      "greedy": 31,
+      "recency": 85,
+      "frequency": 68,
+      "learned": 76
+    },
+    {
+      "root": 53114,
+      "family": "shift",
+      "offline": 121,
+      "greedy": 91,
+      "recency": 91,
+      "frequency": 110,
+      "learned": 95
+    },
+    {
+      "root": 53115,
+      "family": "shift",
+      "offline": 174,
+      "greedy": 59,
+      "recency": 164,
+      "frequency": 150,
+      "learned": 157
+    },
+    {
+      "root": 53116,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53117,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    },
+    {
+      "root": 53118,
+      "family": "shift",
+      "offline": 88,
+      "greedy": 35,
+      "recency": 86,
+      "frequency": 86,
+      "learned": 86
+    },
+    {
+      "root": 53119,
+      "family": "shift",
+      "offline": 0,
+      "greedy": 0,
+      "recency": 0,
+      "frequency": 0,
+      "learned": 0
+    }
+  ]
+}
