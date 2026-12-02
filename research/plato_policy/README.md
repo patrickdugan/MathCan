@@ -1,0 +1,3 @@
+# Policy-indexed observational quotient
+
+Draft Lean source; compiler unavailable in the execution environment. Replay with `lake env lean research/plato_policy/PolicyQuotient.lean` under the repository's pinned Lean 4.35.0. The file states observation and transition compatibility, projection surjectivity, nested projection composition, and the information-theoretic obstruction to a global inverse when a fiber has two distinct elements. No claim of kernel acceptance or axiom audit is made. Next: formalize finite partition refinement minimality and the orbit counting theorem, then connect to the exact finite-state witness ledger in LoopedTransformers PR #440.
