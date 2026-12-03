@@ -1,0 +1,50 @@
+name: ISP-08 quantitative finite reach
+on:
+  pull_request:
+    paths: ['research/isp08/**', 'tests/test_isp08.py', 'MathCan/ISPQuantitativeReach.lean', '.github/workflows/isp08.yml']
+  push:
+    paths: ['research/isp08/**', 'tests/test_isp08.py', 'MathCan/ISPQuantitativeReach.lean', '.github/workflows/isp08.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact inverse and threshold tests
+        run: python -m unittest tests.test_isp08 -v
+      - name: Capped quantitative replay
+        run: timeout 30s python -m research.isp08.run --output runs/isp08
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isp08-quantitative-receipt
+          path: runs/isp08/
+          if-no-files-found: error
+  lean-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Pinned kernel and all-theorem axiom audit
+        run: python research/isp08/check_lean.py --output runs/isp08/lean_receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isp08-lean-receipt
+          path: runs/isp08/lean_receipt.json
+          if-no-files-found: error
