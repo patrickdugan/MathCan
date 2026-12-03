@@ -1,5 +1,13 @@
 # MathCan
 
+## Quantitative polynomial reach
+
+[ISP-08](research/isp08/README.md) computes exact finite coefficient costs and
+restricted-seed reach margins, derives a positive margin for the pinned 30D
+ISP-01 seed, and certifies the dimension required by an explicit Split multiplier
+family. Eleven Lean declarations check diagonal coefficient recovery and strict
+integer error thresholds. The experiment uses bounded CPU arithmetic.
+
 ## Collatz resonance
 
 The [Collatz resonance package](research/collatz_resonance/README.md) replays
