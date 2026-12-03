@@ -1,0 +1,27 @@
+name: ISP-12 sharp convolution
+on:
+  pull_request:
+    paths: ['research/isp12/**', '.github/workflows/isp12.yml']
+  push:
+    paths: ['research/isp12/**', '.github/workflows/isp12.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest research.isp12.test_sharp -v
+      - run: timeout 25s python -m research.isp12.run --output /tmp/isp12.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isp12-exact-receipt
+          path: /tmp/isp12.json
+          if-no-files-found: error
