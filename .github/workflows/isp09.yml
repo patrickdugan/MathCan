@@ -1,0 +1,26 @@
+name: ISP-09 matrix-free Split
+on:
+  pull_request:
+    paths: ['research/isp09/**', '.github/workflows/isp09.yml']
+  push:
+    paths: ['research/isp09/**', '.github/workflows/isp09.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structured:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest research.isp09.test_structured -v
+      - run: timeout 25s python -m research.isp09.run --output /tmp/isp09.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isp09-structured-receipt
+          path: /tmp/isp09.json
