@@ -1,0 +1,10 @@
+{
+  "schema": "cert-dyn-08-simplex-v1",
+  "cases": 128,
+  "primal_dual_equalities": 256,
+  "enumerated_grid_assignments": 20536,
+  "strict_width_improvements": 128,
+  "inward_or_infeasible_mutations_rejected": 258,
+  "aggregate_width_ratio": 1.5146427749052773,
+  "scope": "exact integer simplex extrema and independent exhaustive discrete reference; primal-dual equality establishes continuous LP optimum on the box-constrained simplex"
+}
