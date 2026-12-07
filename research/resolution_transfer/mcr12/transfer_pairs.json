@@ -82,5 +82,23 @@
     "target": "MathCan.ResolutionTransfer.NonzeroTarget.regularSquareShift",
     "mechanism": "rank-stratum dimension arithmetic",
     "prompt": "Separate the regular rank-s contribution from the smaller zero-product stratum."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.bilinearExpansion",
+    "target": "MathCan.ResolutionTransfer.ResidualPower.dividedSumTelescopes",
+    "mechanism": "polynomial telescoping",
+    "prompt": "Reconstruct the divided-difference identity by induction and distributive algebra."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Jordan.sharedPowerScalar",
+    "target": "MathCan.ResolutionTransfer.ResidualPower.residualScalarFactor",
+    "mechanism": "shared-factor polynomial recurrence",
+    "prompt": "Recover the scalar residual factorization at arbitrary natural power by induction."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.ResidualPower.squareDividedDifference",
+    "target": "MathCan.ResolutionTransfer.ResidualPower.Finite.case01",
+    "mechanism": "spectral count arithmetic",
+    "prompt": "Use the distinct-eigenvalue and equal-eigenvalue criteria to reconstruct this closed integer spectrum certificate."
   }
 ]
