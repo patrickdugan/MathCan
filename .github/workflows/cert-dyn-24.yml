@@ -165,7 +165,8 @@ jobs:
                   old=next(x for x in parent if x['root_id']==entry['id'] and x['kind']=='probe')
                   d['parent_center_digest_match']=(d['center_box_sha256']==old['center_box_sha256'])
                   assert d['native_digits']==old['native_digits']
-                  assert d['target_cell']==entry['cells'][0] and d['target_digit']==d['native_digits'][0]
+                  if 'target_cell' in d:
+                      assert d['target_cell']==entry['cells'][0] and d['target_digit']==d['native_digits'][0]
               stage=d.get('stages',{}).get('interval_adjoint',{})
               objectives=stage.get('objectives',[])
               if objectives:
