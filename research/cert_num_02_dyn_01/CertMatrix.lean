@@ -42,7 +42,7 @@ theorem ldlt2 (l d e x y : ℝ) (hd : 0 < d) (he : 0 < e)
       d*(x+l*y)^2 + e*y^2 := by ring
   rw [hid]
   by_cases hy : y = 0
-  · have hx : x ≠ 0 := hn.resolve_right hy
+  · have hx : x ≠ 0 := hn.resolve_right (fun h => h hy)
     have hx2 : 0 < x^2 := sq_pos_of_ne_zero hx
     simpa [hy] using mul_pos hd hx2
   · exact add_pos_of_nonneg_of_pos
