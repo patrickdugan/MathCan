@@ -22,6 +22,9 @@ jobs:
           node research/resolution_transfer/mcr02_03/generate.mjs > /tmp/mcr0203.jsonl 2> /tmp/mcr0203-receipt.json
           cmp /tmp/mcr0203.jsonl research/resolution_transfer/mcr02_03/raw_fixtures.jsonl
           cmp /tmp/mcr0203-receipt.json research/resolution_transfer/mcr02_03/receipt.json
+          node research/resolution_transfer/mcr03b_06/generate.mjs > /tmp/mcr03b_06.jsonl 2> /tmp/mcr03b_06.json
+          cmp /tmp/mcr03b_06.jsonl research/resolution_transfer/mcr03b_06/raw_fixtures.jsonl
+          cmp /tmp/mcr03b_06.json research/resolution_transfer/mcr03b_06/receipt.json
       - name: Install pinned Lean
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -41,4 +44,5 @@ jobs:
           name: mcr-resolution-receipts
           path: |
             /tmp/mcr0203-receipt.json
+            /tmp/mcr03b_06.json
             /tmp/mcr-lean/
