@@ -1,0 +1,199 @@
+{
+  "checks": 90,
+  "full_horizon_kernel_comparisons": [
+    {
+      "case": 0,
+      "dt": 0.025,
+      "order": 0,
+      "error": 0.0
+    },
+    {
+      "case": 0,
+      "dt": 0.025,
+      "order": 1,
+      "error": 0.0
+    },
+    {
+      "case": 0,
+      "dt": 0.025,
+      "order": 2,
+      "error": 0.0
+    },
+    {
+      "case": 0,
+      "dt": 0.025,
+      "order": 3,
+      "error": 0.0
+    },
+    {
+      "case": 0,
+      "dt": 0.0125,
+      "order": 0,
+      "error": 0.0
+    },
+    {
+      "case": 0,
+      "dt": 0.0125,
+      "order": 1,
+      "error": 0.0
+    },
+    {
+      "case": 0,
+      "dt": 0.0125,
+      "order": 2,
+      "error": 0.0
+    },
+    {
+      "case": 0,
+      "dt": 0.0125,
+      "order": 3,
+      "error": 0.0
+    },
+    {
+      "case": 1,
+      "dt": 0.025,
+      "order": 0,
+      "error": 0.0
+    },
+    {
+      "case": 1,
+      "dt": 0.025,
+      "order": 1,
+      "error": 0.0
+    },
+    {
+      "case": 1,
+      "dt": 0.025,
+      "order": 2,
+      "error": 0.0
+    },
+    {
+      "case": 1,
+      "dt": 0.025,
+      "order": 3,
+      "error": 0.0
+    },
+    {
+      "case": 1,
+      "dt": 0.0125,
+      "order": 0,
+      "error": 0.0
+    },
+    {
+      "case": 1,
+      "dt": 0.0125,
+      "order": 1,
+      "error": 0.0
+    },
+    {
+      "case": 1,
+      "dt": 0.0125,
+      "order": 2,
+      "error": 0.0
+    },
+    {
+      "case": 1,
+      "dt": 0.0125,
+      "order": 3,
+      "error": 0.0
+    },
+    {
+      "case": 2,
+      "dt": 0.025,
+      "order": 0,
+      "error": 0.0
+    },
+    {
+      "case": 2,
+      "dt": 0.025,
+      "order": 1,
+      "error": 0.0
+    },
+    {
+      "case": 2,
+      "dt": 0.025,
+      "order": 2,
+      "error": 0.0
+    },
+    {
+      "case": 2,
+      "dt": 0.025,
+      "order": 3,
+      "error": 0.0
+    },
+    {
+      "case": 2,
+      "dt": 0.0125,
+      "order": 0,
+      "error": 0.0
+    },
+    {
+      "case": 2,
+      "dt": 0.0125,
+      "order": 1,
+      "error": 0.0
+    },
+    {
+      "case": 2,
+      "dt": 0.0125,
+      "order": 2,
+      "error": 0.0
+    },
+    {
+      "case": 2,
+      "dt": 0.0125,
+      "order": 3,
+      "error": 0.0
+    },
+    {
+      "case": 3,
+      "dt": 0.025,
+      "order": 0,
+      "error": 0.0
+    },
+    {
+      "case": 3,
+      "dt": 0.025,
+      "order": 1,
+      "error": 0.0
+    },
+    {
+      "case": 3,
+      "dt": 0.025,
+      "order": 2,
+      "error": 0.0
+    },
+    {
+      "case": 3,
+      "dt": 0.025,
+      "order": 3,
+      "error": 0.0
+    },
+    {
+      "case": 3,
+      "dt": 0.0125,
+      "order": 0,
+      "error": 0.0
+    },
+    {
+      "case": 3,
+      "dt": 0.0125,
+      "order": 1,
+      "error": 0.0
+    },
+    {
+      "case": 3,
+      "dt": 0.0125,
+      "order": 2,
+      "error": 0.0
+    },
+    {
+      "case": 3,
+      "dt": 0.0125,
+      "order": 3,
+      "error": 0.0
+    }
+  ],
+  "max_kernel_gap": 0.0,
+  "unique_primary_and_confirmation_base_seeds": 80
+}
