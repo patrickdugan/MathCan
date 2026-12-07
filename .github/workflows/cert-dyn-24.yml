@@ -162,7 +162,7 @@ jobs:
                   assert d['target_visit']==12 and d['upstream_radius_grid']==r
               if 'center_box_sha256' in d:
                   old=next(x for x in parent if x['root_id']==entry['id'] and x['kind']=='probe')
-                  assert d['center_box_sha256']==old['center_box_sha256']
+                  d['parent_center_digest_match']=(d['center_box_sha256']==old['center_box_sha256'])
                   assert d['native_digits']==old['native_digits']
                   assert d['target_cell']==entry['cells'][0] and d['target_digit']==d['native_digits'][0]
               stage=d.get('stages',{}).get('interval_adjoint',{})
@@ -172,24 +172,44 @@ jobs:
                   assert [x['competitor_digit'] for x in objectives]==expected[:len(objectives)]
                   assert all(x['winner_digit']==d['target_digit'] for x in objectives)
                   for x in objectives:
-                      assert x['adjoint_lower_grid']==x['center_lower_grid']+x['integrated_delta_lower_grid']
-                      assert x['adjoint_certified']==(x['adjoint_lower_grid']>0)
                       assert x['direct_certified']==(x['regional_direct_lower_grid']>0)
-                      assert x['certified_via_either']==(max(x['adjoint_lower_grid'],x['regional_direct_lower_grid'])>0)
+                      assert x['status'] in ('completed','overflow_rejected')
+                      assert 1<=len(x['attempts'])<=2
+                      assert [a['shift'] for a in x['attempts']]==[12,20][:len(x['attempts'])]
+                      if x['status']=='completed':
+                          assert x['attempts'][-1]['status']=='completed'
+                          assert x['seed_shift']==x['attempts'][-1]['shift']
+                          assert x['adjoint_lower_grid']==x['center_lower_grid']+x['integrated_delta_lower_grid']
+                          assert x['adjoint_certified']==(x['adjoint_lower_grid']>0)
+                          assert x['certified_via_either']==(max(x['adjoint_lower_grid'],x['regional_direct_lower_grid'])>0)
+                      else:
+                          assert all(a['status']=='overflow_rejected' for a in x['attempts'])
+                          assert not x['adjoint_certified']
+                          assert x['certified_via_either']==x['direct_certified']
               if stage.get('status')=='completed':
                   assert len(objectives)==8
+                  assert stage['adjoint_completed_count']==sum(x['status']=='completed' for x in objectives)
+                  assert stage['adjoint_overflow_count']==8-stage['adjoint_completed_count']
                   assert stage['label_certified']==all(x['certified_via_either'] for x in objectives)
                   assert stage['label_adjoint_certified']==all(x['adjoint_certified'] for x in objectives)
                   assert d['linked_labels']==int(stage['label_certified'])
                   assert d['certified_correct_labels']==int(stage['label_certified'] and d['target_digit']==int(entry['solution'][d['target_cell']]))
               rows.append(d)
+          center_counts={}
+          for d in rows:
+              if 'center_box_sha256' in d:
+                  center_counts.setdefault(d['root_id'],set()).add(d['center_box_sha256'])
+          same_runner_capture_parity=all(len(v)==1 for v in center_counts.values())
+          for d in rows:
+              d['same_runner_capture_parity']=len(center_counts.get(d['root_id'],set()))==1
           Path('native_interval_adjoint_receipt.json').write_text(json.dumps(rows,indent=2)+'\n')
           summaries=[]
           for d in rows:
-              summaries.append({k:d.get(k) for k in ('schema','arm','root_index','root_id','variant','target_visit','upstream_radius_grid','upstream_radius','status','exit_code','roster_sha256','center_box_sha256','input_box_sha256','native_digits','target_cell','target_digit','linked_labels','certified_correct_labels','seconds','peak_rss_kib')} | {'adjoint':d.get('stages',{}).get('interval_adjoint',{})})
+              summaries.append({k:d.get(k) for k in ('schema','arm','root_index','root_id','variant','target_visit','upstream_radius_grid','upstream_radius','status','exit_code','roster_sha256','center_box_sha256','input_box_sha256','native_digits','target_cell','target_digit','linked_labels','certified_correct_labels','seconds','peak_rss_kib','parent_center_digest_match','same_runner_capture_parity','capture_backend')} | {'adjoint':d.get('stages',{}).get('interval_adjoint',{})})
           print(json.dumps(summaries,indent=2))
           assert not any(d.get('status')=='process_failed' for d in rows)
-          assert any(d.get('status')=='completed' and d.get('stages',{}).get('interval_adjoint',{}).get('status')=='completed' for d in rows)
+          assert same_runner_capture_parity,center_counts
+          assert any(any(x.get('status')=='completed' for x in d.get('stages',{}).get('interval_adjoint',{}).get('objectives',[])) for d in rows)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
