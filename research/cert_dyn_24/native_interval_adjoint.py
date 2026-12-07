@@ -7,6 +7,7 @@ two-block stack. The earlier trajectory supplies the center, not a proof.
 import argparse
 import hashlib
 import json
+import platform
 import resource
 import sys
 import time
@@ -156,6 +157,11 @@ def main():
         winners=native_logits.argmax(dim=-1).tolist()
         assert [w+1 for w in winners]==rec["native_digits"]
     assert tuple(x0.shape)==tuple(x1.shape)==(97,512)
+    cpu_info=Path("/proc/cpuinfo")
+    cpu_model=next((line.split(":",1)[1].strip() for line in cpu_info.read_text().splitlines()
+                    if line.startswith("model name") and ":" in line),"unknown") if cpu_info.exists() else "unknown"
+    rec["capture_backend"]={"torch_version":str(torch.__version__),"platform":platform.machine(),
+                            "cpu_model":cpu_model,"threads":torch.get_num_threads()}
     rec.update(input_dimension=x0.numel(),source_two_block_link_exact_fp32=True,
         source_h_cycle_capture_count=len(events),
         center_box_sha256=box_digest(LinkGrid(GRID_BITS).ingress(x0,0)))
