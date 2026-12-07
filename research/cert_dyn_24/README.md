@@ -1,0 +1,39 @@
+# CERT-DYN-24: regional interval adjoints at correct H12 states
+
+Stacked on MathCan draft PR #347 at c4bae3d79d4df35aa87b11a7452612056cc1bd73. Parent run 47857821606 passed all four jobs and completed all 30 processes. parent_batch_0.json through parent_batch_2.json retain hosted summaries including all directional samples, per-cell receipts, job and artifact provenance; parent_aggregate.json retains checked descriptive aggregates. The cumulative kernel-audited inventory through DYN-23 remains 95.
+
+## Verified parent frontier and conditioning evidence
+
+Every smaller positive-radius H12 arm (common 30-bit grid radii 1,4,8,16) certified all eight correct selected digit labels on all six roots. The largest shared tested H12 radius is 2^-26. Mean first-block output width at that radius was 0.0009438619; mean whole-process elapsed time 17.9673 s. Previously completed DYN-22 H12 arms at 2^-24 and 3*2^-25 certified zero selected labels. H12 native predictions agree with the exact Sudoku solutions on all six entire boards.
+
+The six DYN-23 FP64 probes agreed with all 48 native selected center labels. The maximum native/FP64 absolute logit difference was 0.00001029165. Point gradient L1 norms for the 48 closest-competitor margins ranged from 144.6744 to 253.7769. Across 144 predetermined gradient-directed and seeded random perturbations at the previously failed radii, no selected label changed, maximum sampled absolute margin change was 0.00002268944 and minimum sampled margin was 65.80125686. These sampled floating-point results are empirical acquisition diagnostics. They neither bound all regional derivatives nor establish universal stability.
+
+## Regional derivative certificate
+
+The previous interval pipeline discards correlations at the first-block interface. This pilot instead evaluates a complete regional interval forward trace and pulls each signed final objective backward through both blocks. For a scalar margin M(x), let x0 be the exact FP32-decoded captured H12 stack input and B the declared common-grid coordinate box. The ordinary real mean-value theorem on the line segment from x0 to any x in B supplies some point xi in B such that
+
+    M(x) = M(x0) + grad M(xi) dot (x-x0).
+
+A directed enclosure of M(x0), of every coordinate of grad M throughout B, and of x-x0 gives a valid lower bound on M(x). Unlike the DYN-23 point probe, the gradient enclosure must apply to every point in B. We certify the signed final pre-RMS readout objective. The last RMS factor is positive and common to all logits for the selected token, so its removal preserves the sign of digit-vs-digit margins. The first block still includes both RMS normalizations in its forward and reverse maps.
+
+Use the exact decoded stored weight and RoPE semantics, mathematical softmax/SiLU/RMS epsilon=1/100000, 36-bit forward arithmetic with the existing guarded exact-integer binary64 contraction backend and exact outward regridding of each trace interval to 30 bits for reverse operations. The directed point trace uses ordinary interval attention for cost; the regional trace retains the existing coordinatewise and signed projected simplex enclosures. All 97 queries and keys are included upstream. Only the target query is evaluated in the second block, but all 97 keys and values remain included. This is exact query restriction for the target token's independent MLP/readout; it is not removal of upstream tokens or keys. Trace intermediate intervals enclose q,k,v, probabilities, weighted values, normalization outputs and reciprocal factors, gated-product values and SiLU derivatives. Reciprocal RMS bounds use arbitrary-precision integer square comparisons. Regridding preserves outward enclosure.
+
+For RMS y -> h=t y, t=(mean(y^2)+epsilon)^(-1/2), the pullback of a row objective bar is
+
+    t*(bar-h*mean(h*bar)).
+
+For MLP activation a=f(g)*u, f=SiLU, the gate and up pullbacks are bar_a*f'(g)*u and bar_a*f(g). Propagate them through the transposed fixed weights and residual. The sigmoid derivative factor is evaluated with existing directed intervals. For attention m=P V, the value pullback is P^T bar_m and the probability pullback is bar_m V^T. Rowwise softmax yields
+
+    bar_s = p*(bar_p-E_p[bar_p]),
+
+where E_p[bar_p]=bar_m dot m uses the forward weighted-value enclosure. Score bilinearity gives bar_q=bar_s K/sqrt(D), bar_k=bar_s^T Q/sqrt(D). Pull both through the exact stored RoPE adjoint, scatter query contributions at their original token indices, combine q,k,v pullbacks through the transposed qkv map and add residual contributions. All products and reductions are outward checked; correlation between factors is relaxed independently, so interval widening may remain severe. No point gradient is used in the certificate. For each of the 49664 coordinates, take the minimum of four integer endpoint products of its derivative and displacement intervals. Sum with Python arbitrary precision, divide by the 30-bit scale with floor, and add the directed center lower endpoint. Also retain the ordinary direct pre-RMS lower bound on the same region. A digit is certified only if all eight competitors have strictly positive lower signs, using the adjoint method alone or the union of valid sufficient methods. A failed lower sign is inconclusive about actual stability.
+
+## Frozen native pilot
+
+Same six generated and now exposed boards and native H12 centers as DYN-23. For tractability choose the first of each root's eight frozen blank cells, fixed before running; evaluate every one of its eight competitor objectives, in digit order, even when an earlier objective fails. This is a six-label feasibility pilot, not a claim of all-eight-label radius advancement. The three common-grid radii are 16,64,96 (2^-26 known positive control and the two previously failed larger radii). Eighteen processes, three CI batches of two roots. Whole-process 25 s timeout and 6 GiB single-process address-space cap, one CPU thread, dependencies separate. Setup and native trajectory included in the cap. Preserve partial trace and objective receipts on timeout and overflow; only completed eight-objective labels advance the pilot. Record point lower margins, direct-region lower margins, gradient L1 upper budgets, widths, exact integrated lower increments, per-objective strict sign decisions and costs. Check native centers and box hashes against the retained DYN-23 results. Full eight-cell coverage remains to be tested if this fixed first-cell pilot succeeds.
+
+## Exact and kernel evidence
+
+adjoint_audit.mjs checks 128 deterministic integer fixtures: RMS symmetric bilinear adjoint, centered softmax adjoint, and attention Q/K/V adjoint identities after clearing exact normalized probability denominators. It also checks 128 interval-dot lower endpoints against 136736 exhaustive endpoint assignments and rejects 128 one-grid-unit inward mutations. These are exact finite algebraic/reference checks, not a proof of the full neural implementation or of the continuous derivative formula. The native runner contains a small nonzero two-block FP64 gradient diagnostic with nonorthogonal RoPE constants; it compares sampled autograd gradients to the interval adjoint and exercises all-query upstream and restricted-query downstream layouts. Those floating checks are diagnostics, not the soundness proof. CertIntervalAdjoint.lean stages three algebraic lemmas covering symmetric RMS and softmax differential expressions and a conditional finite-sum mean-value lower bound. Analytic derivative identities, scalar mean-value theorem application, full interval implementation and backend arithmetic remain explicit external premises. New Lean and native results require hosted replay.
+
+No complete recurrent trajectory proof, deployed FP32 rounding certificate, training-set disjointness or population inference. Zero QPU and paid model API use.
