@@ -54,9 +54,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .lake/build/lib/lean
-          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov,Robust,Coupled,Trajectory}.lean .
+          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov,Robust,Coupled,Trajectory,Interval}.lean .
           failed=0
-          for mod in CertMatrix CertDynamics CertLyapunov CertRobust CertCoupled CertTrajectory; do
+          for mod in CertMatrix CertDynamics CertLyapunov CertRobust CertCoupled CertTrajectory CertInterval; do
             if /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$mod.olean" "$mod.lean" 2>&1 | tee "$mod.audit.txt"; then
               lake env leanchecker -v "$mod" || failed=1
             else
@@ -66,9 +66,9 @@ jobs:
           test "$failed" -eq 0
           python - <<'PY'
           import re
-          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius','CertDyn03.cauchyTwo','CertDyn03.rankOneTwo','CertDyn03.marginFromSquared','CertDyn03.sumLipschitz','CertDyn03.invariantBall','CertDyn03.boundedOrbit','CertDyn04.gainWitness','CertDyn04.feedbackObstruction','CertDyn04.weightedTubeStep','CertDyn04.tubeOrbit','CertDyn04.protectedReadout','CertDyn05.regionalNormLower','CertDyn05.denominatorWitness','CertDyn05.signedProduct','CertDyn05.offDiagonalBound','CertDyn05.diagonalBound'}
+          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius','CertDyn03.cauchyTwo','CertDyn03.rankOneTwo','CertDyn03.marginFromSquared','CertDyn03.sumLipschitz','CertDyn03.invariantBall','CertDyn03.boundedOrbit','CertDyn04.gainWitness','CertDyn04.feedbackObstruction','CertDyn04.weightedTubeStep','CertDyn04.tubeOrbit','CertDyn04.protectedReadout','CertDyn05.regionalNormLower','CertDyn05.denominatorWitness','CertDyn05.signedProduct','CertDyn05.offDiagonalBound','CertDyn05.diagonalBound','CertDyn06.centeredProduct','CertDyn06.centeredSum','CertDyn06.winningMargin'}
           seen={}
-          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt','CertRobust.audit.txt','CertCoupled.audit.txt','CertTrajectory.audit.txt'):
+          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt','CertRobust.audit.txt','CertCoupled.audit.txt','CertTrajectory.audit.txt','CertInterval.audit.txt'):
               for line in open(file):
                   m=re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]",line.strip())
                   if m:
@@ -88,6 +88,7 @@ jobs:
             research/cert_num_01/lean/CertRobust.audit.txt
             research/cert_num_01/lean/CertCoupled.audit.txt
             research/cert_num_01/lean/CertTrajectory.audit.txt
+            research/cert_num_01/lean/CertInterval.audit.txt
   native-weight-probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -178,6 +179,22 @@ jobs:
           assert len(r['normalization_witnesses'])==112 and len(r['multivisit'])==4
           print(json.dumps({k:v for k,v in r.items() if k!='normalization_witnesses'},indent=2))
           PY
+      - name: Native integer interval attention, MLP, RMS and digit readout
+        working-directory: research/cert_num_02_dyn_01
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v timeout 25s python native_interval_block.py /tmp/trm-step-21700 /tmp/bpd-pinned > native_interval_receipt.json
+          python - <<'PY'
+          import json
+          r=json.load(open('native_interval_receipt.json'))
+          assert r['source_last_block_parity'] and len(r['arms'])==7
+          print(json.dumps({k:v if k!='arms' else [{a:b for a,b in arm.items() if a!='rows'} for arm in v] for k,v in r.items()},indent=2))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -188,3 +205,4 @@ jobs:
             research/cert_num_02_dyn_01/native_gain_receipt.json
             research/cert_num_02_dyn_01/native_global_receipt.json
             research/cert_num_02_dyn_01/native_trajectory_receipt.json
+            research/cert_num_02_dyn_01/native_interval_receipt.json
