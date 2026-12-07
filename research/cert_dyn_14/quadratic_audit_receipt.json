@@ -1,0 +1,13 @@
+{
+  "schema": "cert-dyn-14-quadratic-v1",
+  "cases": 128,
+  "strict_lower_improvements": 128,
+  "young_strictly_beats_pairwise": 107,
+  "nonnegative_lower_bounds": 3,
+  "exact_lattice_checks": 11520,
+  "exact_quadratic_identities": 11520,
+  "attained_zero_cancellation_controls": 16,
+  "inward_lower_mutations_rejected": 16,
+  "aggregate_negative_budget_ratio": 8.958775933904981,
+  "scope": "constructed exact polynomial quadratic remainder and normalized displacement boxes; continuous bound by pairwise Young inequality, finite lattice checks independent"
+}
