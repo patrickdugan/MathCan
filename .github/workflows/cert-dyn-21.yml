@@ -1,0 +1,125 @@
+name: CERT-DYN-21 fresh roots
+on:
+  pull_request:
+    paths:
+      - 'research/cert_dyn_21/**'
+      - '.github/workflows/cert-dyn-21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay frozen generator and independent exact-cover audit
+        working-directory: research/cert_dyn_21
+        run: |
+          set -euo pipefail
+          test "$(git hash-object roster.json)" = "e1a1168a118e58ced5d4d87a5ccdfcb891a1beac"
+          timeout 25s node generate_roster.mjs | diff -u roster.json -
+          timeout 25s python verify_roster.py | tee roster_audit_receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-21-roster-audit
+          path: research/cert_dyn_21/roster_audit_receipt.json
+  native:
+    needs: exact
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2]
+    timeout-minutes: 15
+    env:
+      BATCH: ${{ matrix.batch }}
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies and verify public inputs
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          curl --fail --location --silent --show-error --max-time 120 https://huggingface.co/gaoxin492/TinyRecursiveModels-Sudoku-Extreme-att/resolve/main/step_21700 -o /tmp/trm-step-21700
+          echo '932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3  /tmp/trm-step-21700' | sha256sum -c -
+          pin=d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c
+          root=/tmp/bpd-pinned
+          dir=mechinterp/loopscope02/scripts
+          mkdir -p "$root/$dir"
+          for file in trm_sudoku.py sudoku_prop.py; do
+            curl --fail --location --silent --show-error --max-time 45 "https://raw.githubusercontent.com/MoralityLabAI/BPD/$pin/$dir/$file" -o "$root/$dir/$file"
+          done
+      - name: Native frozen-root confirmation
+        working-directory: research/cert_dyn_21
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cert-dyn-21-arms
+          for arm in $(seq "$((8*BATCH))" "$((8*BATCH+7))"); do
+            set +e
+            /usr/bin/time -v timeout 25s python native_fresh_roots.py /tmp/trm-step-21700 /tmp/bpd-pinned --arm "$arm" --partial "/tmp/cert-dyn-21-arms/$arm.partial.json" > "/tmp/cert-dyn-21-arms/$arm.json"
+            status=$?
+            set -e
+            echo "$status" > "/tmp/cert-dyn-21-arms/$arm.status"
+          done
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          root=Path('/tmp/cert-dyn-21-arms')
+          batch=int(os.environ['BATCH'])
+          raw=Path('roster.json').read_bytes()
+          roster=json.loads(raw)['roots']
+          digest=hashlib.sha256(raw).hexdigest()
+          rows=[]
+          for i in range(8*batch,8*batch+8):
+              status=int((root/f'{i}.status').read_text())
+              partial=root/f'{i}.partial.json'
+              root_index,variant=divmod(i,4)
+              entry=roster[root_index]
+              if status:
+                  d=json.loads(partial.read_text()) if partial.exists() else {'arm':i,'root_index':root_index,'root_id':entry['id'],'variant':variant}
+                  d.update(status='timeout' if status==124 else 'process_failed',exit_code=status)
+              else:
+                  d=json.loads((root/f'{i}.json').read_text())
+                  assert d['arm']==i and d['input_dimension']==49664 and d['status']=='completed'
+              if 'roster_sha256' in d:
+                  assert d['roster_sha256']==digest and d['root_id']==entry['id']
+                  assert d['cells']==entry['cells'] and d['board']==entry['board']
+              stage=d.get('stages',{}).get('centered_budget',{})
+              if stage.get('status')=='completed':
+                  assert len(stage['rows'])==8
+                  assert [x['cell'] for x in stage['rows']]==entry['cells']
+                  assert stage['certified_labels']==sum(x['certified'] for x in stage['rows'])
+                  assert stage['certified_correct_labels']==sum(x['certified'] and x['digit']==int(entry['solution'][x['cell']]) for x in stage['rows'])
+              rows.append(d)
+          Path('native_fresh_roots_receipt.json').write_text(json.dumps(rows,indent=2)+'\n')
+          summary=[]
+          for d in rows:
+              u=d.get('stages',{}).get('upstream',{})
+              s=d.get('stages',{}).get('centered_budget',{})
+              summary.append({k:d.get(k) for k in ('schema','arm','root_index','root_id','variant','upstream_method','upstream_radius','status','exit_code','roster_sha256','cells','native_digits','solution_digits','native_correct_labels','input_box_sha256','linked_labels','seconds','peak_rss_kib')} | {'upstream_status':u.get('status'),'upstream_width':u.get('regridded_output_width'),'upstream_seconds':u.get('seconds'),'output_box_sha256':u.get('output_box_sha256'),'downstream_status':s.get('status'),'certified_correct_labels':s.get('certified_correct_labels'),'certified_labels':s.get('certified_labels'),'downstream_seconds':s.get('seconds'),'cell_results':s.get('rows')})
+          print(json.dumps(summary,indent=2))
+          assert not any(d.get('status')=='process_failed' for d in rows)
+          assert any(d.get('status')=='completed' and d.get('stages',{}).get('centered_budget',{}).get('status')=='completed' for d in rows)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-21-native-batch-${{ matrix.batch }}
+          path: |
+            research/cert_dyn_21/native_fresh_roots_receipt.json
+            /tmp/cert-dyn-21-arms/*.partial.json
