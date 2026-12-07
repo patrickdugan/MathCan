@@ -1,0 +1,10 @@
+fit 0 {'mirror': 25.311196931357856, 'random': 30.178366717472976, 'learned': 10.05963214937566} seconds 0.9900938629998564
+fit 1 {'mirror': 6746.327882902713, 'random': 8670.807424812701, 'learned': 5651.601835839373} seconds 1.4527053580000029
+case 0 cohort 0 [('joint', 1.0, 0.842), ('mirror', 1.188, 1.0), ('random', 0.599, 0.504), ('learned', 0.235, 0.197)]
+case 0 cohort 1 [('joint', 1.0, 1.271), ('mirror', 0.787, 1.0), ('random', 0.761, 0.967), ('learned', 0.254, 0.323)]
+case 1 cohort 0 [('joint', 1.0, 1.808), ('mirror', 0.553, 1.0), ('random', 0.471, 0.852), ('learned', 0.684, 1.237)]
+case 1 cohort 1 [('joint', 1.0, 1.117), ('mirror', 0.895, 1.0), ('random', 0.402, 0.449), ('learned', 0.21, 0.235)]
+case 2 cohort 0 [('joint', 1.0, 1.085), ('mirror', 0.922, 1.0), ('random', 1.01, 1.096), ('learned', 0.602, 0.653)]
+case 2 cohort 1 [('joint', 1.0, 1.404), ('mirror', 0.712, 1.0), ('random', 0.709, 0.996), ('learned', 0.271, 0.381)]
+case 3 cohort 0 [('joint', 1.0, 4.104), ('mirror', 0.244, 1.0), ('random', 0.342, 1.402), ('learned', 0.15, 0.617)]
+case 3 cohort 1 [('joint', 1.0, 0.332), ('mirror', 3.015, 1.0), ('random', 2.221, 0.737), ('learned', 1.74, 0.577)]
