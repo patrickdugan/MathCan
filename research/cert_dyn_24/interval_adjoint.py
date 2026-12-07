@@ -121,6 +121,15 @@ def coarse_trace(trace,bits):
     return {k:regrid(v,bits,30) for k,v in trace.items()}
 
 class AdjointGrid(TraceGrid):
+    def matmul(self,a,b):
+        try:
+            return super().matmul(a,b)
+        except OverflowError as exc:
+            raise OverflowError(
+                f"{getattr(self,'phase','unknown')}: {exc}; "
+                f"shapes={tuple(a[0].shape)},{tuple(b[0].shape)}; "
+                f"max_grid={base.magnitude(a)},{base.magnitude(b)}") from exc
+
     def rms_pull(self,bar,h,t):
         # D RMS(y)^T bar = t*(bar-h*mean(h*bar)).
         d=h[0].shape[-1]
@@ -143,20 +152,27 @@ class AdjointGrid(TraceGrid):
         assert p[0].shape==(H,Q,T) and m[0].shape==(H,Q,D)
         # The final signed pre-RMS readout skips only the final RMS.
         # Upstream block adjoints include both normalizations.
+        self.phase='final_rms'
         zbar=bar if skip_last_rms else self.rms_pull(bar,trace["z"],trace["t2"])
+        self.phase='mlp_down'
         abar=self.matmul(zbar,transpose(trace["w_down"]))
         gbar=self.mul(abar,self.mul(trace["fp"],trace["up"]))
         ubar=self.mul(abar,trace["f"])
+        self.phase='mlp_gate_up'
         hbar=add(zbar,self.matmul(cat([gbar,ubar]),transpose(trace["w_gate_up"])))
+        self.phase='attention_rms'
         ybar=self.rms_pull(hbar,trace["h"],trace["t1"])
+        self.phase='attention_output'
         mbar=self.matmul(ybar,transpose(trace["w_out"]))
         mbar=transform(mbar,lambda x:x.reshape(Q,H,D).transpose(0,1).contiguous())
         # Softmax pullback: p*(bar_p - E_p[bar_p]); use the forward
         # weighted-value enclosure for E_p[bar_p]=m dot bar_m.
+        self.phase='attention_softmax'
         pbar=self.matmul(mbar,transpose(v))
         mean=self.row_dot(mbar,m)
         sbar=self.mul(p,add(pbar,neg(mean)))
         scale=math.isqrt(D);assert scale*scale==D
+        self.phase='attention_qkv'
         qbar=self.divide_int(self.matmul(sbar,k),scale)
         kbar=self.divide_int(self.matmul(transpose(sbar),q),scale)
         vbar=self.matmul(transpose(p),mbar)
@@ -172,11 +188,12 @@ class AdjointGrid(TraceGrid):
             return out
         rawbar=cat([scatter(flatten(qbar)),flatten(kbar),flatten(vbar)])
         # All selected queries contribute at their original token indices.
+        self.phase='input_qkv'
         result=add(self.matmul(rawbar,transpose(trace["w_qkv"])),scatter(ybar))
         assert_box(result,(T,Hid))
         return result
 
-def signed_box_dot_lower(gradient,delta,S):
+def signed_box_dot_lower(gradient,delta,S,restore=1):
     """Exact lower bound on a dot over two independent boxes.
     Sum raw integer products first; divide and round downward once.
     """
@@ -184,7 +201,9 @@ def signed_box_dot_lower(gradient,delta,S):
     assert gradient[0].shape==delta[0].shape
     gl,gu,dl,du=(v.reshape(-1).tolist() for v in (*gradient,*delta))
     low=sum(min(a*c,a*d,b*c,b*d) for a,b,c,d in zip(gl,gu,dl,du,strict=True))
-    return low//S
+    if not isinstance(restore,int) or restore<=0:
+        raise ValueError('positive integer scale restoration')
+    return (restore*low)//S
 
 def grad_abs_upper(gradient):
     l,u=(v.reshape(-1).tolist() for v in gradient)
@@ -233,8 +252,22 @@ def self_test():
         score=(out[1]*c[0]).sum()
         ref,=torch.autograd.grad(score,p)
         assert a.contains_float(grad,ref)
-    # Exact directed dot floor and negative rounding control.
+    # Scale the *actual* readout seed by a positive dyadic factor,
+    # enclose both reverse passes and restore the exact integer factor.
+    shift=8
+    scaled=a.divide_int(bar,1<<shift)
+    As=a.reverse(coarse_trace(t1,36),scaled,[1],True)
+    gs=a.reverse(coarse_trace(t0,36),As,list(range(T)))
+    for step in (-1,0,1):
+        p=(x.double()+step/256).requires_grad_(True)
+        out=fp64_block(fp64_block(p,W[0],False),W[1],True)
+        score=(out[1]*c[0]).sum()
+        ref,=torch.autograd.grad(score,p)
+        assert a.contains_float(gs,ref/(1<<shift))
+    # Exact directed dot floor, including restoration before rounding.
     assert signed_box_dot_lower(a.point([-3,2]),a.point([1,-1]),a.S)==-1
+    for scale in (1,8,4096,1<<20):
+        assert signed_box_dot_lower(a.point([-3,2]),a.point([1,-1]),a.S,scale)==(-5*scale)//a.S
 
 def certify(model,x0,selected,winner,region,save_objective):
     """One fixed token; all eight competitors. Reuse regional traces.
@@ -279,26 +312,52 @@ def certify(model,x0,selected,winner,region,save_objective):
             continue
         ts=time.monotonic()
         diff=add(part(head,slice(winner,winner+1)),neg(part(head,slice(rival,rival+1))))
-        m0=wide.row_dot(center_pre,diff)
-        direct=wide.row_dot(regional_pre,diff)
-        bar=regrid(diff,36,30)
-        upstream=adj.reverse(t1,bar,selected,skip_last_rms=True)
-        gradient=adj.reverse(t0,upstream,allq)
-        loss=signed_box_dot_lower(gradient,delta,S)
-        m0l=int(regrid(m0,36,30)[0].item())
-        dl=int(regrid(direct,36,30)[0].item())
-        lower=m0l+loss
+        # Scalar signed dots use arbitrary-precision integer endpoints.
+        # Avoid a dense contraction guard for a single scalar result.
+        m0l=signed_box_dot_lower(center_pre,diff,wide.S)//(1<<6)
+        dl=signed_box_dot_lower(regional_pre,diff,wide.S)//(1<<6)
         row={"winner_digit":winner+1,"competitor_digit":rival+1,
              "center_lower_grid":m0l,"regional_direct_lower_grid":dl,
-             "gradient_abs_l1_upper_grid":grad_abs_upper(gradient),
-             "gradient_interval_width":adj.width(gradient),
-             "integrated_delta_lower_grid":loss,"adjoint_lower_grid":lower,
-             "adjoint_certified":lower>0,"direct_certified":dl>0,
-             "certified_via_either":max(lower,dl)>0,
-             "seconds":time.monotonic()-ts}
+             "direct_certified":dl>0,"adjoint_certified":False,
+             "certified_via_either":dl>0,"attempts":[]}
+        # The reverse map is linear in the objective seed at any fixed
+        # forward point. A positive dyadic scaling therefore commutes
+        # with both exact pullbacks. Enclose the scaled derivative and
+        # multiply its integer dot numerator by the exact factor before
+        # the final downward division. No relaxation of the dot guards.
+        for shift in (12,20):
+            factor=1<<shift
+            attempt_start=time.monotonic()
+            phase="second_block"
+            try:
+                bar=adj.divide_int(regrid(diff,36,30),factor)
+                upstream=adj.reverse(t1,bar,selected,skip_last_rms=True)
+                phase="first_block"
+                gradient=adj.reverse(t0,upstream,allq)
+                phase="mean_value_dot"
+                loss=signed_box_dot_lower(gradient,delta,S,restore=factor)
+                lower=m0l+loss
+                row["attempts"].append({"shift":shift,"status":"completed",
+                                        "seconds":time.monotonic()-attempt_start})
+                row.update(status="completed",seed_shift=shift,
+                    gradient_abs_l1_upper_grid=factor*grad_abs_upper(gradient),
+                    gradient_scaled_interval_width=adj.width(gradient),
+                    gradient_interval_width=adj.width(gradient)*factor,
+                    integrated_delta_lower_grid=loss,adjoint_lower_grid=lower,
+                    adjoint_certified=lower>0,certified_via_either=max(lower,dl)>0)
+                break
+            except OverflowError as exc:
+                row["attempts"].append({"shift":shift,"status":"overflow_rejected",
+                    "phase":phase,"reason":str(exc),"seconds":time.monotonic()-attempt_start})
+        else:
+            row.update(status="overflow_rejected")
+        row["seconds"]=time.monotonic()-ts
         rows.append(row)
         save_objective(info,rows)
-    info.update(objectives=rows,adjoint_certified_count=sum(r["adjoint_certified"] for r in rows),
+    info.update(objectives=rows,
+                adjoint_completed_count=sum(r["status"]=="completed" for r in rows),
+                adjoint_overflow_count=sum(r["status"]=="overflow_rejected" for r in rows),
+                adjoint_certified_count=sum(r["adjoint_certified"] for r in rows),
                 direct_certified_count=sum(r["direct_certified"] for r in rows),
                 union_certified_count=sum(r["certified_via_either"] for r in rows),
                 label_certified=all(r["certified_via_either"] for r in rows),
