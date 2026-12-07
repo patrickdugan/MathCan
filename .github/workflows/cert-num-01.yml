@@ -27,6 +27,11 @@ jobs:
           set -euo pipefail
           curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/patrickdugan/semaev-index-calculus/2939ef3c3392ba5db078f71aa1833b4d3dad0b28/paper/strategy9/ix28_certified_hadamard/receipts/certificate.json -o /tmp/ix28-certificate.json
           node ix28_replay.mjs /tmp/ix28-certificate.json | diff -u ix28_receipt.json -
+      - name: Reject independently perturbed ledger witnesses
+        working-directory: research/cert_num_01
+        run: |
+          set -o pipefail
+          node ix28_mutants.mjs | diff -u ix28_mutants.json -
   ledger-kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
