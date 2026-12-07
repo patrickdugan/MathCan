@@ -1,0 +1,27 @@
+{
+  "archive": "IX-QFT-20.zip",
+  "size": 1724838,
+  "sha256": "c9507d45892b82ff2445c4bcd6655f1f118a218060136347ef9a2db46845b4a3",
+  "parts": [
+    {
+      "name": "IX-QFT-20.zip.part00",
+      "size": 524288,
+      "sha256": "3f0d84c7cd3912ece654bec860a008428dfe8429ff5a11a93ddfc2ead473f551"
+    },
+    {
+      "name": "IX-QFT-20.zip.part01",
+      "size": 524288,
+      "sha256": "9fee7eaa136be970d81b4831f66a24357118c8e583623278dd6c5728dae252b0"
+    },
+    {
+      "name": "IX-QFT-20.zip.part02",
+      "size": 524288,
+      "sha256": "f9fcc210290e43a3ea48355ce789b2df8a420cdde2c09d4eaed8d85874776fad"
+    },
+    {
+      "name": "IX-QFT-20.zip.part03",
+      "size": 151974,
+      "sha256": "98f6bc3ef3353f3ee843fa844e396d753a639789733c79e968a1d6e89e9ea130"
+    }
+  ]
+}
