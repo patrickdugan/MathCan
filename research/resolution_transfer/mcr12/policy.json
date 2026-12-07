@@ -1,5 +1,5 @@
 {
-  "version": "MCR12-2",
+  "version": "MCR12-3",
   "scope": "public raw research corpus; no evaluation admission",
   "groups": {
     "valuation_geometry": [
@@ -37,7 +37,11 @@
       "shared_rank_one_power",
       "full_rank_latent_power",
       "nilpotent_jordan_power",
-      "nonzero_exact_fit_stratum"
+      "nonzero_exact_fit_stratum",
+      "semisimple_residual_power",
+      "latent_residual_identity",
+      "rank_one_residual_return",
+      "finite_spectral_reconstruction"
     ]
   },
   "provisional_routing": {
@@ -87,6 +91,10 @@
     {
       "path": "mcr13/raw_fixtures.jsonl",
       "git_blob_sha": "8f6ff0a58c65c329b86b33ac94b70314cad1c00b"
+    },
+    {
+      "path": "mcr14/raw_fixtures.jsonl",
+      "git_blob_sha": "972e69d2b0b1260c0b3f794265635196895b9f9d"
     }
   ],
   "lean_files": [
@@ -98,7 +106,9 @@
     "mcr11/Factorization.lean",
     "mcr11b_c/SharedWeights.lean",
     "mcr11d_f/Jordan.lean",
-    "mcr13/NonzeroTarget.lean"
+    "mcr13/NonzeroTarget.lean",
+    "mcr14/ResidualPower.lean",
+    "mcr14/FiniteSpectral.lean"
   ],
   "allowed_axioms": [
     "Classical.choice",
