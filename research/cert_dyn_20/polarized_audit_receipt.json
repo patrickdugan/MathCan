@@ -1,0 +1,12 @@
+{
+  "schema": "cert-dyn-20-polarized-v1",
+  "cases": 128,
+  "linear_width_improved": 105,
+  "product_width_improved": 105,
+  "exact_lattice_enclosure_checks": 11520,
+  "exact_polarization_identities": 11520,
+  "exact_linear_cancellation_controls": 16,
+  "inward_zero_linear_mutations_rejected": 32,
+  "aggregate_product_width_ratio": 1.2280079355471436,
+  "scope": "constructed signed quadratic-gate affine-deviation fixtures; exact polynomial remainder; native SiLU analytic bound and implementation checked separately"
+}
