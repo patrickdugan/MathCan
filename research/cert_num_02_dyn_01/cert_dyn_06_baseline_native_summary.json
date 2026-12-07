@@ -1,0 +1,151 @@
+{
+  "run_id": 47753947139,
+  "job_id": 146412931949,
+  "artifact_id": 16030518431,
+  "source_commit": "d51e495b88fbe4a81ee65beeff30104b00725615",
+  "conclusion": "success",
+  "scope": "summary of original 7 native arms; full interval rows in Actions artifact",
+  "data": {
+    "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+    "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+    "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+    "input_dimension": 49664,
+    "cells": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "source_last_block_parity": true,
+    "arms": [
+      {
+        "bits": 20,
+        "radius_grid": 0,
+        "radius": 0,
+        "status": "completed",
+        "certified_digits": 0,
+        "native_hidden_enclosed": true,
+        "native_logits_enclosed": true,
+        "maximum_stage_interval_widths": {
+          "qkv": 0.000827789306640625,
+          "scores": 0.013783454895019531,
+          "probabilities": 0.002872467041015625,
+          "attention_value": 0.029611587524414062,
+          "post_attention_rms": 0.17583942413330078,
+          "gate_up": 1.0222482681274414,
+          "silu_product": 2.907552719116211,
+          "post_mlp_rms": 129.82292652130127,
+          "digit_logits": 6930.295392990112
+        },
+        "seconds": 0.3211412039999999
+      },
+      {
+        "bits": 22,
+        "radius_grid": 0,
+        "radius": 0,
+        "status": "completed",
+        "certified_digits": 0,
+        "native_hidden_enclosed": true,
+        "native_logits_enclosed": true,
+        "maximum_stage_interval_widths": {
+          "qkv": 0.0002033710479736328,
+          "scores": 0.0034291744232177734,
+          "probabilities": 0.0007138252258300781,
+          "attention_value": 0.007358074188232422,
+          "post_attention_rms": 0.04365730285644531,
+          "gate_up": 0.2536947727203369,
+          "silu_product": 0.7225661277770996,
+          "post_mlp_rms": 4.307663679122925,
+          "digit_logits": 145.3172116279602
+        },
+        "seconds": 0.2780272520000011
+      },
+      {
+        "bits": 24,
+        "radius_grid": 0,
+        "radius": 0,
+        "status": "completed",
+        "certified_digits": 0,
+        "native_hidden_enclosed": true,
+        "native_logits_enclosed": true,
+        "maximum_stage_interval_widths": {
+          "qkv": 0.00004947185516357422,
+          "scores": 0.0008428692817687988,
+          "probabilities": 0.00017535686492919922,
+          "attention_value": 0.0018087029457092285,
+          "post_attention_rms": 0.010731816291809082,
+          "gate_up": 0.06234908103942871,
+          "silu_product": 0.1775984764099121,
+          "post_mlp_rms": 0.9693024158477783,
+          "digit_logits": 30.585518300533295
+        },
+        "seconds": 0.2610181940000018
+      },
+      {
+        "bits": 24,
+        "radius_grid": 16,
+        "radius": 9.5367431640625e-7,
+        "status": "completed",
+        "certified_digits": 0,
+        "native_hidden_enclosed": true,
+        "native_logits_enclosed": true,
+        "maximum_stage_interval_widths": {
+          "qkv": 0.00008910894393920898,
+          "scores": 0.0010138154029846191,
+          "probabilities": 0.00021028518676757812,
+          "attention_value": 0.0021656155586242676,
+          "post_attention_rms": 0.01278001070022583,
+          "gate_up": 0.07430016994476318,
+          "silu_product": 0.21141672134399414,
+          "post_mlp_rms": 1.1565133333206177,
+          "digit_logits": 36.58810943365097
+        },
+        "seconds": 0.2502898019999975
+      },
+      {
+        "bits": 24,
+        "radius_grid": 256,
+        "radius": 0.0000152587890625,
+        "status": "completed",
+        "certified_digits": 0,
+        "native_hidden_enclosed": true,
+        "native_logits_enclosed": true,
+        "maximum_stage_interval_widths": {
+          "qkv": 0.0007123351097106934,
+          "scores": 0.0035791397094726562,
+          "probabilities": 0.0007347464561462402,
+          "attention_value": 0.007535099983215332,
+          "post_attention_rms": 0.04351133108139038,
+          "gate_up": 0.25363755226135254,
+          "silu_product": 0.7204381823539734,
+          "post_mlp_rms": 4.283831357955933,
+          "digit_logits": 145.1937101483345
+        },
+        "seconds": 0.254571992999999
+      },
+      {
+        "bits": 24,
+        "radius_grid": 4096,
+        "radius": 0.000244140625,
+        "status": "overflow_rejected",
+        "reason": "matmul accumulator",
+        "seconds": 0.27435879300000465
+      },
+      {
+        "bits": 24,
+        "radius_grid": 65536,
+        "radius": 0.00390625,
+        "status": "overflow_rejected",
+        "reason": "matmul accumulator",
+        "seconds": 0.2506811239999962
+      }
+    ],
+    "seconds": 1.890225950999998,
+    "peak_rss_kib": 559384,
+    "scope": "ideal-real last H-update transformer block plus digit head, whole coordinate box at its captured input, eight selected output tokens; fixed exact stored RoPE; no upstream tube, deployment-roundoff, task correctness, or Lean proof"
+  }
+}
