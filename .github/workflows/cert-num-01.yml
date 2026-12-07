@@ -21,11 +21,17 @@ jobs:
         run: |
           set -o pipefail
           node reference.mjs | diff -u reference_receipt.json -
-      - name: Fetch pinned IX-28 receipt and independently replay
+      - name: Authenticated private IX-28 source replay (optional)
         working-directory: research/cert_num_01
+        env:
+          IX28_READ_TOKEN: ${{ secrets.IX28_READ_TOKEN }}
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/patrickdugan/semaev-index-calculus/2939ef3c3392ba5db078f71aa1833b4d3dad0b28/paper/strategy9/ix28_certified_hadamard/receipts/certificate.json -o /tmp/ix28-certificate.json
+          if [ -z "${IX28_READ_TOKEN:-}" ]; then
+            echo "::notice::Private source replay unavailable without an explicitly provisioned read-only IX28_READ_TOKEN. Local replay is recorded; hosted source replay not executed."
+            exit 0
+          fi
+          curl --fail --silent --show-error --location --max-time 45 -H "Authorization: Bearer $IX28_READ_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/patrickdugan/semaev-index-calculus/contents/paper/strategy9/ix28_certified_hadamard/receipts/certificate.json?ref=2939ef3c3392ba5db078f71aa1833b4d3dad0b28" -o /tmp/ix28-certificate.json
           node ix28_replay.mjs /tmp/ix28-certificate.json | diff -u ix28_receipt.json -
       - name: Reject independently perturbed ledger witnesses
         working-directory: research/cert_num_01
