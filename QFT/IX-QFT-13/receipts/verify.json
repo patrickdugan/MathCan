@@ -1,0 +1,37 @@
+{
+  "checks": 6471,
+  "all_passed": true,
+  "seeds": 580,
+  "test_panels": 576,
+  "test_evals": 282624,
+  "audit_evals": 8192,
+  "max_conditional_gap": 1.3322676295501878e-15,
+  "max_reduction_gap": 1.7763568394002505e-15,
+  "gates": {
+    "mirror": {
+      "primary": 0.9870894501926151,
+      "transfer": 0.9468300418465052,
+      "advance": false
+    },
+    "halfshift": {
+      "primary": 0.4534089181403862,
+      "transfer": 0.5306421083363307,
+      "advance": false
+    },
+    "cv2": {
+      "primary": 0.3031914586072972,
+      "transfer": 0.3502491954489394,
+      "advance": false
+    },
+    "cv3": {
+      "primary": 0.1754313105414477,
+      "transfer": 0.3733750834220925,
+      "advance": false
+    },
+    "cv7": {
+      "primary": 0.15532320097594776,
+      "transfer": 0.3940787444494484,
+      "advance": false
+    }
+  }
+}
