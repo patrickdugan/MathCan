@@ -1,0 +1,586 @@
+{
+  "run_id": 47764260039,
+  "job_id": 146445672846,
+  "artifact_id": 16035776116,
+  "source_commit": "ef869fa5841c36258f0b24ec15aec4e18686018c",
+  "conclusion": "success",
+  "scope": "hosted native stdout summary; full per-cell rows in Actions artifact",
+  "data": [
+    {
+      "schema": "cert-dyn-08-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 0,
+      "radius_grid": 0,
+      "radius": 0,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "coordinate_rms",
+          "status": "completed",
+          "separate_certified": 8,
+          "combined_certified": 8,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 684758978,
+          "minimum_separate_margin_grid": 537742999,
+          "minimum_combined_margin_grid": 589902388,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 4.1816383600234985e-7,
+            "scores": 0.000004475004971027374,
+            "probabilities": 8.670613169670105e-7,
+            "attention_value": 0.000008477829396724701,
+            "post_attention_rms": 0.00005135219544172287,
+            "gate_up": 0.00030160974711179733,
+            "silu_product": 0.000864710658788681,
+            "post_mlp_rms": 0.00460591446608305,
+            "digit_logits": 0.14659529644995928
+          },
+          "simplex_stats": null,
+          "seconds": 0.6003760560000018
+        },
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 8,
+          "combined_certified": 8,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 727249272,
+          "minimum_separate_margin_grid": 635002657,
+          "minimum_combined_margin_grid": 654240607,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 4.1816383600234985e-7,
+            "scores": 0.000004475004971027374,
+            "probabilities": 8.670613169670105e-7,
+            "attention_value": 0.0000020191073417663574,
+            "post_attention_rms": 0.000018508173525333405,
+            "gate_up": 0.00011022482067346573,
+            "silu_product": 0.00031640566885471344,
+            "post_mlp_rms": 0.0016961786895990372,
+            "digit_logits": 0.054068940691649914
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.000008477829396724701,
+            "simplex_attention_width": 0.0000020191073417663574,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "seconds": 0.5561284270000044
+        }
+      ],
+      "peak_rss_kib": 597692,
+      "scope": "ideal-real final H block plus digit readout, conditional input box and exact probability normalization; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-08-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 1,
+      "radius_grid": 256,
+      "radius": 2.384185791015625e-7,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "coordinate_rms",
+          "status": "completed",
+          "separate_certified": 7,
+          "combined_certified": 7,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 109703182,
+          "minimum_separate_margin_grid": -778571975,
+          "minimum_combined_margin_grid": -280859727,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.000010428018867969513,
+            "scores": 0.00004723016172647476,
+            "probabilities": 0.00000878889113664627,
+            "attention_value": 0.00008426327258348465,
+            "post_attention_rms": 0.0004884358495473862,
+            "gate_up": 0.0028824517503380775,
+            "silu_product": 0.00820835866034031,
+            "post_mlp_rms": 0.0437482725828886,
+            "digit_logits": 1.3988344324752688
+          },
+          "simplex_stats": null,
+          "seconds": 0.6031920439999965
+        },
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 8,
+          "combined_certified": 8,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 503000435,
+          "minimum_separate_margin_grid": 121716152,
+          "minimum_combined_margin_grid": 314693681,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.000010428018867969513,
+            "scores": 0.00004723016172647476,
+            "probabilities": 0.00000878889113664627,
+            "attention_value": 0.0000200783833861351,
+            "post_attention_rms": 0.00018580909818410873,
+            "gate_up": 0.001106291078031063,
+            "silu_product": 0.003183840773999691,
+            "post_mlp_rms": 0.01695403642952442,
+            "digit_logits": 0.5423723505809903
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.00008426327258348465,
+            "simplex_attention_width": 0.0000200783833861351,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "seconds": 0.5740134940000061
+        }
+      ],
+      "peak_rss_kib": 595320,
+      "scope": "ideal-real final H block plus digit readout, conditional input box and exact probability normalization; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-08-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 2,
+      "radius_grid": 512,
+      "radius": 4.76837158203125e-7,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "coordinate_rms",
+          "status": "completed",
+          "separate_certified": 3,
+          "combined_certified": 7,
+          "pre_rms_certified": 7,
+          "any_certified": 7,
+          "minimum_pre_rms_margin_grid": -465363381,
+          "minimum_separate_margin_grid": -2095085955,
+          "minimum_combined_margin_grid": -1151742016,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00002081412822008133,
+            "scores": 0.00008999276906251907,
+            "probabilities": 0.0000167088583111763,
+            "attention_value": 0.0001600366085767746,
+            "post_attention_rms": 0.0009254785254597664,
+            "gate_up": 0.005463575012981892,
+            "silu_product": 0.015557488426566124,
+            "post_mlp_rms": 0.08288943953812122,
+            "digit_logits": 2.6512559363618493
+          },
+          "simplex_stats": null,
+          "seconds": 0.6172736540000017
+        },
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 7,
+          "combined_certified": 7,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 278746015,
+          "minimum_separate_margin_grid": -391594471,
+          "minimum_combined_margin_grid": -24871078,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00002081412822008133,
+            "scores": 0.00008999276906251907,
+            "probabilities": 0.0000167088583111763,
+            "attention_value": 0.00003814138472080231,
+            "post_attention_rms": 0.00035309139639139175,
+            "gate_up": 0.0021028565242886543,
+            "silu_product": 0.006051346659660339,
+            "post_mlp_rms": 0.03221043758094311,
+            "digit_logits": 1.0306960018351674
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0001600366085767746,
+            "simplex_attention_width": 0.00003814138472080231,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "seconds": 0.5673991800000024
+        }
+      ],
+      "peak_rss_kib": 596272,
+      "scope": "ideal-real final H block plus digit readout, conditional input box and exact probability normalization; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-08-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 3,
+      "radius_grid": 1024,
+      "radius": 9.5367431640625e-7,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "coordinate_rms",
+          "status": "completed",
+          "separate_certified": 1,
+          "combined_certified": 2,
+          "pre_rms_certified": 7,
+          "any_certified": 7,
+          "minimum_pre_rms_margin_grid": -1615575116,
+          "minimum_separate_margin_grid": -4729293983,
+          "minimum_combined_margin_grid": -2894226955,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00004158820956945419,
+            "scores": 0.00017551612108945847,
+            "probabilities": 0.000032551586627960205,
+            "attention_value": 0.0003115953877568245,
+            "post_attention_rms": 0.00179955642670393,
+            "gate_up": 0.010625786148011684,
+            "silu_product": 0.030256591737270355,
+            "post_mlp_rms": 0.16118469554930925,
+            "digit_logits": 5.1572325034067035
+          },
+          "simplex_stats": null,
+          "seconds": 0.6122627939999958
+        },
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 7,
+          "combined_certified": 7,
+          "pre_rms_certified": 7,
+          "any_certified": 7,
+          "minimum_pre_rms_margin_grid": -169767047,
+          "minimum_separate_margin_grid": -1418299883,
+          "minimum_combined_margin_grid": -704049412,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00004158820956945419,
+            "scores": 0.00017551612108945847,
+            "probabilities": 0.000032551586627960205,
+            "attention_value": 0.00007426831871271133,
+            "post_attention_rms": 0.0006876541301608086,
+            "gate_up": 0.004096007905900478,
+            "silu_product": 0.011786382645368576,
+            "post_mlp_rms": 0.0627240277826786,
+            "digit_logits": 2.007417227141559
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0003115953877568245,
+            "simplex_attention_width": 0.00007426831871271133,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "seconds": 0.5604734520000036
+        }
+      ],
+      "peak_rss_kib": 596228,
+      "scope": "ideal-real final H block plus digit readout, conditional input box and exact probability normalization; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-08-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 4,
+      "radius_grid": 2048,
+      "radius": 0.0000019073486328125,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "coordinate_rms",
+          "status": "completed",
+          "separate_certified": 1,
+          "combined_certified": 1,
+          "pre_rms_certified": 1,
+          "any_certified": 1,
+          "minimum_pre_rms_margin_grid": -3916037946,
+          "minimum_separate_margin_grid": -10005185412,
+          "minimum_combined_margin_grid": -6383897637,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00008313637226819992,
+            "scores": 0.00034656841307878494,
+            "probabilities": 0.0000642361119389534,
+            "attention_value": 0.0006147092208266258,
+            "post_attention_rms": 0.0035477085039019585,
+            "gate_up": 0.02095059212297201,
+            "silu_product": 0.05965419765561819,
+            "post_mlp_rms": 0.31787444557994604,
+            "digit_logits": 10.176721223630011
+          },
+          "simplex_stats": null,
+          "seconds": 0.6139021339999999
+        },
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 1,
+          "combined_certified": 3,
+          "pre_rms_certified": 7,
+          "any_certified": 7,
+          "minimum_pre_rms_margin_grid": -1066805860,
+          "minimum_separate_margin_grid": -3472219085,
+          "minimum_combined_margin_grid": -2062709380,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00008313637226819992,
+            "scores": 0.00034656841307878494,
+            "probabilities": 0.0000642361119389534,
+            "attention_value": 0.00014652032405138016,
+            "post_attention_rms": 0.0013567712157964706,
+            "gate_up": 0.008082392625510693,
+            "silu_product": 0.023256502114236355,
+            "post_mlp_rms": 0.12375703919678926,
+            "digit_logits": 3.961357085965574
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0006147092208266258,
+            "simplex_attention_width": 0.00014652032405138016,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "seconds": 0.5593369799999977
+        }
+      ],
+      "peak_rss_kib": 596248,
+      "scope": "ideal-real final H block plus digit readout, conditional input box and exact probability normalization; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-08-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 5,
+      "radius_grid": 4096,
+      "radius": 0.000003814697265625,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "coordinate_rms",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 1,
+          "pre_rms_certified": 1,
+          "any_certified": 1,
+          "minimum_pre_rms_margin_grid": -8517929707,
+          "minimum_separate_margin_grid": -20618246891,
+          "minimum_combined_margin_grid": -13405233714,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00016623083502054214,
+            "scores": 0.0006886711344122887,
+            "probabilities": 0.00012760795652866364,
+            "attention_value": 0.001220937818288803,
+            "post_attention_rms": 0.007044254802167416,
+            "gate_up": 0.04160104412585497,
+            "silu_product": 0.11845462862402201,
+            "post_mlp_rms": 0.6320695169270039,
+            "digit_logits": 20.273713619448245
+          },
+          "simplex_stats": null,
+          "seconds": 0.6121808589999986
+        },
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 1,
+          "combined_certified": 1,
+          "pre_rms_certified": 3,
+          "any_certified": 3,
+          "minimum_pre_rms_margin_grid": -2860946942,
+          "minimum_separate_margin_grid": -7583636982,
+          "minimum_combined_margin_grid": -4782269534,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00016623083502054214,
+            "scores": 0.0006886711344122887,
+            "probabilities": 0.00012760795652866364,
+            "attention_value": 0.0002910234034061432,
+            "post_attention_rms": 0.002695022150874138,
+            "gate_up": 0.016055033542215824,
+            "silu_product": 0.04619700834155083,
+            "post_mlp_rms": 0.2458721026778221,
+            "digit_logits": 7.872741251252592
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.001220937818288803,
+            "simplex_attention_width": 0.0002910234034061432,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "seconds": 0.5610775550000042
+        }
+      ],
+      "peak_rss_kib": 596316,
+      "scope": "ideal-real final H block plus digit readout, conditional input box and exact probability normalization; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-08-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 6,
+      "radius_grid": 16384,
+      "radius": 0.0000152587890625,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "coordinate_rms",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 0,
+          "pre_rms_certified": 0,
+          "any_certified": 0,
+          "minimum_pre_rms_margin_grid": -36180234032,
+          "minimum_separate_margin_grid": -89772138815,
+          "minimum_combined_margin_grid": -59218790026,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.000664801336824894,
+            "scores": 0.002741376869380474,
+            "probabilities": 0.0005078352987766266,
+            "attention_value": 0.004858767613768578,
+            "post_attention_rms": 0.028028981760144234,
+            "gate_up": 0.1655373638495803,
+            "silu_product": 0.4713332122191787,
+            "post_mlp_rms": 2.591304455883801,
+            "digit_logits": 86.07771332841367
+          },
+          "simplex_stats": null,
+          "seconds": 0.6073902479999944
+        },
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 0,
+          "pre_rms_certified": 1,
+          "any_certified": 1,
+          "minimum_pre_rms_margin_grid": -13628904017,
+          "minimum_separate_margin_grid": -32570566278,
+          "minimum_combined_margin_grid": -21320334273,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.000664801336824894,
+            "scores": 0.002741376869380474,
+            "probabilities": 0.0005078352987766266,
+            "attention_value": 0.001158083789050579,
+            "post_attention_rms": 0.010724821127951145,
+            "gate_up": 0.06389275845140219,
+            "silu_product": 0.18384321220219135,
+            "post_mlp_rms": 0.9827081421390176,
+            "digit_logits": 31.641515246592462
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.004858767613768578,
+            "simplex_attention_width": 0.001158083789050579,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "seconds": 0.5686547139999973
+        }
+      ],
+      "peak_rss_kib": 602580,
+      "scope": "ideal-real final H block plus digit readout, conditional input box and exact probability normalization; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-08-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 7,
+      "radius_grid": 65536,
+      "radius": 0.00006103515625,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "coordinate_rms",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 0,
+          "pre_rms_certified": 0,
+          "any_certified": 0,
+          "minimum_pre_rms_margin_grid": -150267578605,
+          "minimum_separate_margin_grid": -898348041436,
+          "minimum_combined_margin_grid": -594778444592,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.002659083344042301,
+            "scores": 0.01095365546643734,
+            "probabilities": 0.00202904362231493,
+            "attention_value": 0.019417287781834602,
+            "post_attention_rms": 0.11206626240164042,
+            "gate_up": 0.661938670091331,
+            "silu_product": 1.8837579963728786,
+            "post_mlp_rms": 15.207036474719644,
+            "digit_logits": 851.6901691975072
+          },
+          "simplex_stats": null,
+          "seconds": 0.6188916470000052
+        },
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 0,
+          "pre_rms_certified": 0,
+          "any_certified": 0,
+          "minimum_pre_rms_margin_grid": -56880723966,
+          "minimum_separate_margin_grid": -154671413204,
+          "minimum_combined_margin_grid": -102172602306,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.002659083344042301,
+            "scores": 0.01095365546643734,
+            "probabilities": 0.00202904362231493,
+            "attention_value": 0.00462682731449604,
+            "post_attention_rms": 0.042848801240324974,
+            "gate_up": 0.2552754720672965,
+            "silu_product": 0.7344651184976101,
+            "post_mlp_rms": 4.22943851351738,
+            "digit_logits": 147.79017362277955
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.019417287781834602,
+            "simplex_attention_width": 0.00462682731449604,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "seconds": 0.5662437459999978
+        }
+      ],
+      "peak_rss_kib": 596264,
+      "scope": "ideal-real final H block plus digit readout, conditional input box and exact probability normalization; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    }
+  ]
+}
