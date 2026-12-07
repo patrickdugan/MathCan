@@ -1,0 +1,9 @@
+{
+  "checks": 2274,
+  "panels": 192,
+  "unique_seeds": 336,
+  "cheap_or_baseline_roots": 18432,
+  "residual_roots": 576,
+  "test_insertion_evaluations": 39168,
+  "elapsed_s": 11.253643067999292
+}
