@@ -1,0 +1,31 @@
+{
+  "schema": "cert-dyn-05-v1",
+  "rms": {
+    "accepted": 64,
+    "invalid_rejected": 128,
+    "pointwise_squared_checks": 2048
+  },
+  "cycle": {
+    "accepted": 64,
+    "invalid_rejected": 256,
+    "naive_product_failed_signed_pass": 64,
+    "phase_and_return_checks": 5184,
+    "pair_checks": 207360
+  },
+  "examples": [
+    {
+      "shear": "1",
+      "cycle_q": "525177/1048576",
+      "naive_product": "2199979577600/1099511627776",
+      "rms_q": "921876/1048576"
+    },
+    {
+      "shear": "4",
+      "cycle_q": "593606/1048576",
+      "naive_product": "13817384861696/1099511627776",
+      "rms_q": "921876/1048576"
+    }
+  ],
+  "scope": "exact synthetic arithmetic; analytic RMS derivative and interval composition bridge separate; no native network claim",
+  "qpu_seconds": 0
+}
