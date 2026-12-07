@@ -217,7 +217,7 @@ class QuadraticGrid(CurvatureGrid):
 
     def transported_margins(self):
         # DYN-13 surrogate enclosure, including its original signed remainder.
-        baseline=super().transported_bounds()
+        baseline=self.transported_bounds()
         torch=base.torch
         S=self.S
         lower=baseline[0].clone()
