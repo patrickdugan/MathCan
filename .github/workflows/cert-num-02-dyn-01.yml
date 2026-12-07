@@ -22,6 +22,7 @@ jobs:
           set -o pipefail
           timeout 25s node reference.mjs | diff -u reference_receipt.json -
           timeout 25s node lyapunov.mjs | diff -u lyapunov_receipt.json -
+          timeout 25s node robust_nonlinear.mjs | diff -u robust_nonlinear_receipt.json -
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -45,22 +46,27 @@ jobs:
           assert p['floatlib'] == 'cae852a3ad458573386ec4574c0a46960fb5ac30', p
           assert p['symlean'] == '27d1ee4cf3ecfca6255ab19679a7850be10caa10', p
           PY
-          lake exe cache get Mathlib.Analysis.Normed.Ring.Basic Mathlib.Analysis.SpecificLimits.Normed Mathlib.Basic.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
+          lake exe cache get Mathlib.Analysis.Normed.Ring.Basic Mathlib.Analysis.SpecificLimits.Normed Mathlib.Basic.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Tactic.Abel
       - name: Compile and replay proof modules
         working-directory: research/cert_num_01/lean
         run: |
           set -euo pipefail
           mkdir -p .lake/build/lib/lean
-          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov}.lean .
-          for mod in CertMatrix CertDynamics CertLyapunov; do
-            /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$mod.olean" "$mod.lean" 2>&1 | tee "$mod.audit.txt"
-            lake env leanchecker -v "$mod"
+          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov,Robust}.lean .
+          failed=0
+          for mod in CertMatrix CertDynamics CertLyapunov CertRobust; do
+            if /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$mod.olean" "$mod.lean" 2>&1 | tee "$mod.audit.txt"; then
+              lake env leanchecker -v "$mod" || failed=1
+            else
+              failed=1
+            fi
           done
+          test "$failed" -eq 0
           python - <<'PY'
           import re
-          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius'}
+          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius','CertDyn03.cauchyTwo','CertDyn03.rankOneTwo','CertDyn03.marginFromSquared','CertDyn03.sumLipschitz','CertDyn03.invariantBall','CertDyn03.boundedOrbit'}
           seen={}
-          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt'):
+          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt','CertRobust.audit.txt'):
               for line in open(file):
                   m=re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]",line.strip())
                   if m:
@@ -77,6 +83,7 @@ jobs:
             research/cert_num_01/lean/CertMatrix.audit.txt
             research/cert_num_01/lean/CertDynamics.audit.txt
             research/cert_num_01/lean/CertLyapunov.audit.txt
+            research/cert_num_01/lean/CertRobust.audit.txt
   native-weight-probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -110,8 +117,29 @@ jobs:
           assert r['pairs']==64,r
           print({k:v for k,v in r.items() if k!='rows'})
           PY
+      - name: Fetch exact BPD source and run coupled state tangent diagnostic
+        working-directory: research/cert_num_02_dyn_01
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          pin=d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c
+          root=/tmp/bpd-pinned
+          dir=mechinterp/loopscope02/scripts
+          mkdir -p "$root/$dir"
+          for file in trm_sudoku.py sudoku_prop.py; do
+            curl --fail --location --silent --show-error --max-time 45 "https://raw.githubusercontent.com/MoralityLabAI/BPD/$pin/$dir/$file" -o "$root/$dir/$file"
+          done
+          /usr/bin/time -v timeout 25s python native_coupled_probe.py /tmp/trm-step-21700 "$root" > native_coupled_receipt.json
+          cat native_coupled_receipt.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: native-weight-probe
-          path: research/cert_num_02_dyn_01/native_weight_receipt.json
+          path: |
+            research/cert_num_02_dyn_01/native_weight_receipt.json
+            research/cert_num_02_dyn_01/native_coupled_receipt.json
