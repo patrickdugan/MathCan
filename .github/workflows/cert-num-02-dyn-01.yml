@@ -23,6 +23,7 @@ jobs:
           timeout 25s node reference.mjs | diff -u reference_receipt.json -
           timeout 25s node lyapunov.mjs | diff -u lyapunov_receipt.json -
           timeout 25s node robust_nonlinear.mjs | diff -u robust_nonlinear_receipt.json -
+          timeout 25s node coupled_gain.mjs | diff -u coupled_gain_receipt.json -
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -52,9 +53,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .lake/build/lib/lean
-          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov,Robust}.lean .
+          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov,Robust,Coupled}.lean .
           failed=0
-          for mod in CertMatrix CertDynamics CertLyapunov CertRobust; do
+          for mod in CertMatrix CertDynamics CertLyapunov CertRobust CertCoupled; do
             if /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$mod.olean" "$mod.lean" 2>&1 | tee "$mod.audit.txt"; then
               lake env leanchecker -v "$mod" || failed=1
             else
@@ -64,9 +65,9 @@ jobs:
           test "$failed" -eq 0
           python - <<'PY'
           import re
-          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius','CertDyn03.cauchyTwo','CertDyn03.rankOneTwo','CertDyn03.marginFromSquared','CertDyn03.sumLipschitz','CertDyn03.invariantBall','CertDyn03.boundedOrbit'}
+          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius','CertDyn03.cauchyTwo','CertDyn03.rankOneTwo','CertDyn03.marginFromSquared','CertDyn03.sumLipschitz','CertDyn03.invariantBall','CertDyn03.boundedOrbit','CertDyn04.gainWitness','CertDyn04.feedbackObstruction','CertDyn04.weightedTubeStep','CertDyn04.tubeOrbit','CertDyn04.protectedReadout'}
           seen={}
-          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt','CertRobust.audit.txt'):
+          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt','CertRobust.audit.txt','CertCoupled.audit.txt'):
               for line in open(file):
                   m=re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]",line.strip())
                   if m:
@@ -84,6 +85,7 @@ jobs:
             research/cert_num_01/lean/CertDynamics.audit.txt
             research/cert_num_01/lean/CertLyapunov.audit.txt
             research/cert_num_01/lean/CertRobust.audit.txt
+            research/cert_num_01/lean/CertCoupled.audit.txt
   native-weight-probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -136,6 +138,28 @@ jobs:
           done
           /usr/bin/time -v timeout 25s python native_coupled_probe.py /tmp/trm-step-21700 "$root" > native_coupled_receipt.json
           cat native_coupled_receipt.json
+      - name: Native coupled block gain and finite-difference precision sweep
+        working-directory: research/cert_num_02_dyn_01
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v timeout 25s python native_gain_probe.py /tmp/trm-step-21700 /tmp/bpd-pinned > native_gain_receipt.json
+          cat native_gain_receipt.json
+      - name: Whole-region ideal-real native TRM bound
+        working-directory: research/cert_num_02_dyn_01
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v timeout 25s python native_global_bound.py /tmp/trm-step-21700 > native_global_receipt.json
+          cat native_global_receipt.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -143,3 +167,5 @@ jobs:
           path: |
             research/cert_num_02_dyn_01/native_weight_receipt.json
             research/cert_num_02_dyn_01/native_coupled_receipt.json
+            research/cert_num_02_dyn_01/native_gain_receipt.json
+            research/cert_num_02_dyn_01/native_global_receipt.json
