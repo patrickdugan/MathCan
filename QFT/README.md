@@ -20,15 +20,16 @@ CPU-only investigation of semiclassical observable estimation for interacting os
 | [IX-QFT-12](IX-QFT-12/README.md) | Conditional insertion-time quadrature | 5,968/5,968 checks; all five rules fail the joint bias/efficiency gate; 32 nodes alone pass the bias screen across workloads. |
 | [IX-QFT-13](IX-QFT-13/README.md) | Unbiased conditional insertion-time control variates | 6,471/6,471 checks; all five candidates fail the efficiency gate; mirror pairing has the strongest worst-cohort result. |
 | [IX-QFT-14](IX-QFT-14/README.md) | Variance-aware antithetic matching | 2,967/2,967 checks; learned matching fails charged and inference-only advancement gates. |
+| [IX-QFT-15](IX-QFT-15/README.md) | Exact backward observable-jet transport | 1,765/1,765 audit checks; 5.24x and 4.50x speedup at three and five modes; primary speed gate fails as cubic tensor cost grows. |
 
-The original experiment bundles are byte-preserved in `archives/`. All 202 experiment files are also expanded under the numbered experiment directories, with Git hashes checked against local originals. The first archive's original `phase_space_gym/` directory is normalized to `IX-QFT-01/`. Verify with `cd archives && sha256sum -c SHA256SUMS`. Their READMEs describe each model, sampling and reference setup, measured results, and reproduction procedure.
+The original experiment bundles are byte-preserved in `archives/`. All 214 experiment files are also expanded under the numbered experiment directories, with Git hashes checked against local originals. The first archive's original `phase_space_gym/` directory is normalized to `IX-QFT-01/`. Verify with `cd archives && sha256sum -c SHA256SUMS`. Their READMEs describe each model, sampling and reference setup, measured results, and reproduction procedure.
 
 ## Research status
 
-These experiments are numerical research pilots. They do not establish quantum simulation complexity, rigorous total quantum-observable error bounds, a general-purpose efficient classical quantum simulator, or a formal Lean theorem. Distinguish leading-correction error, spatial truncation, sampling, numerical discretization, and perturbative remainder. Preserve negative results and archived receipts. No GPU or QPU was used for IX-QFT-01 through IX-QFT-14.
+These experiments are numerical research pilots. They do not establish quantum simulation complexity, rigorous total quantum-observable error bounds, a general-purpose efficient classical quantum simulator, or a formal Lean theorem. Distinguish leading-correction error, spatial truncation, sampling, numerical discretization, and perturbative remainder. Preserve negative results and archived receipts. No GPU or QPU was used for IX-QFT-01 through IX-QFT-15.
 
 ## Next research direction
 
-IX-QFT-14 completed as a pilot. Next, test backward observable-jet transport for all aligned insertion nodes in one sweep, with exact finite-map forward-jet comparisons and charged timing and memory. Preserve all variance-reduction negative results.
+IX-QFT-15 completed as a pilot. Next, test locality-restricted backward windows with paired full-chain references, separate spatial error from backward jet equivalence, and compare full conditional integration at charged cost. Preserve the negative scaling and variance-reduction gates.
 
 Background reading: Paul Teller, *An Interpretive Introduction to Quantum Field Theory*; phase-space evolution and semiclassical nonlinear-response methods.

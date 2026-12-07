@@ -1,0 +1,25 @@
+{
+  "checks": 1765,
+  "status": "PASS",
+  "counts": {
+    "panels": 53,
+    "node_observable_comparisons": 189532,
+    "coordinate_comparisons": 51480
+  },
+  "seeds": 60,
+  "maxima": {
+    "scaled": 9.145462165349727e-14,
+    "absolute": 9.094947017729282e-13,
+    "coordinate_scaled": 2.7533531010703882e-14
+  },
+  "fresh_comparisons": 3024,
+  "fresh_max_abs": 3.375077994860476e-14,
+  "polynomial_max_abs": {
+    "dense": 8.526512829121202e-14,
+    "symmetric": 9.947598300641403e-14
+  },
+  "gate": {
+    "dense": false,
+    "symmetric": false
+  }
+}
