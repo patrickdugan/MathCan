@@ -40,6 +40,9 @@ jobs:
           node research/resolution_transfer/mcr11b_c/generate.mjs > /tmp/mcr11bc.jsonl 2> /tmp/mcr11bc.json
           cmp /tmp/mcr11bc.jsonl research/resolution_transfer/mcr11b_c/raw_fixtures.jsonl
           cmp /tmp/mcr11bc.json research/resolution_transfer/mcr11b_c/receipt.json
+          node research/resolution_transfer/mcr11d_f/generate.mjs > /tmp/mcr11df.jsonl 2> /tmp/mcr11df.json
+          cmp /tmp/mcr11df.jsonl research/resolution_transfer/mcr11d_f/raw_fixtures.jsonl
+          cmp /tmp/mcr11df.json research/resolution_transfer/mcr11d_f/receipt.json
       - name: Install pinned Lean
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -57,7 +60,10 @@ jobs:
           lean research/resolution_transfer/mcr09_10/Cocycle.lean | tee /tmp/mcr-lean/mcr09_10.txt
           lean research/resolution_transfer/mcr11/Factorization.lean | tee /tmp/mcr-lean/mcr11.txt
           lean research/resolution_transfer/mcr11b_c/SharedWeights.lean | tee /tmp/mcr-lean/mcr11bc.txt
+          lean research/resolution_transfer/mcr11d_f/Jordan.lean | tee /tmp/mcr-lean/mcr11df.txt
           if grep -E 'sorryAx|uses.*sorry' /tmp/mcr-lean/*.txt; then exit 1; fi
+      - name: Build MCR-12 proof-state corpus and gate axiom reports
+        run: bash research/resolution_transfer/mcr12/replay.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -70,4 +76,6 @@ jobs:
             /tmp/mcr09_10_integral.json
             /tmp/mcr11.json
             /tmp/mcr11bc.json
+            /tmp/mcr11df.json
+            /tmp/mcr12/
             /tmp/mcr-lean/
