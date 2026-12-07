@@ -21,6 +21,7 @@ jobs:
         run: |
           set -o pipefail
           timeout 25s node reference.mjs | diff -u reference_receipt.json -
+          timeout 25s node lyapunov.mjs | diff -u lyapunov_receipt.json -
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -50,16 +51,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .lake/build/lib/lean
-          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics}.lean .
-          for mod in CertMatrix CertDynamics; do
+          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov}.lean .
+          for mod in CertMatrix CertDynamics CertLyapunov; do
             /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$mod.olean" "$mod.lean" 2>&1 | tee "$mod.audit.txt"
             lake env leanchecker -v "$mod"
           done
           python - <<'PY'
           import re
-          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit'}
+          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius'}
           seen={}
-          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt'):
+          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt'):
               for line in open(file):
                   m=re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]",line.strip())
                   if m:
@@ -75,3 +76,4 @@ jobs:
             research/cert_num_01/lean/lake-manifest.json
             research/cert_num_01/lean/CertMatrix.audit.txt
             research/cert_num_01/lean/CertDynamics.audit.txt
+            research/cert_num_01/lean/CertLyapunov.audit.txt
