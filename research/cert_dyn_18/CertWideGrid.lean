@@ -1,7 +1,6 @@
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Omega
 
 namespace CertDyn18
 
@@ -17,14 +16,14 @@ theorem floorRegrid (x k : ℤ) (hk : 0 < k) :
     (x / k)*k ≤ x := by
   have hn := Int.emod_nonneg x (ne_of_gt hk)
   have he := Int.ediv_mul_add_emod x k
-  omega
+  linarith only [hn,he]
 
 /-- Ceiling is negative floor of the negative value. -/
 theorem ceilRegrid (x k : ℤ) (hk : 0 < k) :
     x ≤ (-((-x)/k))*k := by
   have h := floorRegrid (-x) k hk
   calc
-    x ≤ -(((-x)/k)*k) := by omega
+    x ≤ -(((-x)/k)*k) := by linarith only [h]
     _ = (-((-x)/k))*k := by ring
 
 /-- Outward regridding admits every coordinate from the original
