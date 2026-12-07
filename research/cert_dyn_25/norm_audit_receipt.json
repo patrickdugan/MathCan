@@ -1,0 +1,11 @@
+{
+  "schema": "cert-dyn-25-norm-audit-v1",
+  "fixtures": 128,
+  "gram_bounds": 128,
+  "gram_corner_checks": 1920,
+  "rms_contraction_checks": 128,
+  "centered_covariance_checks": 128,
+  "probability_weighted_upper_checks": 128,
+  "directed_product_checks": 128,
+  "scope": "exact integer/rational Gram, contraction and covariance fixtures; continuous derivative and full implementation premises remain explicit"
+}
