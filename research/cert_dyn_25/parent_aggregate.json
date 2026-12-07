@@ -1,0 +1,47 @@
+{
+  "schema": "cert-dyn-24-repair-aggregate-v1",
+  "source_commit": "6dc44a87e42d82fbaf65db40e16463b6c0b244fd",
+  "run_id": 47943780038,
+  "completed_arms": 11,
+  "timeout_arms": 7,
+  "planned_objectives": 144,
+  "completed_objectives": 113,
+  "overflow_objectives": 0,
+  "adjoint_positive": 0,
+  "direct_positive": 0,
+  "union_positive": 0,
+  "shifts": [
+    12
+  ],
+  "parent_digest_matches": 0,
+  "same_runner_parity": 18,
+  "per_radius": [
+    {
+      "radius_grid": 16,
+      "completed": 3,
+      "objectives": 37,
+      "gradient_l1_upper_min": 30611727444.445408,
+      "gradient_l1_upper_max": 39198926934.172035,
+      "best_adjoint_lower": -343.0671600671485,
+      "best_direct_lower": -353.37565354723483
+    },
+    {
+      "radius_grid": 64,
+      "completed": 4,
+      "objectives": 38,
+      "gradient_l1_upper_min": 301016608876.7222,
+      "gradient_l1_upper_max": 442420972660.347,
+      "best_adjoint_lower": -17828.904918584973,
+      "best_direct_lower": -3613.1917930431664
+    },
+    {
+      "radius_grid": 96,
+      "completed": 4,
+      "objectives": 38,
+      "gradient_l1_upper_min": 874769721624.8782,
+      "gradient_l1_upper_max": 1386139137934.3274,
+      "best_adjoint_lower": -78097.42465157248,
+      "best_direct_lower": -8069.847929480486
+    }
+  ]
+}
