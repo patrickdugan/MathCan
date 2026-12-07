@@ -28,7 +28,7 @@ theorem triangleGauge {V : Type} (a : V → V → Int) (f : V → Int)
     (u v w : V) :
     defect (fun x y => a x y + coboundary f x y) u v w =
       defect a u v w := by
-  unfold defect coboundary
+  simp only [defect, coboundary]
   omega
 
 theorem pathCoboundary {V : Type} (f : V → Int) (u : V) (vs : List V) :
@@ -52,7 +52,9 @@ theorem pathGauge {V : Type} (a : V → V → Int) (f : V → Int)
   induction vs generalizing u with
   | nil => simp [pathSum, endpoint]
   | cons v vs ih =>
-    simp only [pathSum, endpoint, ih, coboundary]
+    simp only [pathSum, endpoint]
+    rw [ih v]
+    simp only [coboundary]
     omega
 
 theorem closedPathGauge {V : Type} (a : V → V → Int) (f : V → Int)
