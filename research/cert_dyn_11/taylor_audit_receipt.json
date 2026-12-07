@@ -1,0 +1,11 @@
+{
+  "schema": "cert-dyn-11-taylor-v1",
+  "cases": 128,
+  "strict_width_improvements": 127,
+  "exact_lattice_checks": 12690,
+  "exact_remainder_identities": 12690,
+  "attained_remainder_controls": 16,
+  "one_unit_understated_remainder_rejected": 16,
+  "aggregate_width_ratio": 5.964868974319735,
+  "scope": "quadratic-gate polynomial surrogate, exact BigInt finite lattice and analytic remainder enclosure; no native SiLU or full-region proof from samples"
+}
