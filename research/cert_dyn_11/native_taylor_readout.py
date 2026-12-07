@@ -18,10 +18,11 @@ import native_interval_block as base
 from native_interval_block import transform, part, add, neg
 from native_coordinate_rms import paired_margins
 from native_fused_readout import ReadoutGrid, self_test as readout_self_test
+from guarded_exact_dot import ExactDotMixin, self_test as dot_self_test
 
 POWERS=[None,19,18,17,16,15,14,13]
 
-class TaylorGrid(ReadoutGrid):
+class TaylorGrid(ExactDotMixin,ReadoutGrid):
     def _absolute(self,x):
         return base.torch.maximum(x[0].abs(),x[1].abs())
 
@@ -108,7 +109,10 @@ class TaylorGrid(ReadoutGrid):
             "maximum_gate_deviation":base.imax(da)/S,
             "maximum_up_deviation":base.imax(db)/S,
             "gradient_width":self.width(gradient),
-            "taylor_margin_width":self.width(bounds)
+            "taylor_margin_width":self.width(bounds),
+            "fast_dots":getattr(self,"fast_dots",0),
+            "fast_chunks":getattr(self,"fast_chunks",0),
+            "integer_dots":getattr(self,"integer_dots",0)
         }
         return bounds
 
@@ -119,6 +123,7 @@ class TaylorGrid(ReadoutGrid):
 def self_test():
     readout_self_test()
     g=TaylorGrid(30); S=g.S
+    dot_self_test(g)
     # Zero gate and up weights: exact residual margin independent of h box.
     h=(base.torch.tensor([[S,-S]],dtype=base.torch.int64),
        base.torch.tensor([[2*S,0]],dtype=base.torch.int64))
