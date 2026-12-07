@@ -1,6 +1,6 @@
 {
-  "records": 3161,
-  "unique_ids": 3161,
+  "records": 3353,
+  "unique_ids": 3353,
   "exact_duplicate_payloads": 21,
   "repeated_family_inputs": 21,
   "conflicting_family_inputs": 0,
@@ -43,19 +43,22 @@
     "intermediate_gauge_observation": 64,
     "nonlinear_scalar_recurrence": 72,
     "nonlinear_monomial_recurrence": 72,
-    "recurrent_mutation_control": 40
+    "recurrent_mutation_control": 40,
+    "invertible_power_schedule": 96,
+    "periodic_sensor_schedule": 80,
+    "singular_power_schedule_obstruction": 16
   },
   "by_group": {
     "valuation_geometry": 472,
     "finite_characteristic": 128,
     "gluing_topology": 203,
     "termination": 72,
-    "matrix_geometry": 2286
+    "matrix_geometry": 2478
   },
   "by_route": {
     "train_source_candidate": 672,
     "development_source_candidate": 203,
-    "cross_domain_transfer_source_only": 2286
+    "cross_domain_transfer_source_only": 2478
   },
   "by_source": {
     "raw_fixtures.jsonl": 192,
@@ -69,6 +72,7 @@
     "mcr11d_f/raw_fixtures.jsonl": 323,
     "mcr13/raw_fixtures.jsonl": 280,
     "mcr14/raw_fixtures.jsonl": 270,
-    "mcr15_19/raw_fixtures.jsonl": 552
+    "mcr15_19/raw_fixtures.jsonl": 552,
+    "mcr20/raw_fixtures.jsonl": 192
   }
 }
