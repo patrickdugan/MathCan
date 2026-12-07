@@ -1,0 +1,10 @@
+{
+  "schema": "cert-dyn-06-exp-audit-v1",
+  "cases": 384,
+  "coarse_oracle_contained": 384,
+  "monotone_oracle_contained": 384,
+  "strict_width_improvements": 370,
+  "aggregate_width_ratio": 2.0013210750352854,
+  "max_width_ratio": 13.090909090909092,
+  "scope": "exact integer finite oracle comparison; high-precision rational alternating Taylor degree 32/33 at interval endpoints"
+}
