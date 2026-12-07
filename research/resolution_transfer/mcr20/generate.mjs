@@ -24,7 +24,7 @@ function generate(){
    let alias=null;const root=Array.from({length:p-2},(_,j)=>j+2).find(c=>scalarPower(c,g)===1);
    if(root){const C=B.map(v=>mod(root*v));ok(!eq(B,C)&&times.every((t,j)=>eq(pow(C,t),obs[j])),"nontrivial root alias");alias={scalar:root,matrix:C}}
    stats.invertible_reconstruction++;
-   record(`MCR20-I-${i+1}`,"invertible_power_schedule",{field:p,dimension:2,times,observed_powers:obs,order:"row-major"},{gcd:g,bezout_coefficients:coefficients,reconstructed_gcd_power:reconstructed,original_matrix_uniquely_recovered:g===1,explicit_alias:alias},"Use signed powers of the observed matrices and Bézout coefficients; for equal observations all common factors commute. If gcd=1 the reconstructed matrix is the original.","exact modular inverses, signed matrix powers and two-way reconstruction; real/abstract group theorem separate");
+   record(`MCR20-I-${i+1}`,"invertible_power_schedule",{field:p,dimension:2,times,observed_powers:obs,order:"row-major"},{gcd:g,bezout_coefficients:coefficients,reconstructed_gcd_power:reconstructed,gcd_one_guaranteed_recovery:g===1,explicit_alias:alias},"Use signed powers of the observed matrices and Bézout coefficients; for equal observations all common factors commute. If gcd=1 the reconstructed matrix is the original.","exact modular inverses, signed matrix powers and two-way reconstruction; real/abstract group theorem separate");
  }
  const pop=x=>{let n=0;while(x){n+=x&1;x>>=1}return n};
  for(let i=0;i<80;i++){
