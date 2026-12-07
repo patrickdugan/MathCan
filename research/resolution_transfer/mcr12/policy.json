@@ -1,5 +1,5 @@
 {
-  "version": "MCR12-4",
+  "version": "MCR12-5",
   "scope": "public raw research corpus; no evaluation admission",
   "groups": {
     "valuation_geometry": [
@@ -48,7 +48,10 @@
       "intermediate_gauge_observation",
       "nonlinear_scalar_recurrence",
       "nonlinear_monomial_recurrence",
-      "recurrent_mutation_control"
+      "recurrent_mutation_control",
+      "invertible_power_schedule",
+      "periodic_sensor_schedule",
+      "singular_power_schedule_obstruction"
     ]
   },
   "provisional_routing": {
@@ -106,6 +109,10 @@
     {
       "path": "mcr15_19/raw_fixtures.jsonl",
       "git_blob_sha": "c94b0e6424a114a61308df33ab906add96b66115"
+    },
+    {
+      "path": "mcr20/raw_fixtures.jsonl",
+      "git_blob_sha": "a5e786f3aa6a2e0b2e5cf7b056ac66448a850f4f"
     }
   ],
   "lean_files": [
@@ -120,7 +127,8 @@
     "mcr13/NonzeroTarget.lean",
     "mcr14/ResidualPower.lean",
     "mcr14/FiniteSpectral.lean",
-    "mcr15_19/RecurrentMutation.lean"
+    "mcr15_19/RecurrentMutation.lean",
+    "mcr20/PowerSchedule.lean"
   ],
   "allowed_axioms": [
     "Classical.choice",
