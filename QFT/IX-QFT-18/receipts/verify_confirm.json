@@ -1,0 +1,25 @@
+{
+  "checks": 3841,
+  "panels": 192,
+  "blocks": 864,
+  "roots": 52368,
+  "insertions": 282624,
+  "unique_test_block_seeds": 336,
+  "unique_calibration_seeds": 24,
+  "gate": {
+    "force7": {
+      "min_eff": 0.025322779732755086,
+      "min_cost_ratio": 0.8210365971436202,
+      "max_cost_ratio": 1.0141302820058267,
+      "matched": true,
+      "advance": false
+    },
+    "force9": {
+      "min_eff": 0.013897616218716677,
+      "min_cost_ratio": 0.8502737763192562,
+      "max_cost_ratio": 1.049771245345785,
+      "matched": true,
+      "advance": false
+    }
+  }
+}

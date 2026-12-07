@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/mnt/data/qft17_work/IX-QFT-18/verify_confirm.py", line 53, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/qft17_work/IX-QFT-18/verify_confirm.py", line 52, in main
+    result=dict(checks=checks,panels=total_panels,blocks=total_blocks,roots=total_roots,insertions=total_insertions,unique_test_block_seeds=len(test_seeds),unique_calibration_seeds=len(cal_seeds),gate=summary);(R/'verify_confirm.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');print(json.dumps(result,indent=2))
+                                                                                                                                                                                                                                                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.13/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.13/json/encoder.py", line 261, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.13/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable
