@@ -1,0 +1,77 @@
+name: CERT-NUM-02 and CERT-DYN-01
+on:
+  pull_request:
+    paths:
+      - 'research/cert_num_02_dyn_01/**'
+      - '.github/workflows/cert-num-02-dyn-01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-rational:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay exact rational suite
+        working-directory: research/cert_num_02_dyn_01
+        run: |
+          set -o pipefail
+          timeout 25s node reference.mjs | diff -u reference_receipt.json -
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned proof workspace
+        working-directory: research/cert_num_01/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          python - <<'PY'
+          import json
+          p = {x['name'].lower(): x['rev'] for x in json.load(open('lake-manifest.json'))['packages']}
+          assert p['mathlib'] == 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842', p
+          assert p['floatlib'] == 'cae852a3ad458573386ec4574c0a46960fb5ac30', p
+          assert p['symlean'] == '27d1ee4cf3ecfca6255ab19679a7850be10caa10', p
+          PY
+          lake exe cache get Mathlib.Analysis.Normed.Ring.Basic Mathlib.Analysis.SpecificLimits.Normed Mathlib.Basic.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
+      - name: Compile and replay proof modules
+        working-directory: research/cert_num_01/lean
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics}.lean .
+          for mod in CertMatrix CertDynamics; do
+            /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$mod.olean" "$mod.lean" 2>&1 | tee "$mod.audit.txt"
+            lake env leanchecker -v "$mod"
+          done
+          python - <<'PY'
+          import re
+          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit'}
+          seen={}
+          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt'):
+              for line in open(file):
+                  m=re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]",line.strip())
+                  if m:
+                      seen[m[1]]=set(m[2].split(', ')) if m[2] else set()
+          assert seen.keys()==expected,seen
+          assert all(x <= {'propext','Classical.choice','Quot.sound'} for x in seen.values()),seen
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-num-02-dyn-01-audits
+          path: |
+            research/cert_num_01/lean/lake-manifest.json
+            research/cert_num_01/lean/CertMatrix.audit.txt
+            research/cert_num_01/lean/CertDynamics.audit.txt
