@@ -1,5 +1,5 @@
 {
-  "version": "MCR12-1",
+  "version": "MCR12-2",
   "scope": "public raw research corpus; no evaluation admission",
   "groups": {
     "valuation_geometry": [
@@ -36,7 +36,8 @@
       "independent_rank_one_chain",
       "shared_rank_one_power",
       "full_rank_latent_power",
-      "nilpotent_jordan_power"
+      "nilpotent_jordan_power",
+      "nonzero_exact_fit_stratum"
     ]
   },
   "provisional_routing": {
@@ -82,6 +83,10 @@
     {
       "path": "mcr11d_f/raw_fixtures.jsonl",
       "git_blob_sha": "ee99e27810a6b1d0539888af75047fe4cf4fe4ec"
+    },
+    {
+      "path": "mcr13/raw_fixtures.jsonl",
+      "git_blob_sha": "8f6ff0a58c65c329b86b33ac94b70314cad1c00b"
     }
   ],
   "lean_files": [
@@ -92,7 +97,8 @@
     "mcr09_10/Cocycle.lean",
     "mcr11/Factorization.lean",
     "mcr11b_c/SharedWeights.lean",
-    "mcr11d_f/Jordan.lean"
+    "mcr11d_f/Jordan.lean",
+    "mcr13/NonzeroTarget.lean"
   ],
   "allowed_axioms": [
     "Classical.choice",
