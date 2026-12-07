@@ -1,0 +1,39 @@
+{
+  "checks": 5968,
+  "unique_seeds": 608,
+  "test_panels": 576,
+  "audit_panels": 32,
+  "gates": {
+    "k2": {
+      "primary_eff": 7.609913086533166,
+      "transfer_eff": 9.478463453395387,
+      "max_bias": 0.6336739128873552,
+      "advance": false
+    },
+    "k4": {
+      "primary_eff": 0.7107820197251633,
+      "transfer_eff": 0.7174909566287178,
+      "max_bias": 0.47418510068489766,
+      "advance": false
+    },
+    "k8": {
+      "primary_eff": 0.2887763994284312,
+      "transfer_eff": 0.32890454545357245,
+      "max_bias": 0.4031714795754233,
+      "advance": false
+    },
+    "k16": {
+      "primary_eff": 0.18079788490607077,
+      "transfer_eff": 0.2905759158257451,
+      "max_bias": 0.012208984686608575,
+      "advance": false
+    },
+    "k32": {
+      "primary_eff": 0.1253030747918788,
+      "transfer_eff": 0.2180658679943064,
+      "max_bias": 0.0031679085049746707,
+      "advance": false
+    }
+  },
+  "all_passed": true
+}
