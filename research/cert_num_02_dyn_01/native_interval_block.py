@@ -352,6 +352,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("checkpoint",type=Path,nargs="?")
     ap.add_argument("source_root",type=Path,nargs="?")
+    ap.add_argument("--arm",type=int,choices=range(9),default=None)
     args=ap.parse_args()
     global torch
     import torch
@@ -398,6 +399,8 @@ def main():
     assert tuple(source_weights["gate_up"].shape)==(3072,512)
     arms=[(24,None,False),(24,None,True),(26,None,True),(28,None,True),
           (30,None,True),(30,24,True),(30,20,True),(30,16,True),(30,12,True)]
+    if args.arm is not None:
+        arms=[arms[args.arm]]
     records=[]
     start=time.monotonic()
     for bits,power,refined in arms:
