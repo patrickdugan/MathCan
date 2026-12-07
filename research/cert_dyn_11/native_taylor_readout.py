@@ -100,6 +100,7 @@ class TaylorGrid(ReadoutGrid):
         center_linear=add(constant,linear)
         bounds=add(center_linear,(-remainder,remainder))
         assert bool((bounds[0]<=bounds[1]).all())
+        self.taylor_parts=(h0,constant,gradient,remainder)
         self.taylor_stats={
             "constant_width":self.width(constant),
             "linear_width":self.width(linear),
