@@ -37,6 +37,7 @@ jobs:
           mkdir -p /tmp/mcr-lean
           lean research/resolution_transfer/ResolutionTransfer.lean | tee /tmp/mcr-lean/mcr01.txt
           lean research/resolution_transfer/mcr02_03/CertificateSkeleton.lean | tee /tmp/mcr-lean/mcr0203.txt
+          lean research/resolution_transfer/mcr03b_06/NewtonRays.lean | tee /tmp/mcr-lean/mcr03b_06.txt
           if grep -E 'sorryAx|uses.*sorry' /tmp/mcr-lean/*.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
