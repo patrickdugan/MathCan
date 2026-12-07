@@ -32,8 +32,18 @@ theorem meanValueLower {ι : Type*} (s : Finset ι) (g dx lb : ι → ℝ)
   rw [hm]
   exact add_le_add hc (Finset.sum_le_sum h)
 
+/-- The exact positive scale can restore a lower bound on a normalized
+adjoint dot. Linearity of the actual reverse map is an explicit premise. -/
+theorem restoreScaledLower (factor actual normalized lower : ℝ)
+    (hf : 0 < factor) (ha : actual = factor * normalized)
+    (hl : lower ≤ normalized) :
+    factor * lower ≤ actual := by
+  rw [ha]
+  exact mul_le_mul_of_nonneg_left hl (le_of_lt hf)
+
 end CertDyn24
 
 #print axioms CertDyn24.rmsBilinear
 #print axioms CertDyn24.softmaxBilinear
 #print axioms CertDyn24.meanValueLower
+#print axioms CertDyn24.restoreScaledLower
