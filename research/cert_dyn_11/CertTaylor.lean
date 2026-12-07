@@ -29,7 +29,7 @@ theorem siluSecondExpression (x s : ℝ) (h0 : 0 ≤ s) (h1 : s ≤ 1) :
     _ ≤ |2*(s*(1-s))| + |x*(s*(1-s)*(1-2*s))| := abs_add_le _ _
     _ = 2*(s*(1-s))+ |x| * |s*(1-s)*(1-2*s)| := by
       rw [abs_of_nonneg (mul_nonneg (by norm_num) hs.1),abs_mul]
-    _ ≤ 2*(1/4:ℝ)+|x| * (1/4:ℝ) :=
+    _ ≤ 2*(1/4:ℝ)+ |x| * (1/4:ℝ) :=
       add_le_add (mul_le_mul_of_nonneg_left hs.2 (by norm_num))
         (mul_le_mul_of_nonneg_left ht (abs_nonneg x))
     _ = _ := by ring
