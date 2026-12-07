@@ -1,0 +1,23 @@
+{
+  "assertions": 23070,
+  "newton": {
+    "cases": 72,
+    "cones": 272,
+    "grid": 9288,
+    "simple": 63,
+    "double": 9
+  },
+  "hasse": {
+    "cases": 64,
+    "product_coefficients": 352,
+    "composition_coefficients": 1312,
+    "invariant": 32,
+    "noninvariant": 32
+  },
+  "boundary": {
+    "cases": 48,
+    "charts": 139,
+    "overlaps": 477,
+    "rejected_mutations": 48
+  }
+}

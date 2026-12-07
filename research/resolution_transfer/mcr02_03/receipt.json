@@ -1,0 +1,56 @@
+{
+  "chambers": {
+    "2": {
+      "fixtures": 24,
+      "empty": 53,
+      "nonempty": 63,
+      "vertices": 109,
+      "tie_grid_points": 34,
+      "duplicate_support_cases": 4,
+      "lower_dimensional": 17,
+      "distinct_supports": 24
+    },
+    "3": {
+      "fixtures": 24,
+      "empty": 42,
+      "nonempty": 76,
+      "vertices": 230,
+      "tie_grid_points": 139,
+      "duplicate_support_cases": 1,
+      "lower_dimensional": 19,
+      "distinct_supports": 24
+    },
+    "4": {
+      "fixtures": 24,
+      "empty": 26,
+      "nonempty": 94,
+      "vertices": 536,
+      "tie_grid_points": 576,
+      "duplicate_support_cases": 1,
+      "lower_dimensional": 16,
+      "distinct_supports": 24
+    }
+  },
+  "polynomial": {
+    "sum": {
+      "fixtures": 64,
+      "radial": 64,
+      "angular": 0,
+      "tied": 0,
+      "simple": 64,
+      "double": 0
+    },
+    "difference_squared": {
+      "fixtures": 64,
+      "radial": 45,
+      "angular": 18,
+      "tied": 1,
+      "simple": 63,
+      "double": 1
+    }
+  },
+  "assertions": 47450,
+  "grid_points": 5256,
+  "vertex_bases": 15112,
+  "chart_replays": 3072
+}

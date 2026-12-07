@@ -1,0 +1,164 @@
+[
+  {
+    "source": "MathCan.ResolutionTransfer.endpointMix",
+    "target": "MathCan.ResolutionTransfer.Newton.mixed_weighted_ray_certificate",
+    "mechanism": "positive linear combination",
+    "prompt": "Recover a global integer ray inequality by combining available pointwise bounds."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.minOnOverlap",
+    "target": "MathCan.ResolutionTransfer.NewtonHigher.grouped4_ray_certificate",
+    "mechanism": "minima and bounds",
+    "prompt": "Translate finite minimum reasoning into an inequality for two grouped minima."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.noRankTwoCycle",
+    "target": "MathCan.ResolutionTransfer.Cocycle.nonzeroCycleObstructsPotential",
+    "mechanism": "cycle obstruction",
+    "prompt": "Find the contradiction produced by a closed path when a global scalar potential is assumed."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.glueUnique",
+    "target": "MathCan.ResolutionTransfer.Cocycle.pathGauge",
+    "mechanism": "compatibility of local data",
+    "prompt": "Reconstruct the endpoint correction that makes two path sums compatible."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Auxiliary.pathRankBound",
+    "target": "MathCan.ResolutionTransfer.Cocycle.pathCoboundary",
+    "mechanism": "induction over path length",
+    "prompt": "Use a path recursion and an induction hypothesis to derive the accumulated endpoint identity."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Cocycle.closedPathGauge",
+    "target": "MathCan.ResolutionTransfer.Auxiliary.quotientTwoStepObstruction",
+    "mechanism": "closed paths and invariance",
+    "prompt": "Identify the obstruction that appears when an observable identifies the endpoints of a decreasing path."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Cocycle.triangleGauge",
+    "target": "MathCan.ResolutionTransfer.Factorization.scalarGaugeTangent",
+    "mechanism": "cancellation under gauge",
+    "prompt": "Prove the infinitesimal scalar gauge identity by expanding and cancelling the correction terms."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.normalizedSchur",
+    "target": "MathCan.ResolutionTransfer.Jordan.companionThree",
+    "mechanism": "triangular coordinate change",
+    "prompt": "Expand the nested scalar coordinate change and isolate the pure highest-degree term."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.bilinearExpansion",
+    "target": "MathCan.ResolutionTransfer.SharedWeights.rankCostStep",
+    "mechanism": "polynomial finite differences",
+    "prompt": "Compute a one-step change of a quadratic objective by exact algebra."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.SharedWeights.weightedThresholdTie",
+    "target": "MathCan.ResolutionTransfer.Jordan.noDiagonalAfterTwiceIndex",
+    "mechanism": "critical exponent arithmetic",
+    "prompt": "Derive the vanishing bound from inequalities between integer dimensions."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Newton.mixed_ray_certificate",
+    "target": "MathCan.ResolutionTransfer.Auxiliary.scalarRankStep",
+    "mechanism": "certificate from bounded components",
+    "prompt": "Combine a strict primary decrease and a bounded secondary quantity to prove a scalar decrease."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.SharedWeights.traceDetFour",
+    "target": "MathCan.ResolutionTransfer.Jordan.companionThree",
+    "mechanism": "characteristic coefficient recursion",
+    "prompt": "Use the scalar recurrence structure to reconstruct the next companion-coordinate identity."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.normalizedSchur",
+    "target": "MathCan.ResolutionTransfer.NonzeroTarget.firstTargetShear",
+    "mechanism": "bounded shear coordinate algebra",
+    "prompt": "Reconstruct the scalar correction that removes the top-row target residual from the bottom block."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.excessNullityIdentity",
+    "target": "MathCan.ResolutionTransfer.NonzeroTarget.regularSquareShift",
+    "mechanism": "rank-stratum dimension arithmetic",
+    "prompt": "Separate the regular rank-s contribution from the smaller zero-product stratum."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.bilinearExpansion",
+    "target": "MathCan.ResolutionTransfer.ResidualPower.dividedSumTelescopes",
+    "mechanism": "polynomial telescoping",
+    "prompt": "Reconstruct the divided-difference identity by induction and distributive algebra."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Jordan.sharedPowerScalar",
+    "target": "MathCan.ResolutionTransfer.ResidualPower.residualScalarFactor",
+    "mechanism": "shared-factor polynomial recurrence",
+    "prompt": "Recover the scalar residual factorization at arbitrary natural power by induction."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.ResidualPower.squareDividedDifference",
+    "target": "MathCan.ResolutionTransfer.ResidualPower.Finite.case01",
+    "mechanism": "spectral count arithmetic",
+    "prompt": "Use the distinct-eigenvalue and equal-eigenvalue criteria to reconstruct this closed integer spectrum certificate."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Cocycle.closedPathGauge",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.gaugeCancellation",
+    "mechanism": "local gauge cancellation",
+    "prompt": "Reconstruct the adjacent inverse cancellation underlying trajectory gauge telescoping."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Auxiliary.scalarRankStep",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.rankSubmodularArithmetic",
+    "mechanism": "dimension-bound arithmetic",
+    "prompt": "Use the dimension identity and inclusion bound to recover the submodularity inequality."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.ResidualPower.regularDimensionBudget",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.resonantRankGap",
+    "mechanism": "rank and nullity arithmetic",
+    "prompt": "Recover the gap between a resonant derivative rank and the full rectangular block dimension."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.scalarGaugeTangent",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.commutatorEntry",
+    "mechanism": "noncommutative product witnesses",
+    "prompt": "Compute the top-left entries of both orders of elementary matrix multiplication."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Jordan.jetLowerOrder",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.jet1",
+    "mechanism": "mutation of the sharp directional order",
+    "prompt": "Verify the exact quotient and refute the rounded-up prediction on a small nilpotent index."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.SharedWeights.traceDetFour",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.parabolic1",
+    "mechanism": "recurrence coefficient reconstruction",
+    "prompt": "Compute the iterated scalar coefficient and refute the unchanged-coefficient mutation."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Cocycle.pathGauge",
+    "target": "MathCan.ResolutionTransfer.PowerSchedule.agreementListSum",
+    "mechanism": "induction and telescoping",
+    "prompt": "Use agreement on each summand to prove agreement on their sum."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.RecurrentMutation.gaugeCancellation",
+    "target": "MathCan.ResolutionTransfer.PowerSchedule.agreementAtOne",
+    "mechanism": "invertible recurrence observability",
+    "prompt": "Recover agreement at exponent one using the three given observations and a signed combination."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.ResidualPower.residualScalarFactor",
+    "target": "MathCan.ResolutionTransfer.PowerSchedule.agreementMultiple",
+    "mechanism": "iteration under a homomorphism",
+    "prompt": "Prove agreement at every natural multiple of an observed exponent by induction."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.RecurrentMutation.jet1",
+    "target": "MathCan.ResolutionTransfer.PowerSchedule.pairwiseGcdTrap",
+    "mechanism": "integer arithmetic counterexample",
+    "prompt": "Verify that every pair of the three times shares a factor while their joint gcd is one."
+  }
+]

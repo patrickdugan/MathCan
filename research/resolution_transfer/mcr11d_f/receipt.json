@@ -1,0 +1,27 @@
+{
+  "assertions": 111124,
+  "chains": 80,
+  "shared_rank_one": 40,
+  "latent_reductions": 45,
+  "jordan_cases": 158,
+  "partitions": 29,
+  "derivative_rank_checks": 158,
+  "centralizer_checks": 29,
+  "jet_checks": 158,
+  "regular_nilpotent_thresholds": 11,
+  "zero_matrix_thresholds": 2,
+  "by_nilpotency_index": {
+    "1": 18,
+    "2": 45,
+    "3": 42,
+    "4": 28,
+    "5": 16,
+    "6": 9
+  },
+  "jet_order_histogram": {
+    "1": 71,
+    "2": 66,
+    "3": 15,
+    "4": 6
+  }
+}
