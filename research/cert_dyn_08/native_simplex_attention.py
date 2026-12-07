@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"cert_num_02_dyn_01"))
 import native_interval_block as base
+from native_interval_block import transform, part, add
 from native_coordinate_rms import CoordinateGrid, paired_margins, self_test as rms_self_test
 
 # Each arm uses the same positive or zero coordinate radius for both methods.
