@@ -100,5 +100,41 @@
     "target": "MathCan.ResolutionTransfer.ResidualPower.Finite.case01",
     "mechanism": "spectral count arithmetic",
     "prompt": "Use the distinct-eigenvalue and equal-eigenvalue criteria to reconstruct this closed integer spectrum certificate."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Cocycle.closedPathGauge",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.gaugeCancellation",
+    "mechanism": "local gauge cancellation",
+    "prompt": "Reconstruct the adjacent inverse cancellation underlying trajectory gauge telescoping."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Auxiliary.scalarRankStep",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.rankSubmodularArithmetic",
+    "mechanism": "dimension-bound arithmetic",
+    "prompt": "Use the dimension identity and inclusion bound to recover the submodularity inequality."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.ResidualPower.regularDimensionBudget",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.resonantRankGap",
+    "mechanism": "rank and nullity arithmetic",
+    "prompt": "Recover the gap between a resonant derivative rank and the full rectangular block dimension."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.scalarGaugeTangent",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.commutatorEntry",
+    "mechanism": "noncommutative product witnesses",
+    "prompt": "Compute the top-left entries of both orders of elementary matrix multiplication."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Jordan.jetLowerOrder",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.jet1",
+    "mechanism": "mutation of the sharp directional order",
+    "prompt": "Verify the exact quotient and refute the rounded-up prediction on a small nilpotent index."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.SharedWeights.traceDetFour",
+    "target": "MathCan.ResolutionTransfer.RecurrentMutation.parabolic1",
+    "mechanism": "recurrence coefficient reconstruction",
+    "prompt": "Compute the iterated scalar coefficient and refute the unchanged-coefficient mutation."
   }
 ]
