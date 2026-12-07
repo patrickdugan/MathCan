@@ -1,0 +1,9 @@
+{
+  "checks": 2967,
+  "pass_all": true,
+  "max_conditional_mean_gap": 3.552713678800501e-15,
+  "unique_archived_base_seeds": 102,
+  "worst_primary_charged": 0.1973635357172054,
+  "worst_transfer_charged": 0.15044373676664594,
+  "advanced": false
+}
