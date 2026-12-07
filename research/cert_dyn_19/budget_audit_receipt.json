@@ -1,0 +1,11 @@
+{
+  "schema": "cert-dyn-19-budget-v1",
+  "cases": 128,
+  "exact_objective_lower_checks": 8192,
+  "additional_objectives_selected": 768,
+  "additional_positive_signs_recovered": 120,
+  "previous_positive_signs_preserved": 4404,
+  "mutation_rejections": 640,
+  "zero_target_cases": 0,
+  "scope": "synthetic exact additive lower-bound/selection audit, not native model evidence"
+}
