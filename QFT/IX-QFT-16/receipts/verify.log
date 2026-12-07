@@ -1,0 +1,69 @@
+{
+  "checks": 5350,
+  "panels": 48,
+  "timed_arms": 488,
+  "pointwise_comparisons": 688128,
+  "max_numerical_scaled": 1.212363542890671e-13,
+  "max_numerical_root": 2.842170943040401e-14,
+  "gate": {
+    "b2": false,
+    "b3": false,
+    "b4": false,
+    "b6": false,
+    "f2": false,
+    "f3": false,
+    "f4": false,
+    "f6": false,
+    "adapt": false
+  },
+  "adaptive_choices": [
+    {
+      "case": 0,
+      "reason": "exact",
+      "w": 9,
+      "count": 8
+    },
+    {
+      "case": 1,
+      "reason": "exact",
+      "w": 13,
+      "count": 8
+    },
+    {
+      "case": 2,
+      "reason": "exact",
+      "w": 13,
+      "count": 3
+    },
+    {
+      "case": 2,
+      "reason": "screen",
+      "w": 9,
+      "count": 5
+    },
+    {
+      "case": 3,
+      "reason": "fallback",
+      "w": 17,
+      "count": 8
+    },
+    {
+      "case": 4,
+      "reason": "screen",
+      "w": 9,
+      "count": 5
+    },
+    {
+      "case": 4,
+      "reason": "screen",
+      "w": 13,
+      "count": 3
+    },
+    {
+      "case": 5,
+      "reason": "fallback",
+      "w": 65,
+      "count": 8
+    }
+  ]
+}
