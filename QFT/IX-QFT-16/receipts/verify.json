@@ -1,0 +1,239 @@
+{
+  "checks": 5350,
+  "panels": 48,
+  "timed_arms": 488,
+  "pointwise_comparisons": 688128,
+  "fresh": [
+    {
+      "case": 0,
+      "r": 2,
+      "pointwise": 1.1102230246251565e-15,
+      "uncoupled": 1.4432899320127035e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 0,
+      "r": 3,
+      "pointwise": 6.106226635438361e-16,
+      "uncoupled": 1.4432899320127035e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 0,
+      "r": 4,
+      "pointwise": 1.4432899320127035e-15,
+      "uncoupled": 1.4432899320127035e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 0,
+      "r": 6,
+      "pointwise": 1.4432899320127035e-15,
+      "uncoupled": 1.4432899320127035e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 1,
+      "r": 2,
+      "pointwise": 4.191091917959966e-15,
+      "uncoupled": 4.773959005888173e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 1,
+      "r": 3,
+      "pointwise": 3.6637359812630166e-15,
+      "uncoupled": 4.773959005888173e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 1,
+      "r": 4,
+      "pointwise": 4.274358644806853e-15,
+      "uncoupled": 4.773959005888173e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 1,
+      "r": 6,
+      "pointwise": 3.858025010572419e-15,
+      "uncoupled": 4.773959005888173e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 2,
+      "r": 2,
+      "pointwise": 3.885780586188048e-16,
+      "uncoupled": 4.163336342344337e-16,
+      "comparisons": 70
+    },
+    {
+      "case": 2,
+      "r": 3,
+      "pointwise": 7.771561172376096e-16,
+      "uncoupled": 4.163336342344337e-16,
+      "comparisons": 70
+    },
+    {
+      "case": 2,
+      "r": 4,
+      "pointwise": 7.494005416219807e-16,
+      "uncoupled": 4.163336342344337e-16,
+      "comparisons": 70
+    },
+    {
+      "case": 2,
+      "r": 6,
+      "pointwise": 6.245004513516506e-16,
+      "uncoupled": 4.163336342344337e-16,
+      "comparisons": 70
+    },
+    {
+      "case": 3,
+      "r": 2,
+      "pointwise": 1.7763568394002505e-15,
+      "uncoupled": 4.3298697960381105e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 3,
+      "r": 3,
+      "pointwise": 1.942890293094024e-15,
+      "uncoupled": 4.3298697960381105e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 3,
+      "r": 4,
+      "pointwise": 1.4432899320127035e-15,
+      "uncoupled": 4.3298697960381105e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 3,
+      "r": 6,
+      "pointwise": 2.6645352591003757e-15,
+      "uncoupled": 4.3298697960381105e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 4,
+      "r": 2,
+      "pointwise": 3.3306690738754696e-16,
+      "uncoupled": 3.191891195797325e-16,
+      "comparisons": 70
+    },
+    {
+      "case": 4,
+      "r": 3,
+      "pointwise": 4.718447854656915e-16,
+      "uncoupled": 3.191891195797325e-16,
+      "comparisons": 70
+    },
+    {
+      "case": 4,
+      "r": 4,
+      "pointwise": 4.996003610813204e-16,
+      "uncoupled": 3.191891195797325e-16,
+      "comparisons": 70
+    },
+    {
+      "case": 4,
+      "r": 6,
+      "pointwise": 8.049116928532385e-16,
+      "uncoupled": 3.191891195797325e-16,
+      "comparisons": 70
+    },
+    {
+      "case": 5,
+      "r": 2,
+      "pointwise": 2.55351295663786e-15,
+      "uncoupled": 8.683234015023541e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 5,
+      "r": 3,
+      "pointwise": 1.7763568394002505e-15,
+      "uncoupled": 8.683234015023541e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 5,
+      "r": 4,
+      "pointwise": 1.0824674490095276e-15,
+      "uncoupled": 8.683234015023541e-15,
+      "comparisons": 70
+    },
+    {
+      "case": 5,
+      "r": 6,
+      "pointwise": 2.55351295663786e-15,
+      "uncoupled": 8.683234015023541e-15,
+      "comparisons": 70
+    }
+  ],
+  "max_numerical_scaled": 1.212363542890671e-13,
+  "max_numerical_root": 2.842170943040401e-14,
+  "gate": {
+    "b2": false,
+    "b3": false,
+    "b4": false,
+    "b6": false,
+    "f2": false,
+    "f3": false,
+    "f4": false,
+    "f6": false,
+    "adapt": false
+  },
+  "adaptive_choices": [
+    {
+      "case": 0,
+      "reason": "exact",
+      "w": 9,
+      "count": 8
+    },
+    {
+      "case": 1,
+      "reason": "exact",
+      "w": 13,
+      "count": 8
+    },
+    {
+      "case": 2,
+      "reason": "exact",
+      "w": 13,
+      "count": 3
+    },
+    {
+      "case": 2,
+      "reason": "screen",
+      "w": 9,
+      "count": 5
+    },
+    {
+      "case": 3,
+      "reason": "fallback",
+      "w": 17,
+      "count": 8
+    },
+    {
+      "case": 4,
+      "reason": "screen",
+      "w": 9,
+      "count": 5
+    },
+    {
+      "case": 4,
+      "reason": "screen",
+      "w": 13,
+      "count": 3
+    },
+    {
+      "case": 5,
+      "reason": "fallback",
+      "w": 65,
+      "count": 8
+    }
+  ]
+}
