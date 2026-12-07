@@ -1,0 +1,17 @@
+{
+  "checks": 7965,
+  "unique_seeds": 992,
+  "panels": 960,
+  "reference_panels": 32,
+  "gate": {
+    "radial1": false,
+    "radial3": false,
+    "radial5": false,
+    "radial_all": false
+  },
+  "max_standardized_gap": 2.598254740047294,
+  "max_sampler_mean_error": 0.00068399979159123,
+  "max_sampler_covariance_error": 0.022436651658321774,
+  "max_radial_cdf_error": 2.220446049250313e-15,
+  "harmonic_max": 0.0
+}
