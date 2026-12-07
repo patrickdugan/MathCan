@@ -1,0 +1,7 @@
+cal 0 {'joint': 1024, 'mirror': 512, 'force7': 32, 'force9': 16} {'joint': 8, 'mirror': 4, 'force7': 4, 'force9': 4}
+confirm 0 0 [('force7', [('joint', 0.042, 0.033, 1.014), ('mirror', 0.031, 0.025, 0.874)]), ('force9', [('joint', 0.019, 0.02, 1.001), ('mirror', 0.014, 0.015, 0.863)])]
+confirm 0 1 [('force7', [('joint', 0.058, 0.059, 1.008), ('mirror', 0.066, 0.067, 0.877)]), ('force9', [('joint', 0.087, 0.079, 0.978), ('mirror', 0.098, 0.09, 0.85)])]
+cal 1 {'joint': 384, 'mirror': 192, 'force7': 16, 'force9': 6} {'joint': 6, 'mirror': 3, 'force7': 4, 'force9': 3}
+confirm 1 0 [('force7', [('joint', 1.495, 1.57, 0.908), ('mirror', 0.454, 0.544, 0.835)]), ('force9', [('joint', 0.876, 0.562, 1.039), ('mirror', 0.266, 0.195, 0.955)])]
+confirm 1 1 [('force7', [('joint', 4.006, 3.999, 0.929), ('mirror', 0.877, 0.788, 0.821)]), ('force9', [('joint', 1.068, 0.884, 1.05), ('mirror', 0.234, 0.174, 0.927)])]
+done 17.70112508800048

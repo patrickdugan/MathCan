@@ -1,0 +1,31 @@
+{
+  "checks": 4814,
+  "test_panels": 480,
+  "test_roots": 73152,
+  "test_insertions": 614400,
+  "reference_roots": 1280,
+  "reference_insertions": 163840,
+  "unique_base_seeds": 220,
+  "max_sparse_node_error": 0.0,
+  "max_mirror_conditional_mean_error": 1.3322676295501878e-15,
+  "max_forced_kernel_error": 1.2034817586936697e-13,
+  "max_harmonic_response": 0.0,
+  "gate": {
+    "force7": {
+      "min_primary": 0.07308888315085978,
+      "min_scaling": 0.17364113416374785,
+      "matched": false,
+      "max_bias_screen": 0.00025563912145615015,
+      "max_root_error": 0.010311818243191162,
+      "advance": false
+    },
+    "force9": {
+      "min_primary": 0.027041553347902668,
+      "min_scaling": 0.08341621213123096,
+      "matched": false,
+      "max_bias_screen": 6.305869378351583e-06,
+      "max_root_error": 0.00011757212017959873,
+      "advance": false
+    }
+  }
+}
