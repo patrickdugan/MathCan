@@ -1,0 +1,14 @@
+{
+  "schema": "cert-dyn-12-normalization-v1",
+  "cases": 128,
+  "strict_width_improvements": 128,
+  "exact_lattice_checks": 4608,
+  "exact_norm_remainder_checks": 4608,
+  "negative_remainder_controls_rejected": 128,
+  "aggregate_width_ratio": 77.18383190579773,
+  "positive_lower_bounds": {
+    "ordinary": 64,
+    "transported": 64
+  },
+  "scope": "constructed augmented-Euclidean norm signed objectives; exact squared comparisons, analytic norm remainder identity; no native-model evidence from this suite"
+}

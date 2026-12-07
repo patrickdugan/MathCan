@@ -1,0 +1,714 @@
+{
+  "run_id": 47764260199,
+  "job_id": 146445672575,
+  "artifact_id": 16034698466,
+  "source_commit": "ef869fa5841c36258f0b24ec15aec4e18686018c",
+  "conclusion": "success",
+  "scope": "hosted native stdout summary; full per-cell rows in Actions artifact",
+  "data": [
+    {
+      "schema": "cert-dyn-09-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 0,
+      "radius_grid": 0,
+      "radius": 0,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 8,
+          "combined_certified": 8,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 727249272,
+          "minimum_separate_margin_grid": 635002657,
+          "minimum_combined_margin_grid": 654240607,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 4.1816383600234985e-7,
+            "scores": 0.000004475004971027374,
+            "probabilities": 8.670613169670105e-7,
+            "attention_value": 0.0000020191073417663574,
+            "post_attention_rms": 0.000018508173525333405,
+            "gate_up": 0.00011022482067346573,
+            "silu_product": 0.00031640566885471344,
+            "post_mlp_rms": 0.0016961786895990372,
+            "digit_logits": 0.054068940691649914
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.000008477829396724701,
+            "simplex_attention_width": 0.0000020191073417663574,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": null,
+          "seconds": 0.5907440969999982
+        },
+        {
+          "method": "projected_simplex",
+          "status": "completed",
+          "separate_certified": 8,
+          "combined_certified": 8,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 739080841,
+          "minimum_separate_margin_grid": 662084752,
+          "minimum_combined_margin_grid": 672155627,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 4.1816383600234985e-7,
+            "scores": 0.000004475004971027374,
+            "probabilities": 8.670613169670105e-7,
+            "attention_value": 0.0000020191073417663574,
+            "attention_projection": 0.000004344619810581207,
+            "post_attention_rms": 0.000009634532034397125,
+            "gate_up": 0.0000573890283703804,
+            "silu_product": 0.0001650843769311905,
+            "post_mlp_rms": 0.0008847201243042946,
+            "digit_logits": 0.02830497268587351
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.000008477829396724701,
+            "simplex_attention_width": 0.0000020191073417663574,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": {
+            "ordinary_projection_width": 0.000007438473403453827,
+            "fused_projection_width": 0.000004344619810581207,
+            "intersection_projection_width": 0.000004344619810581207,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096,
+            "head_token_projection_count": 397312,
+            "simplex_extrema": 65536
+          },
+          "seconds": 0.8577930089999981
+        }
+      ],
+      "peak_rss_kib": 803876,
+      "scope": "ideal-real final H block plus digit readout, conditional input box, exact probability normalization and signed headwise projection; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-09-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 1,
+      "radius_grid": 256,
+      "radius": 2.384185791015625e-7,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 8,
+          "combined_certified": 8,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 503000435,
+          "minimum_separate_margin_grid": 121716152,
+          "minimum_combined_margin_grid": 314693681,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.000010428018867969513,
+            "scores": 0.00004723016172647476,
+            "probabilities": 0.00000878889113664627,
+            "attention_value": 0.0000200783833861351,
+            "post_attention_rms": 0.00018580909818410873,
+            "gate_up": 0.001106291078031063,
+            "silu_product": 0.003183840773999691,
+            "post_mlp_rms": 0.01695403642952442,
+            "digit_logits": 0.5423723505809903
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.00008426327258348465,
+            "simplex_attention_width": 0.0000200783833861351,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": null,
+          "seconds": 0.5995832179999994
+        },
+        {
+          "method": "projected_simplex",
+          "status": "completed",
+          "separate_certified": 8,
+          "combined_certified": 8,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 613368937,
+          "minimum_separate_margin_grid": 374349136,
+          "minimum_combined_margin_grid": 481813311,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.000010428018867969513,
+            "scores": 0.00004723016172647476,
+            "probabilities": 0.00000878889113664627,
+            "attention_value": 0.0000200783833861351,
+            "attention_projection": 0.0000448375940322876,
+            "post_attention_rms": 0.00010352861136198044,
+            "gate_up": 0.000615767203271389,
+            "silu_product": 0.0017723208293318748,
+            "post_mlp_rms": 0.009424581192433834,
+            "digit_logits": 0.3020366942510009
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.00008426327258348465,
+            "simplex_attention_width": 0.0000200783833861351,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": {
+            "ordinary_projection_width": 0.00007394980639219284,
+            "fused_projection_width": 0.0000448375940322876,
+            "intersection_projection_width": 0.0000448375940322876,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096,
+            "head_token_projection_count": 397312,
+            "simplex_extrema": 65536
+          },
+          "seconds": 0.8619970809999984
+        }
+      ],
+      "peak_rss_kib": 802436,
+      "scope": "ideal-real final H block plus digit readout, conditional input box, exact probability normalization and signed headwise projection; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-09-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 2,
+      "radius_grid": 512,
+      "radius": 4.76837158203125e-7,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 7,
+          "combined_certified": 7,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 278746015,
+          "minimum_separate_margin_grid": -391594471,
+          "minimum_combined_margin_grid": -24871078,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00002081412822008133,
+            "scores": 0.00008999276906251907,
+            "probabilities": 0.0000167088583111763,
+            "attention_value": 0.00003814138472080231,
+            "post_attention_rms": 0.00035309139639139175,
+            "gate_up": 0.0021028565242886543,
+            "silu_product": 0.006051346659660339,
+            "post_mlp_rms": 0.03221043758094311,
+            "digit_logits": 1.0306960018351674
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0001600366085767746,
+            "simplex_attention_width": 0.00003814138472080231,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": null,
+          "seconds": 0.604603467000004
+        },
+        {
+          "method": "projected_simplex",
+          "status": "completed",
+          "separate_certified": 8,
+          "combined_certified": 8,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 487661047,
+          "minimum_separate_margin_grid": 86620103,
+          "minimum_combined_margin_grid": 291474643,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00002081412822008133,
+            "scores": 0.00008999276906251907,
+            "probabilities": 0.0000167088583111763,
+            "attention_value": 0.00003814138472080231,
+            "attention_projection": 0.00008536316454410553,
+            "post_attention_rms": 0.00019740965217351913,
+            "gate_up": 0.0011742999777197838,
+            "silu_product": 0.003379478119313717,
+            "post_mlp_rms": 0.017963457852602005,
+            "digit_logits": 0.5757612967863679
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0001600366085767746,
+            "simplex_attention_width": 0.00003814138472080231,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": {
+            "ordinary_projection_width": 0.00014045368880033493,
+            "fused_projection_width": 0.00008536316454410553,
+            "intersection_projection_width": 0.00008536316454410553,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096,
+            "head_token_projection_count": 397312,
+            "simplex_extrema": 65536
+          },
+          "seconds": 0.8643885019999971
+        }
+      ],
+      "peak_rss_kib": 802600,
+      "scope": "ideal-real final H block plus digit readout, conditional input box, exact probability normalization and signed headwise projection; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-09-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 3,
+      "radius_grid": 1024,
+      "radius": 9.5367431640625e-7,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 7,
+          "combined_certified": 7,
+          "pre_rms_certified": 7,
+          "any_certified": 7,
+          "minimum_pre_rms_margin_grid": -169767047,
+          "minimum_separate_margin_grid": -1418299883,
+          "minimum_combined_margin_grid": -704049412,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00004158820956945419,
+            "scores": 0.00017551612108945847,
+            "probabilities": 0.000032551586627960205,
+            "attention_value": 0.00007426831871271133,
+            "post_attention_rms": 0.0006876541301608086,
+            "gate_up": 0.004096007905900478,
+            "silu_product": 0.011786382645368576,
+            "post_mlp_rms": 0.0627240277826786,
+            "digit_logits": 2.007417227141559
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0003115953877568245,
+            "simplex_attention_width": 0.00007426831871271133,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": null,
+          "seconds": 0.6045031170000001
+        },
+        {
+          "method": "projected_simplex",
+          "status": "completed",
+          "separate_certified": 7,
+          "combined_certified": 7,
+          "pre_rms_certified": 8,
+          "any_certified": 8,
+          "minimum_pre_rms_margin_grid": 236245768,
+          "minimum_separate_margin_grid": -488849908,
+          "minimum_combined_margin_grid": -89211561,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00004158820956945419,
+            "scores": 0.00017551612108945847,
+            "probabilities": 0.000032551586627960205,
+            "attention_value": 0.00007426831871271133,
+            "attention_projection": 0.00016643013805150986,
+            "post_attention_rms": 0.0003851717337965965,
+            "gate_up": 0.002291371114552021,
+            "silu_product": 0.006593804806470871,
+            "post_mlp_rms": 0.03504146635532379,
+            "digit_logits": 1.123219477944076
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0003115953877568245,
+            "simplex_attention_width": 0.00007426831871271133,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": {
+            "ordinary_projection_width": 0.0002734614536166191,
+            "fused_projection_width": 0.00016643013805150986,
+            "intersection_projection_width": 0.00016643013805150986,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096,
+            "head_token_projection_count": 397312,
+            "simplex_extrema": 65536
+          },
+          "seconds": 0.8661288320000011
+        }
+      ],
+      "peak_rss_kib": 802284,
+      "scope": "ideal-real final H block plus digit readout, conditional input box, exact probability normalization and signed headwise projection; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-09-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 4,
+      "radius_grid": 2048,
+      "radius": 0.0000019073486328125,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 1,
+          "combined_certified": 3,
+          "pre_rms_certified": 7,
+          "any_certified": 7,
+          "minimum_pre_rms_margin_grid": -1066805860,
+          "minimum_separate_margin_grid": -3472219085,
+          "minimum_combined_margin_grid": -2062709380,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00008313637226819992,
+            "scores": 0.00034656841307878494,
+            "probabilities": 0.0000642361119389534,
+            "attention_value": 0.00014652032405138016,
+            "post_attention_rms": 0.0013567712157964706,
+            "gate_up": 0.008082392625510693,
+            "silu_product": 0.023256502114236355,
+            "post_mlp_rms": 0.12375703919678926,
+            "digit_logits": 3.961357085965574
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0006147092208266258,
+            "simplex_attention_width": 0.00014652032405138016,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": null,
+          "seconds": 0.6051055699999992
+        },
+        {
+          "method": "projected_simplex",
+          "status": "completed",
+          "separate_certified": 6,
+          "combined_certified": 7,
+          "pre_rms_certified": 7,
+          "any_certified": 7,
+          "minimum_pre_rms_margin_grid": -266589155,
+          "minimum_separate_margin_grid": -1639898113,
+          "minimum_combined_margin_grid": -850647079,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00008313637226819992,
+            "scores": 0.00034656841307878494,
+            "probabilities": 0.0000642361119389534,
+            "attention_value": 0.00014652032405138016,
+            "attention_projection": 0.0003285640850663185,
+            "post_attention_rms": 0.0007606958970427513,
+            "gate_up": 0.004525558091700077,
+            "silu_product": 0.013022500090301037,
+            "post_mlp_rms": 0.06919844821095467,
+            "digit_logits": 2.2182328207418323
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.0006147092208266258,
+            "simplex_attention_width": 0.00014652032405138016,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": {
+            "ordinary_projection_width": 0.0005394695326685905,
+            "fused_projection_width": 0.0003285640850663185,
+            "intersection_projection_width": 0.0003285640850663185,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096,
+            "head_token_projection_count": 397312,
+            "simplex_extrema": 65536
+          },
+          "seconds": 0.8604403900000008
+        }
+      ],
+      "peak_rss_kib": 802316,
+      "scope": "ideal-real final H block plus digit readout, conditional input box, exact probability normalization and signed headwise projection; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-09-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 5,
+      "radius_grid": 4096,
+      "radius": 0.000003814697265625,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 1,
+          "combined_certified": 1,
+          "pre_rms_certified": 3,
+          "any_certified": 3,
+          "minimum_pre_rms_margin_grid": -2860946942,
+          "minimum_separate_margin_grid": -7583636982,
+          "minimum_combined_margin_grid": -4782269534,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00016623083502054214,
+            "scores": 0.0006886711344122887,
+            "probabilities": 0.00012760795652866364,
+            "attention_value": 0.0002910234034061432,
+            "post_attention_rms": 0.002695022150874138,
+            "gate_up": 0.016055033542215824,
+            "silu_product": 0.04619700834155083,
+            "post_mlp_rms": 0.2458721026778221,
+            "digit_logits": 7.872741251252592
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.001220937818288803,
+            "simplex_attention_width": 0.0002910234034061432,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": null,
+          "seconds": 0.6374676620000059
+        },
+        {
+          "method": "projected_simplex",
+          "status": "completed",
+          "separate_certified": 1,
+          "combined_certified": 3,
+          "pre_rms_certified": 7,
+          "any_certified": 7,
+          "minimum_pre_rms_margin_grid": -1272276592,
+          "minimum_separate_margin_grid": -3942695547,
+          "minimum_combined_margin_grid": -2373938055,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.00016623083502054214,
+            "scores": 0.0006886711344122887,
+            "probabilities": 0.00012760795652866364,
+            "attention_value": 0.0002910234034061432,
+            "attention_projection": 0.0006528366357088089,
+            "post_attention_rms": 0.0015117498114705086,
+            "gate_up": 0.008993885479867458,
+            "silu_product": 0.025879952125251293,
+            "post_mlp_rms": 0.13752210792154074,
+            "digit_logits": 4.408941297791898
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.001220937818288803,
+            "simplex_attention_width": 0.0002910234034061432,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": {
+            "ordinary_projection_width": 0.001071498729288578,
+            "fused_projection_width": 0.0006528366357088089,
+            "intersection_projection_width": 0.0006528366357088089,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096,
+            "head_token_projection_count": 397312,
+            "simplex_extrema": 65536
+          },
+          "seconds": 0.8488365679999959
+        }
+      ],
+      "peak_rss_kib": 802640,
+      "scope": "ideal-real final H block plus digit readout, conditional input box, exact probability normalization and signed headwise projection; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-09-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 6,
+      "radius_grid": 16384,
+      "radius": 0.0000152587890625,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 0,
+          "pre_rms_certified": 1,
+          "any_certified": 1,
+          "minimum_pre_rms_margin_grid": -13628904017,
+          "minimum_separate_margin_grid": -32570566278,
+          "minimum_combined_margin_grid": -21320334273,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.000664801336824894,
+            "scores": 0.002741376869380474,
+            "probabilities": 0.0005078352987766266,
+            "attention_value": 0.001158083789050579,
+            "post_attention_rms": 0.010724821127951145,
+            "gate_up": 0.06389275845140219,
+            "silu_product": 0.18384321220219135,
+            "post_mlp_rms": 0.9827081421390176,
+            "digit_logits": 31.641515246592462
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.004858767613768578,
+            "simplex_attention_width": 0.001158083789050579,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": null,
+          "seconds": 0.6433053619999995
+        },
+        {
+          "method": "projected_simplex",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 1,
+          "pre_rms_certified": 1,
+          "any_certified": 1,
+          "minimum_pre_rms_margin_grid": -7307040240,
+          "minimum_separate_margin_grid": -17814709566,
+          "minimum_combined_margin_grid": -11550196999,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.000664801336824894,
+            "scores": 0.002741376869380474,
+            "probabilities": 0.0005078352987766266,
+            "attention_value": 0.001158083789050579,
+            "attention_projection": 0.0025985166430473328,
+            "post_attention_rms": 0.006018158048391342,
+            "gate_up": 0.035804432816803455,
+            "silu_product": 0.10302584059536457,
+            "post_mlp_rms": 0.5481869941577315,
+            "digit_logits": 17.606621137820184
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.004858767613768578,
+            "simplex_attention_width": 0.001158083789050579,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": {
+            "ordinary_projection_width": 0.004263781942427158,
+            "fused_projection_width": 0.0025985166430473328,
+            "intersection_projection_width": 0.0025985166430473328,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096,
+            "head_token_projection_count": 397312,
+            "simplex_extrema": 65536
+          },
+          "seconds": 0.862789111000005
+        }
+      ],
+      "peak_rss_kib": 802764,
+      "scope": "ideal-real final H block plus digit readout, conditional input box, exact probability normalization and signed headwise projection; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    },
+    {
+      "schema": "cert-dyn-09-native-v1",
+      "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+      "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+      "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+      "arm": 7,
+      "radius_grid": 65536,
+      "radius": 0.00006103515625,
+      "grid_bits": 30,
+      "input_dimension": 49664,
+      "rows": [
+        {
+          "method": "simplex_attention",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 0,
+          "pre_rms_certified": 0,
+          "any_certified": 0,
+          "minimum_pre_rms_margin_grid": -56880723966,
+          "minimum_separate_margin_grid": -154671413204,
+          "minimum_combined_margin_grid": -102172602306,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.002659083344042301,
+            "scores": 0.01095365546643734,
+            "probabilities": 0.00202904362231493,
+            "attention_value": 0.00462682731449604,
+            "post_attention_rms": 0.042848801240324974,
+            "gate_up": 0.2552754720672965,
+            "silu_product": 0.7344651184976101,
+            "post_mlp_rms": 4.22943851351738,
+            "digit_logits": 147.79017362277955
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.019417287781834602,
+            "simplex_attention_width": 0.00462682731449604,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": null,
+          "seconds": 0.599000138000001
+        },
+        {
+          "method": "projected_simplex",
+          "status": "completed",
+          "separate_certified": 0,
+          "combined_certified": 0,
+          "pre_rms_certified": 0,
+          "any_certified": 0,
+          "minimum_pre_rms_margin_grid": -31478051486,
+          "minimum_separate_margin_grid": -76980912889,
+          "minimum_combined_margin_grid": -50751607456,
+          "native_hidden_enclosed": true,
+          "native_logits_enclosed": true,
+          "widths": {
+            "qkv": 0.002659083344042301,
+            "scores": 0.01095365546643734,
+            "probabilities": 0.00202904362231493,
+            "attention_value": 0.00462682731449604,
+            "attention_projection": 0.010382064618170261,
+            "post_attention_rms": 0.02404528670012951,
+            "gate_up": 0.14305603224784136,
+            "silu_product": 0.4116273485124111,
+            "post_mlp_rms": 2.2400189712643623,
+            "digit_logits": 73.89651925396174
+          },
+          "simplex_stats": {
+            "ordinary_attention_width": 0.019417287781834602,
+            "simplex_attention_width": 0.00462682731449604,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096
+          },
+          "projection_stats": {
+            "ordinary_projection_width": 0.017034760676324368,
+            "fused_projection_width": 0.010382064618170261,
+            "intersection_projection_width": 0.010382064618170261,
+            "strictly_tighter_coordinates": 4096,
+            "coordinates": 4096,
+            "head_token_projection_count": 397312,
+            "simplex_extrema": 65536
+          },
+          "seconds": 0.8593487730000007
+        }
+      ],
+      "peak_rss_kib": 802464,
+      "scope": "ideal-real final H block plus digit readout, conditional input box, exact probability normalization and signed headwise projection; no deployed rounding, upstream trajectory or puzzle correctness certificate"
+    }
+  ]
+}

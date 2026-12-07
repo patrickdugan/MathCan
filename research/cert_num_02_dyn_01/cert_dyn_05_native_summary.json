@@ -1,0 +1,108 @@
+{
+  "run_id": 47752532260,
+  "job_id": 146408436879,
+  "workflow_commit": "75610ae22d186a4147009e644c9c222c811808a4",
+  "artifact_id": 16030687573,
+  "conclusion": "success",
+  "scope": "summary object from successful hosted stdout; detailed normalization witnesses are in the linked Actions artifact",
+  "data": {
+    "checkpoint_sha256": "932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3",
+    "source_commit": "d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c",
+    "board": "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+    "state_dimension": 99328,
+    "source_cycle_parity_max_abs": 0,
+    "grid": 65536,
+    "rms_epsilon_ideal": "1/100000",
+    "regional_bound_summary": [
+      {
+        "radius": 0.0625,
+        "max_bound": 1.38299560546875,
+        "median_bound": 0.9629364013671875,
+        "calls_below_one": 63,
+        "calls_at_most_one": 63,
+        "calls": 112
+      },
+      {
+        "radius": 0.25,
+        "max_bound": 1.3990325927734375,
+        "median_bound": 0.9706878662109375,
+        "calls_below_one": 63,
+        "calls_at_most_one": 63,
+        "calls": 112
+      },
+      {
+        "radius": 1,
+        "max_bound": 1.4670562744140625,
+        "median_bound": 1.0029449462890625,
+        "calls_below_one": 56,
+        "calls_at_most_one": 56,
+        "calls": 112
+      },
+      {
+        "radius": 4,
+        "max_bound": 1.8213043212890625,
+        "median_bound": 1.156768798828125,
+        "calls_below_one": 35,
+        "calls_at_most_one": 35,
+        "calls": 112
+      }
+    ],
+    "multivisit": [
+      {
+        "visits": 1,
+        "center_step_l2": 375.27580081557943,
+        "full_direction_gains": [
+          1.189398223537009,
+          0.026823453837626368
+        ],
+        "full_two_input_operator": 1.1894703220441538,
+        "projected_product_operator": 1.0424172260418088,
+        "actual_projected_operator": 1.0424172260418088,
+        "projected_product_error": 0,
+        "one_step_two_input_operator": 1.1894703220441538
+      },
+      {
+        "visits": 2,
+        "center_step_l2": 354.20036628951675,
+        "full_direction_gains": [
+          0.42507540134789457,
+          0.011991926921722016
+        ],
+        "full_two_input_operator": 0.42510110093507275,
+        "projected_product_operator": 0.29780685864234785,
+        "actual_projected_operator": 0.29777195640063897,
+        "projected_product_error": 0.0005837362627149572,
+        "one_step_two_input_operator": 0.5558472112288194
+      },
+      {
+        "visits": 3,
+        "center_step_l2": 182.99243018230231,
+        "full_direction_gains": [
+          0.15571755317157004,
+          0.00588152611827742
+        ],
+        "full_two_input_operator": 0.155735477622897,
+        "projected_product_operator": 0.06789187847762666,
+        "actual_projected_operator": 0.0771871113022726,
+        "projected_product_error": 0.009383856880584008,
+        "one_step_two_input_operator": 0.5655899326991889
+      },
+      {
+        "visits": 4,
+        "center_step_l2": 90.88742767762287,
+        "full_direction_gains": [
+          0.06834411474950425,
+          0.004126741023109155
+        ],
+        "full_two_input_operator": 0.06838696981818612,
+        "projected_product_operator": 0.017312135812446526,
+        "actual_projected_operator": 0.020817706407345985,
+        "projected_product_error": 0.003516823090006549,
+        "one_step_two_input_operator": 0.6486994200870589
+      }
+    ],
+    "elapsed_seconds": 7.855647082999994,
+    "peak_rss_kib": 423768,
+    "scope": "FP32 center capture and JVP diagnostics; exact conditional per-RMS ideal-real bounds, no full trajectory tube enclosure or FP32 rounding proof"
+  }
+}

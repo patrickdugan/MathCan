@@ -1,0 +1,10 @@
+{
+  "schema": "cert-dyn-07-rms-v1",
+  "boxes": 128,
+  "coordinates": 635,
+  "strict_improvements": 619,
+  "exact_extremizer_checks": 1270,
+  "one_grid_unit_inward_mutations_rejected": 1270,
+  "aggregate_width_ratio": 1.4279871186261992,
+  "scope": "exact BigInt audit of coordinatewise RMSNorm extrema on synthetic boxes; ideal real arithmetic"
+}

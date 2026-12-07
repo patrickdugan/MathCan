@@ -1,0 +1,75 @@
+{
+  "schema": "cert-num-02-dyn-01-v1",
+  "seed": 20261207,
+  "inverse": {
+    "accepted": 64,
+    "mutants_rejected": 128,
+    "nonzero_defects": 64,
+    "near_singular_tight_bound": "1023"
+  },
+  "spectral": {
+    "accepted": 64,
+    "mutants_rejected": 128,
+    "gershgorin_positive_lower_failed": 64
+  },
+  "affine": {
+    "unweighted_one_step_contracts": 0,
+    "multistep_certified": 64,
+    "weighted_one_step_certified": 64,
+    "mutants_rejected": 128,
+    "minimum_depth_histogram": {
+      "2": 6,
+      "3": 27,
+      "5": 10,
+      "9": 6,
+      "13": 7,
+      "15": 8
+    }
+  },
+  "nonlinear": {
+    "two_step_certified": 64,
+    "mutants_rejected": 128,
+    "grid_radial_and_phase_checks": 5184,
+    "explicit_example_q2": "7/8"
+  },
+  "examples": [
+    {
+      "n": 2,
+      "eta": "7/512",
+      "inverse_bound": "7/505",
+      "actual_inverse_error": "59/4760",
+      "affine_r": "1/4",
+      "affine_s": "2",
+      "depth": 3,
+      "q": "25/64",
+      "R": "29/13",
+      "weighted_q": "3/8",
+      "nonlinear": {
+        "a": "2",
+        "b": "1/8",
+        "c": "1/512",
+        "q2": "19/64"
+      }
+    },
+    {
+      "n": 5,
+      "eta": "15/256",
+      "inverse_bound": "315/3856",
+      "actual_inverse_error": "577287/11211560",
+      "affine_r": "1/4",
+      "affine_s": "1",
+      "depth": 2,
+      "q": "9/16",
+      "R": "23/7",
+      "weighted_q": "5/16",
+      "nonlinear": {
+        "a": "3",
+        "b": "1/4",
+        "c": "1/512",
+        "q2": "465/512"
+      }
+    }
+  ],
+  "scope": "exact rational synthetic reference; no native network, FloatLib or Lean execution in this receipt",
+  "qpu_seconds": 0
+}

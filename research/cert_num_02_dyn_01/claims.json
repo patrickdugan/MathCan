@@ -1,0 +1,63 @@
+{
+  "schema": "cert-num-02-dyn-01-claims-v1",
+  "claims": [
+    {
+      "id": "INV-01",
+      "parents": [],
+      "evidence": "reference_receipt.json#inverse",
+      "lean": "CertNum02.leftProductUnit",
+      "scope": "unit of BA in normed ring with summable geometric series; finite matrix bridge pending"
+    },
+    {
+      "id": "INV-02",
+      "parents": [
+        "INV-01"
+      ],
+      "evidence": "reference_receipt.json#inverse",
+      "lean": "CertNum02.inverseError",
+      "scope": "conditional on right inverse; operator norm instance pending"
+    },
+    {
+      "id": "SPD-01",
+      "parents": [],
+      "evidence": "reference_receipt.json#spectral",
+      "lean": "CertNum02.ldlt2",
+      "scope": "2D positivity theorem; general spectral bridge pending"
+    },
+    {
+      "id": "DYN-AFF-01",
+      "parents": [
+        "INV-02"
+      ],
+      "evidence": "reference_receipt.json#affine",
+      "lean": null,
+      "scope": "finite rational affine replay; general proof in README"
+    },
+    {
+      "id": "DYN-CUBIC-01",
+      "parents": [],
+      "evidence": "reference_receipt.json#nonlinear",
+      "lean": "CertDyn01.cubicLipschitz",
+      "scope": "all real pairs on unit interval"
+    },
+    {
+      "id": "DYN-CYCLE-01",
+      "parents": [
+        "DYN-CUBIC-01"
+      ],
+      "evidence": "reference_receipt.json#nonlinear",
+      "lean": "CertDyn01.twoStepLipschitz",
+      "scope": "one explicit polynomial map"
+    },
+    {
+      "id": "DYN-ORBIT-01",
+      "parents": [
+        "DYN-CYCLE-01"
+      ],
+      "evidence": "CertDynamics.lean",
+      "lean": "CertDyn01.evenOrbit",
+      "scope": "all even visits in unit square for explicit map"
+    }
+  ],
+  "status": "reference executed; new Lean proof status requires CI"
+}

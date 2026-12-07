@@ -1,0 +1,11 @@
+{
+  "schema": "cert-dyn-09-projection-v1",
+  "cases": 128,
+  "strict_width_improvements": 128,
+  "primal_dual_oracle_extrema": 256,
+  "enumerated_probability_assignments": 24362,
+  "inward_mutations_rejected": 256,
+  "exact_cancellation_controls": 16,
+  "aggregate_width_ratio": 10.506278339727938,
+  "scope": "constructed integer probability-box and value-box relaxations; fixed signed output coefficients, continuous simplex dual witnesses plus discrete exhaustive oracle"
+}

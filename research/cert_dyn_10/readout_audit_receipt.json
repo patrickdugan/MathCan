@@ -1,0 +1,10 @@
+{
+  "schema": "cert-dyn-10-readout-v1",
+  "cases": 128,
+  "strict_width_improvements": 128,
+  "exact_corner_checks": 56768,
+  "inward_mutations_rejected": 256,
+  "exact_cancellation_controls": 16,
+  "aggregate_width_ratio": 1.8695103523236394,
+  "scope": "constructed rational residual/down-projection/readout boxes, exact affine extrema; activation and residual dependencies relaxed"
+}

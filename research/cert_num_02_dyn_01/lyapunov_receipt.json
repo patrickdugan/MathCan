@@ -1,0 +1,113 @@
+{
+  "schema": "cert-dyn-02-v1",
+  "accepted": 64,
+  "invalid_rejected": 256,
+  "all_positive_diagonal_weighted_infinity_one_step_fail": 64,
+  "exact_energy_equalities": 64,
+  "finite_energy_checks": 5184,
+  "robust_invariance_certificates": 64,
+  "examples": [
+    {
+      "A_numerators": [
+        [
+          "6",
+          "6"
+        ],
+        [
+          "-3",
+          "0"
+        ]
+      ],
+      "denominator": "5",
+      "P": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "q_squared": "18/25",
+      "weighted_lower_bound": "6/5"
+    },
+    {
+      "A_numerators": [
+        [
+          "7",
+          "6"
+        ],
+        [
+          "-3",
+          "1"
+        ]
+      ],
+      "denominator": "6",
+      "P": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "q_squared": "25/36",
+      "weighted_lower_bound": "7/6"
+    },
+    {
+      "A_numerators": [
+        [
+          "9",
+          "8"
+        ],
+        [
+          "-4",
+          "1"
+        ]
+      ],
+      "denominator": "7",
+      "P": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "q_squared": "41/49",
+      "weighted_lower_bound": "9/7"
+    },
+    {
+      "A_numerators": [
+        [
+          "10",
+          "10"
+        ],
+        [
+          "-5",
+          "0"
+        ]
+      ],
+      "denominator": "8",
+      "P": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "q_squared": "50/64",
+      "weighted_lower_bound": "10/8"
+    }
+  ],
+  "scope": "constructed 2D real-linear systems, exact integer PSD check, no native checkpoint",
+  "qpu_seconds": 0
+}
