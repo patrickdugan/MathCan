@@ -315,6 +315,18 @@ class CenteredGrid(RatioGrid):
 def self_test():
     ratio_self_test()
     torch=base.torch
+    # Regression for the inherited refinement dispatch. The previous
+    # lexical super() call skipped the centered intermediate capture.
+    class DispatchProbe(CenteredGrid):
+        def transported_bounds(self):
+            a=self.point([[self.S,2*self.S],[3*self.S,4*self.S]])
+            self.centered_parts=(None,None,None,a)
+            return a
+    probe=DispatchProbe(30)
+    lb,width=probe.transported_margins()
+    assert lb==[probe.S,3*probe.S] and width==0
+    assert probe.quadratic_stats["status"]=="not_needed"
+    assert probe.centered_stats["status"]=="not_needed"
     g=CenteredGrid(30);S=g.S
     # Adjoint identity with nonorthogonal stored constants; exact grid points.
     q=g.point([[[S,2*S,3*S,-S]]])
