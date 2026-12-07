@@ -1,0 +1,154 @@
+name: CERT-DYN-22 late H visits
+on:
+  pull_request:
+    paths:
+      - 'research/cert_dyn_22/**'
+      - '.github/workflows/cert-dyn-22.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay frozen root custody
+        working-directory: research/cert_dyn_21
+        run: |
+          set -euo pipefail
+          echo 'e627a38185535bc2f54e86e87d608b2592286c103260e61401f62f24f9e96159  roster.json' | sha256sum -c -
+          timeout 25s node generate_roster.mjs | diff -u roster.json -
+          timeout 25s python verify_roster.py | tee roster_audit_receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-22-roster-audit
+          path: research/cert_dyn_21/roster_audit_receipt.json
+  native:
+    needs: exact
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2]
+    timeout-minutes: 15
+    env:
+      BATCH: ${{ matrix.batch }}
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies and verify public inputs
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          curl --fail --location --silent --show-error --max-time 120 https://huggingface.co/gaoxin492/TinyRecursiveModels-Sudoku-Extreme-att/resolve/main/step_21700 -o /tmp/trm-step-21700
+          echo '932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3  /tmp/trm-step-21700' | sha256sum -c -
+          pin=d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c
+          root=/tmp/bpd-pinned
+          dir=mechinterp/loopscope02/scripts
+          mkdir -p "$root/$dir"
+          for file in trm_sudoku.py sudoku_prop.py; do
+            curl --fail --location --silent --show-error --max-time 45 "https://raw.githubusercontent.com/MoralityLabAI/BPD/$pin/$dir/$file" -o "$root/$dir/$file"
+          done
+      - name: Native later-visit trajectory and certificate arms
+        working-directory: research/cert_dyn_22
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cert-dyn-22-arms
+          for arm in $(seq "$((10*BATCH))" "$((10*BATCH+9))"); do
+            set +e
+            /usr/bin/time -v timeout 25s python native_late_visits.py /tmp/trm-step-21700 /tmp/bpd-pinned --arm "$arm" --partial "/tmp/cert-dyn-22-arms/$arm.partial.json" > "/tmp/cert-dyn-22-arms/$arm.json"
+            status=$?
+            set -e
+            echo "$status" > "/tmp/cert-dyn-22-arms/$arm.status"
+          done
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          root=Path('/tmp/cert-dyn-22-arms')
+          batch=int(os.environ['BATCH'])
+          raw=Path('../cert_dyn_21/roster.json').read_bytes()
+          roster=json.loads(raw)['roots']
+          digest=hashlib.sha256(raw).hexdigest()
+          specs=[(24,0,'diagnostic'),(3,64,'certificate'),(12,0,'certificate'),(12,64,'certificate'),(12,96,'certificate')]
+          rows=[]
+          for i in range(10*batch,10*batch+10):
+              status=int((root/f'{i}.status').read_text())
+              partial=root/f'{i}.partial.json'
+              root_index,variant=divmod(i,5)
+              entry=roster[root_index]
+              target,r,kind=specs[variant]
+              if status:
+                  d=json.loads(partial.read_text()) if partial.exists() else {'arm':i,'root_index':root_index,'root_id':entry['id'],'variant':variant,'kind':kind,'target_visit':target,'upstream_radius_grid':r}
+                  d.update(status='timeout' if status==124 else 'process_failed',exit_code=status)
+              else:
+                  d=json.loads((root/f'{i}.json').read_text())
+                  assert d['arm']==i and d['status']=='completed'
+                  assert d['kind']==kind and d['target_visit']==target
+                  assert len(d['trajectory'])==target
+                  if kind=='diagnostic':
+                      assert d['three_cycle_grouping_parity']
+                  else:
+                      assert d['input_dimension']==49664
+              if 'roster_sha256' in d:
+                  assert d['roster_sha256']==digest and d['root_id']==entry['id']
+                  assert d['cells']==entry['cells'] and d['board']==entry['board']
+                  assert d['target_visit']==target and d['upstream_radius_grid']==r
+              for v,t in enumerate(d.get('trajectory',[]),1):
+                  pred=t['prediction'];sol=entry['solution'];board=entry['board']
+                  assert t['visit']==v and len(pred)==81
+                  assert all(c in '123456789' for c in pred)
+                  assert t['selected_digits']==[int(pred[j]) for j in entry['cells']]
+                  assert t['selected_correct']==sum(pred[j]==sol[j] for j in entry['cells'])
+                  assert t['blank_correct']==sum(c=='.' and pred[j]==sol[j] for j,c in enumerate(board))
+                  assert t['given_correct']==sum(c!='.' and pred[j]==c for j,c in enumerate(board))
+                  assert t['all_correct']==sum(a==b for a,b in zip(pred,sol))
+                  assert t['solved']==(pred==sol)
+              stage=d.get('stages',{}).get('centered_budget',{})
+              if stage.get('status')=='completed':
+                  assert len(stage['rows'])==8
+                  assert [x['cell'] for x in stage['rows']]==entry['cells']
+                  assert [x['digit'] for x in stage['rows']]==d['native_digits']
+                  assert stage['certified_labels']==sum(x['certified'] for x in stage['rows'])
+                  assert stage['certified_correct_labels']==sum(x['certified'] and x['digit']==int(entry['solution'][x['cell']]) for x in stage['rows'])
+              rows.append(d)
+          # Compare certificate centers with the diagnostic at the same
+          # visit if both native trajectories reached it.
+          diagnostics={d['root_id']:d.get('trajectory',[]) for d in rows if d.get('kind')=='diagnostic'}
+          for d in rows:
+              if d.get('kind')!='certificate': continue
+              for x,y in zip(d.get('trajectory',[]),diagnostics.get(d['root_id'],[])):
+                  assert x['visit']==y['visit'] and x['prediction']==y['prediction']
+          Path('native_late_visits_receipt.json').write_text(json.dumps(rows,indent=2)+'\n')
+          summary=[]
+          for d in rows:
+              u=d.get('stages',{}).get('upstream',{})
+              s=d.get('stages',{}).get('centered_budget',{})
+              trace=d.get('trajectory',[])
+              brief=[t for t in trace if t['visit'] in (1,3,6,12,24) or t is trace[-1]]
+              summary.append({k:d.get(k) for k in ('schema','arm','root_index','root_id','variant','kind','target_visit','upstream_radius_grid','upstream_radius','status','exit_code','roster_sha256','native_digits','solution_digits','native_correct_labels','native_blank_correct','native_blank_count','native_solved','input_box_sha256','linked_labels','seconds','peak_rss_kib','native_trajectory_seconds','three_cycle_grouping_parity')} | {'completed_visits':len(trace),'trajectory':brief,'upstream_status':u.get('status'),'upstream_width':u.get('regridded_output_width'),'upstream_seconds':u.get('seconds'),'output_box_sha256':u.get('output_box_sha256'),'downstream_status':s.get('status'),'certified_correct_labels':s.get('certified_correct_labels'),'certified_labels':s.get('certified_labels'),'downstream_seconds':s.get('seconds'),'cell_results':s.get('rows')})
+          print(json.dumps(summary,indent=2))
+          assert not any(d.get('status')=='process_failed' for d in rows)
+          assert all(d.get('trajectory') for d in rows if d.get('kind')=='diagnostic')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-22-native-batch-${{ matrix.batch }}
+          path: |
+            research/cert_dyn_22/native_late_visits_receipt.json
+            /tmp/cert-dyn-22-arms/*.partial.json
