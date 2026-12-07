@@ -8,22 +8,20 @@ const allowed=new Set(policy.allowed_axioms),byFile=new Map(),tasks=[],states=[]
 for(const x of catalog){
   if(!byFile.has(x.instrumented_file)){
     const log=fs.readFileSync(path.join(out,'logs',x.instrumented_file+'.log'),'utf8');
-    const reports=new Map(),infos=new Map(),lines=log.replace(/\r/g,'').split('\n');
-    for(let i=0;i<lines.length;i++){
-      const l=lines[i],a=l.match(/^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$/);
-      if(a){const ax=a[2]?a[2].split(',').map(x=>x.trim()):[];if(reports.has(a[1])||ax.some(x=>!allowed.has(x)))throw Error('axiom gate '+l);reports.set(a[1],ax);continue}
-      const d=l.match(/^.*\.lean:(\d+):\d+: (info|warning|error):\s*(.*)$/);
-      if(!d)continue;
-      if(d[2]==='error')throw Error('Lean error '+l);
-      if(d[2]!=='info')continue;
-      const body=[d[3]];
-      for(let j=i+1;j<lines.length;j++){
-        if(/^.*\.lean:\d+:\d+: (?:info|warning|error):/.test(lines[j])||/^'[^']+' (?:depends on axioms:|does not depend on any axioms)/.test(lines[j]))break;
-        body.push(lines[j]);
-      }
-      const line=Number(d[1]);
+    const reports=new Map(),infos=new Map(),lines=log.trim().split('\n');
+    for(const l of lines){
+      if(!l.trim())continue;
+      let msg;
+      try{msg=JSON.parse(l)}catch(e){throw Error('non-JSON Lean output '+l)}
+      if(msg.severity==='error')throw Error('Lean error '+msg.data);
+      const body=String(msg.data??'').trim();
+      const a=body.match(/^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$/);
+      if(a){const ax=a[2]?a[2].split(',').map(x=>x.trim()):[];if(reports.has(a[1])||ax.some(x=>!allowed.has(x)))throw Error('axiom gate '+body);reports.set(a[1],ax);continue}
+      if(msg.severity!=='information'||!body.includes('⊢'))continue;
+      const line=msg.pos?.line;
+      if(!Number.isInteger(line))throw Error('missing diagnostic line '+l);
       if(!infos.has(line))infos.set(line,[]);
-      infos.get(line).push(body.join('\n').trim());
+      infos.get(line).push(body);
     }
     byFile.set(x.instrumented_file,{reports,infos});
   }
