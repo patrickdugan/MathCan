@@ -59,11 +59,13 @@ def cat(a,axis=-1):
     return tuple(torch.cat([x[j] for x in a],dim=axis) for j in (0,1))
 
 class Grid:
-    def __init__(self,bits):
-        if not 16<=bits<=26:
+    def __init__(self,bits,refined=True):
+        if not 16<=bits<=30 or bits%2:
             raise ValueError("grid bits")
         self.bits=bits
         self.S=1<<bits
+        self.refined=refined
+        self.split_products=0
 
     def ingress(self,x,r=0):
         if x.dtype!=torch.float32 or not bool(torch.isfinite(x).all()):
@@ -82,13 +84,60 @@ class Grid:
         v=torch.tensor(x,dtype=torch.int64)
         return v,v
 
+    def _checked_dot(self,a,b,mat):
+        aa=a.abs();bb=b.abs()
+        if mat:
+            n=a.shape[-1]
+            if n*imax(aa)>=LIMIT or n*imax(bb)>=LIMIT:
+                raise OverflowError("limb sum guard")
+            cap=min(imax(aa.sum(dim=-1))*imax(bb),
+                    imax(aa)*imax(bb.sum(dim=-2)))
+        else:
+            cap=imax(aa)*imax(bb)
+        if cap>=LIMIT:
+            raise OverflowError("limb accumulator")
+        return a@b if mat else a*b
+
+    def _sum_checked(self,*xs):
+        if sum(imax(x.abs()) for x in xs)>=LIMIT:
+            raise OverflowError("limb recombination")
+        result=xs[0]
+        for x in xs[1:]:
+            result=result+x
+        return result
+
+    def _scaled_product(self,a,b,mat):
+        """Floor/ceil exact signed product (or dot) divided by S.
+        Split each integer at B, where B^2=S. All limb operations
+        have explicit integer bounds; no float conversion."""
+        self.split_products+=1
+        B=1<<(self.bits//2)
+        S=self.S
+        ah=floor_div(a,B);al=a-ah*B
+        bh=floor_div(b,B);bl=b-bh*B
+        ph=self._checked_dot(ah,bh,mat)
+        cross=self._sum_checked(self._checked_dot(ah,bl,mat),
+                                self._checked_dot(al,bh,mat))
+        pl=self._checked_dot(al,bl,mat)
+        cq=floor_div(cross,B);cr=cross-cq*B
+        lq=floor_div(pl,S);lr=pl-lq*S
+        remainder=cr*B+lr # <2*S, exact
+        out=self._sum_checked(ph,cq,lq,floor_div(remainder,S))
+        return out,self._sum_checked(out,(remainder%S!=0).to(torch.int64))
+
     def mul(self,a,b):
-        if magnitude(a)*magnitude(b)>=LIMIT:
+        if magnitude(a)*magnitude(b)<LIMIT:
+            p=[x*y for x in a for y in b]
+            lo=torch.minimum(torch.minimum(p[0],p[1]),torch.minimum(p[2],p[3]))
+            hi=torch.maximum(torch.maximum(p[0],p[1]),torch.maximum(p[2],p[3]))
+            return floor_div(lo,self.S),ceil_div(hi,self.S)
+        if not self.refined:
             raise OverflowError("elementwise product")
-        p=[x*y for x in a for y in b]
-        lo=torch.minimum(torch.minimum(p[0],p[1]),torch.minimum(p[2],p[3]))
-        hi=torch.maximum(torch.maximum(p[0],p[1]),torch.maximum(p[2],p[3]))
-        return floor_div(lo,self.S),ceil_div(hi,self.S)
+        products=[self._scaled_product(x,y,False) for x in a for y in b]
+        lo=products[0][0];hi=products[0][1]
+        for x,y in products[1:]:
+            lo=torch.minimum(lo,x);hi=torch.maximum(hi,y)
+        return lo,hi
 
     def matmul(self,a,b):
         if a[0].shape[-1]!=b[0].shape[-2]:
@@ -104,23 +153,26 @@ class Grid:
         n=a[0].shape[-1]
         if n*imax(au)>=LIMIT or n*imax(bu)>=LIMIT:
             raise OverflowError("matmul norm sums")
-        # Each absolute dot-product sum is bounded by either of these.
-        # Thus every signed sum, three nonnegative error sums and their
-        # combination with the center fit in signed int64.
         cap=min(imax(au.sum(dim=-1))*imax(bu),
                 imax(au)*imax(bu.sum(dim=-2)))
-        if cap>=LIMIT:
+        if cap<LIMIT:
+            c=ac@bc
+            e=ac.abs()@br+ar@bc.abs()+ar@br
+            return floor_div(c-e,self.S),ceil_div(c+e,self.S)
+        if not self.refined:
             raise OverflowError("matmul accumulator")
-        c=ac@bc
-        e=ac.abs()@br+ar@bc.abs()+ar@br
-        return floor_div(c-e,self.S),ceil_div(c+e,self.S)
+        cl,ch=self._scaled_product(ac,bc,True)
+        e=self._sum_checked(self._scaled_product(ac.abs(),br,True)[1],
+                            self._scaled_product(ar,bc.abs(),True)[1],
+                            self._scaled_product(ar,br,True)[1])
+        return self._sum_checked(cl,-e),self._sum_checked(ch,e)
 
     def divide_int(self,a,n):
         if n<=0:
             raise ValueError("nonpositive divisor")
         return floor_div(a[0],n),ceil_div(a[1],n)
 
-    def exp_neg(self,a,b):
+    def exp_neg_coarse(self,a,b):
         """Enclose exp(-x) for 0<=a/S<=x<=b/S using alternating Taylor."""
         S=self.S
         if int(a.min())<0 or bool((a>b).any()):
@@ -154,6 +206,13 @@ class Grid:
         if bool((lo>hi).any()):
             raise ArithmeticError("exp enclosure inverted")
         return lo,hi
+
+    def exp_neg(self,a,b):
+        if not self.refined or torch.equal(a,b):
+            return self.exp_neg_coarse(a,b)
+        # Evaluate the monotone endpoints separately; using a single
+        # interval polynomial loses cancellation between alternating terms.
+        return self.exp_neg_coarse(b,b)[0],self.exp_neg_coarse(a,a)[1]
 
     def sigmoid_at(self,x):
         S=self.S
@@ -269,7 +328,18 @@ def self_test():
     n=g.rms(a)
     expected=torch.tensor([[3.,4.]],dtype=torch.float64)/math.sqrt(12.5+1e-5)
     assert g.contains_float(n,expected)
-    print("interval primitive self-test passed",file=sys.stderr)
+    g=Grid(30);S=g.S
+    a=g.point([[-20*S+1,3*S+3]])
+    b=g.point([[5*S+7],[-9*S+2]])
+    lo,hi=g.matmul(a,b)
+    exact=(-20*S+1)*(5*S+7)+(3*S+3)*(-9*S+2)
+    assert int(lo[0,0])==exact//S and int(hi[0,0])==-(-exact//S)
+    assert g.split_products>0
+    # Signed elementwise split path as well.
+    lo,hi=g.mul(g.point([-20*S+1]),g.point([5*S+7]))
+    exact=(-20*S+1)*(5*S+7)
+    assert int(lo[0])==exact//S and int(hi[0])==-(-exact//S)
+    print("interval primitive and split-limb self-tests passed",file=sys.stderr)
 
 def digest(path):
     h=hashlib.sha256()
@@ -326,11 +396,12 @@ def main():
         "head":model.lm_head.weight[2:11]}
     assert tuple(x.shape)==(97,512)
     assert tuple(source_weights["gate_up"].shape)==(3072,512)
-    arms=[(20,None),(22,None),(24,None),(24,20),(24,16),(24,12),(24,8)]
+    arms=[(24,None,False),(24,None,True),(26,None,True),(28,None,True),
+          (30,None,True),(30,24,True),(30,20,True),(30,16,True),(30,12,True)]
     records=[]
     start=time.monotonic()
-    for bits,power in arms:
-        g=Grid(bits); S=g.S
+    for bits,power,refined in arms:
+        g=Grid(bits,refined); S=g.S
         r=0 if power is None else 1<<(bits-power)
         t=time.monotonic()
         try:
@@ -347,7 +418,7 @@ def main():
                 rows.append({"cell":CELLS[i],"native_digit":winning+1,
                     "lower":logits[0][i].tolist(),"upper":logits[1][i].tolist(),
                     "certified_margin_grid":margin,"preserved":margin>0})
-            records.append({"bits":bits,"radius_grid":r,"radius":r/S,"status":"completed",
+            records.append({"bits":bits,"radius_grid":r,"radius":r/S,"status":"completed","refined":refined,"split_products":g.split_products,
                 "certified_digits":sum(row["preserved"] for row in rows),
                 "native_hidden_enclosed":g.contains_float(z,native_h),
                 "native_logits_enclosed":g.contains_float(logits,native_logits),
@@ -355,7 +426,7 @@ def main():
                 "seconds":time.monotonic()-t})
         except OverflowError as e:
             records.append({"bits":bits,"radius_grid":r,"radius":r/S,
-                "status":"overflow_rejected","reason":str(e),"seconds":time.monotonic()-t})
+                "status":"overflow_rejected","refined":refined,"split_products":g.split_products,"reason":str(e),"seconds":time.monotonic()-t})
     print(json.dumps({"checkpoint_sha256":SHA,"source_commit":SOURCE,"board":BOARD,
         "input_dimension":x.numel(),"cells":CELLS,"source_last_block_parity":True,
         "arms":records,"seconds":time.monotonic()-start,
