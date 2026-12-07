@@ -31,3 +31,9 @@ Policy MCR12-2 expands the raw registry to ten JSONL files, 2,339 rows and 27 fa
 MCR-13 hosted run 47754385467 passed both checks: 55 declarations (11 axiom-free), 82 states (55 initial, 27 intermediate), 14 cross-file tasks. Artifact: https://github.com/patrickdugan/MathCan/actions/runs/47754385467/artifacts/16031299056.
 
 Policy MCR12-3 registers 2,609 raw rows across 31 families, 15 exact duplicates and 264 linked supplemental strata, zero conflicts for identical family inputs. The matrix-geometry group now contains 1,734 records. MCR-14 adds five general scalar proof candidates and 24 independently generated closed integer spectral-count candidates. All are public source exercises, not fresh private confirmation roots. The extraction gate targets 84 declarations across eleven files and 17 cross-file pairs; these counts are targets pending the new hosted replay. The finite tasks check arithmetic, not a general spectral theorem. No native model run or training split admission.
+
+## MCR-15–19 extension
+
+MCR-14 dedicated hosted run 47762305941 passed: 84 declarations (35 axiom-free), 116 states (84 initial, 32 intermediate), 17 cross-file tasks. Artifact: https://github.com/patrickdugan/MathCan/actions/runs/47762305941/artifacts/16033778712. The general MathCan check was still running at initial inspection.
+
+Policy MCR12-4 registers 3,161 raw rows across 38 families, 21 exact duplicates and 264 linked supplemental strata, zero conflicts for identical family inputs. The matrix-geometry mechanism group now contains 2,286 records, including the new noncommuting and nonlinear recurrent controls. The new file adds six general arithmetic/functional lemmas and 40 closed mutation certificates, all public. The proof replay targets 130 declarations and 23 transfer pairs pending hosted verification. Literal formula checks do not formalize the Jordan, BCH, observability or local integral theorems. No evaluation admission or native model run.
