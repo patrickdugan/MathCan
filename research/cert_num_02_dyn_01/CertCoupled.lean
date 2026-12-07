@@ -85,10 +85,10 @@ theorem protectedReadout (x y a b R S bias m : ℝ)
     (hx : |x| ≤ R) (hy : |y| ≤ S)
     (hmargin : m ≤ bias - |a| * R - |b| * S) :
     m ≤ bias+a*x+b*y := by
-  have hax : |a*x| ≤ |a|*R := by
+  have hax : |a*x| ≤ |a| * R := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left hx (abs_nonneg a)
-  have hby : |b*y| ≤ |b|*S := by
+  have hby : |b*y| ≤ |b| * S := by
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left hy (abs_nonneg b)
   have hlx := neg_abs_le (a*x)
