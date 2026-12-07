@@ -60,7 +60,7 @@ for(const [index,source] of policy.lean_files.entries()){
   fs.writeFileSync(path.join(out,'instrumented',file),dest.join('\n'));
   files.push({source,file,sha256:sha(original),declarations:reports.size});
 }
-if(catalog.length!==84)throw Error('expected 84 declarations, found '+catalog.length);
+if(catalog.length!==130)throw Error('expected 130 declarations, found '+catalog.length);
 fs.writeFileSync(path.join(out,'catalog.jsonl'),catalog.map(x=>JSON.stringify(x)).join('\n')+'\n');
 fs.writeFileSync(path.join(out,'files.json'),JSON.stringify(files,null,2)+'\n');
 console.log(JSON.stringify({declarations:catalog.length,trace_points:catalog.reduce((s,x)=>s+x.trace_points.length,0),files:files.length}));
