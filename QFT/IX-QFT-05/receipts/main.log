@@ -1,0 +1,6 @@
+9 0.0 4.0 worst SD {'raw': 0.0024972, 'harmonic': 1.1e-06, 'hartree': 1.1e-06, 'harmonic_fit': 1.7e-06, 'hartree_fit': 1.7e-06, 'corr': 0.0, 'harmonic_corr': 0.0, 'hartree_corr': 0.0} setup 0.013
+9 0.025 2.0 worst SD {'raw': 0.001238, 'harmonic': 0.0006359, 'hartree': 0.0005092, 'harmonic_fit': 0.0007867, 'hartree_fit': 0.0006064, 'corr': 2.06e-05, 'harmonic_corr': 1.01e-05, 'hartree_corr': 5e-06} setup 0.007
+9 0.05 4.0 worst SD {'raw': 0.0016524, 'harmonic': 0.0017398, 'hartree': 0.0021433, 'harmonic_fit': 0.0025892, 'hartree_fit': 0.0017358, 'corr': 0.000161, 'harmonic_corr': 0.0001729, 'hartree_corr': 0.0001639} setup 0.0152
+9 0.1 4.0 worst SD {'raw': 0.0026018, 'harmonic': 0.0032477, 'hartree': 0.0037768, 'harmonic_fit': 0.0063119, 'hartree_fit': 0.0026423, 'corr': 0.0010622, 'harmonic_corr': 0.0010747, 'hartree_corr': 0.0010736} setup 0.0164
+9 0.2 4.0 worst SD {'raw': 0.0225414, 'harmonic': 0.0223816, 'hartree': 0.0222418, 'harmonic_fit': 0.0246112, 'hartree_fit': 0.0217304, 'corr': 0.0165933, 'harmonic_corr': 0.0166037, 'hartree_corr': 0.0166181} setup 0.0379
+13 0.2 8.0 worst SD {'raw': 0.1363458, 'harmonic': 0.1366189, 'hartree': 0.1362518, 'harmonic_fit': 0.1373674, 'hartree_fit': 0.1367422, 'corr': 0.1249618, 'harmonic_corr': 0.1250455, 'hartree_corr': 0.124944} setup 0.05

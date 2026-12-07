@@ -1,0 +1,36 @@
+{
+  "exp_upper_samples": 6,
+  "same_cutoff_exact_tebd": [
+    {
+      "dt": 0.1,
+      "error": 9.841055213721805e-05,
+      "normdrift": 1.5543122344752192e-15
+    },
+    {
+      "dt": 0.05,
+      "error": 2.456743347489798e-05,
+      "normdrift": 1.5543122344752192e-15
+    },
+    {
+      "dt": 0.025,
+      "error": 6.13966152174239e-06,
+      "normdrift": 1.7763568394002505e-15
+    },
+    {
+      "dt": 0.0125,
+      "error": 1.5347779068752843e-06,
+      "normdrift": 1.7763568394002505e-15
+    }
+  ],
+  "controller": {
+    "n": 10,
+    "accepted": 6,
+    "max_audit_error": 0.0024956002790947895,
+    "max_paired_error": 0.000107456576423526,
+    "max_wall_s": 0.8418942030002654,
+    "budget_overruns": 0,
+    "reference_missing": 1
+  },
+  "mps_max_norm_drift": 1.4432899320127035e-14,
+  "mps_max_discard_vector_bound_weak_fine": 0.000526690293898197
+}

@@ -1,0 +1,9 @@
+lambda 0.0 t4 [(3e-05, 0.0001), (3e-05, 0.0001), (3e-05, 0.0001)] traj 0.0001 time 1.45
+lambda 0.05 t4 [(0.06524, 0.00018), (0.02286, 0.00019), (0.00613, 0.00014)] traj 0.02409 time 2.99
+lambda 0.2 t4 [(0.07108, 0.00368), (0.04689, 0.27808), (0.28245, 6.82913)] traj 0.06226 time 4.63
+lambda 0.8 t4 [(0.22514, 0.88954), (34.32031, 114.83532), (19693.49477, 25973.45177)] traj 0.73402 time 6.18
+lambda 0.025 t4 [(0.04976, 0.00013), (0.00974, 0.00014), (0.00145, 0.00014)] traj 0.00998 time 7.74
+lambda 0.1 t4 [(0.06896, 0.00024), (0.03599, 0.00077), (0.01638, 0.092)] traj 0.04032 time 9.21
+lambda 0.35 t4 [(0.17265, 0.21047), (1.14495, 11.41057), (419.16205, 122.95467)] traj 0.0959 time 10.72
+lambda 0.6 t4 [(0.28274, 0.27676), (6.22294, 14.34265), (30631.63785, 24989.41412)] traj 0.69714 time 12.19
+{'harmonic_zero_corrections': True, 'harmonic_base_agreement': True, 'harmonic_jet_zero': True, 'wave_refinement': True, 'full_wigner_mass': True, 'full_wigner_reference': False, 'hierarchy_mass': True, 'jet_grid_weak_early': True} elapsed 12.187936676999925 RSS 162052

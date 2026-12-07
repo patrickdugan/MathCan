@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "three_main_cases": true,
+    "seed_disjointness": true,
+    "confirmation_policy_binding": true,
+    "roundtrip": true,
+    "score_finite_difference": true,
+    "quadrature_identity": true,
+    "quadrature_refinement": true,
+    "zero_score": true,
+    "primary_failure_replayed": true,
+    "late_pilot_replication": true,
+    "paired_timestep": true
+  },
+  "ratios": [
+    1.0405688010653966,
+    0.4270693386804725,
+    7.433488258068142,
+    0.33394208554592175,
+    3.0513147035170616,
+    2.9444245082514966
+  ]
+}

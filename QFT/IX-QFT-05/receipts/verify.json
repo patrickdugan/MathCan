@@ -1,0 +1,14 @@
+{
+  "roster_complete": true,
+  "seed_disjoint": true,
+  "sd_replay": true,
+  "beta_replay": true,
+  "symplectic": true,
+  "harmonic_reference": true,
+  "expectation_refine": true,
+  "transition_inverse": true,
+  "wick_identity": true,
+  "quantum_replay": true,
+  "quantum_error_replay": true,
+  "finite": true
+}

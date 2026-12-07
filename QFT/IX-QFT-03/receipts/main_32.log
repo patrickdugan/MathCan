@@ -1,0 +1,9 @@
+completed 32 0.05 0.15 2.0 full seconds 0.046
+completed 32 0.05 0.15 4.0 full seconds 0.094
+completed 32 0.2 0.4 2.0 full seconds 0.061
+completed 32 0.2 0.4 4.0 full seconds 0.103
+completed 64 0.05 0.15 2.0 full seconds 0.112
+completed 64 0.05 0.15 4.0 full seconds 0.241
+completed 64 0.2 0.4 2.0 full seconds 0.116
+completed 64 0.2 0.4 4.0 full seconds 0.239
+warmup 0.22411986899987824 RSS KiB 224056
