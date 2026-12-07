@@ -7,9 +7,10 @@ namespace CertDyn01
 
 noncomputable section
 
+set_option maxHeartbeats 1000000
+
 /-- A uniform Lipschitz certificate on the unit interval, proved algebraically.
 This covers every pair of real points, not just samples. -/
-set_option maxHeartbeats 1000000 in
 theorem cubicLipschitz (u v x y : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
     (hx : |x| ≤ 1) (hy : |y| ≤ 1) :
     |(u*x+v*x^3)-(u*y+v*y^3)| ≤ (u+3*v)* |x-y| := by
@@ -26,11 +27,13 @@ theorem cubicLipschitz (u v x y : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
       _ ≤ (1:ℝ)*1 := mul_le_mul hy hy (abs_nonneg y) (by norm_num)
       _ = _ := by norm_num
   have hx2 : |x^2| ≤ 1 := by
-    simpa only [abs_pow, pow_two] using hxx
+    rw [pow_two, abs_mul]
+    exact hxx
   have hxy2 : |x*y| ≤ 1 := by
     simpa only [abs_mul] using hxy
   have hy2 : |y^2| ≤ 1 := by
-    simpa only [abs_pow, pow_two] using hyy
+    rw [pow_two, abs_mul]
+    exact hyy
   have hsum : |x^2+x*y+y^2| ≤ 3 := by
     have hfirst : |x^2+x*y| ≤ 1+1 :=
       (abs_add_le (x^2) (x*y)).trans (add_le_add hx2 hxy2)
