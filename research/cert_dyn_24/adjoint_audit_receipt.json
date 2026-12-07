@@ -1,0 +1,11 @@
+{
+  "schema": "cert-dyn-24-adjoint-audit-v1",
+  "fixtures": 128,
+  "exact_rms_adjoint_identities": 128,
+  "exact_softmax_adjoint_identities": 128,
+  "exact_attention_adjoint_identities": 128,
+  "exact_interval_dot_checks": 128,
+  "exhaustive_box_corner_checks": 136736,
+  "inward_grid_mutations_rejected": 128,
+  "scope": "exact algebraic adjoint and interval dot fixtures; continuous derivative identities and neural backend are separate premises"
+}
