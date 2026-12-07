@@ -32,18 +32,30 @@ function generate(){
     return {minimizer:i,halfspaces:H,vertices:[...verts.keys()].sort().map(x=>x.split(",")),empty:verts.size===0};
   }
   let seed=0x4d435230;
-  function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+  function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>16)%n}
   function record(id,family,input,target,proof_hint,evidence){rows.push({id,family,input,target,proof_hint,evidence,provenance:"MathCan original synthetic MCR-02/03; resolution-inspired; not extracted from upstream Lean",lean_status:"unverified",corpus_status:"raw_unpartitioned",evaluation_eligible:false})}
   for(const d of [2,3,4]){
-    const s=stats.chambers[d]={fixtures:0,empty:0,nonempty:0,vertices:0,tie_grid_points:0,duplicate_support_cases:0};
+    const s=stats.chambers[d]={fixtures:0,empty:0,nonempty:0,vertices:0,tie_grid_points:0,duplicate_support_cases:0,lower_dimensional:0,distinct_supports:0};
+    const supports=new Set();
     for(let i=0;i<24;i++){
       let E=Array.from({length:4+i%3},()=>Array.from({length:d},()=>rnd(8)));
       if(i===0)E=[Array(d).fill(0),Array(d).fill(2),...Array.from({length:d},(_,j)=>Array.from({length:d},(_,k)=>Number(j===k)))];
       if(i===1)E=[...Array.from({length:d},(_,j)=>Array.from({length:d},(_,k)=>Number(j===k)*2)),Array(d).fill(1)];
       if(i===2)E=[Array(d).fill(1),Array(d).fill(1),Array(d).fill(2),Array.from({length:d},(_,j)=>j)];
+      if(i===3){const e=Array.from({length:d},(_,k)=>Number(k===0)),f=Array.from({length:d},(_,k)=>Number(k===1));E=[e.map(x=>2*x),f.map(x=>2*x),e.map((x,k)=>x+f[k]),Array(d).fill(5)];}
       if(new Set(E.map(e=>e.join(","))).size<E.length)s.duplicate_support_cases++;
+      supports.add(E.map(e=>e.join(",")).sort().join(";"));
+      s.distinct_supports=supports.size;
       const C=E.map((_,j)=>chamber(E,j,d));
-      s.fixtures++;for(const c of C){if(c.empty)s.empty++;else s.nonempty++;s.vertices+=c.vertices.length}
+      s.fixtures++;for(const c of C){if(c.empty)s.empty++;else {s.nonempty++;
+        // A chamber is full dimensional in the simplex iff every nonzero
+        // constraint that is not identically zero is strict at some vertex.
+        // Averaging all vertices then gives a point strict on all such rows.
+        const parse=t=>Q(...t.split("/").map(BigInt));
+        const V=c.vertices.map(v=>v.map(parse));
+        if(c.halfspaces.some(h=>h.some(x=>x!==0)&&V.every(v=>dot(h,v)[0]===0n)))s.lower_dimensional++;
+      }s.vertices+=c.vertices.length}
+      if(i===3){ok(!C[2].empty,"missing equality-only minimizer");ok(C[2].vertices.every(v=>v[0]===v[1]),"equality-only certificate");}
       for(const w of compositions(8,d)){
         const vals=E.map(e=>e.reduce((a,x,j)=>a+x*w[j],0)),mn=Math.min(...vals),expected=vals.map((v,j)=>v===mn?j:-1).filter(j=>j!==-1);
         const actual=C.filter(c=>c.halfspaces.every(h=>h.reduce((a,x,j)=>a+x*w[j],0)>=0)).map(c=>c.minimizer);
@@ -53,6 +65,7 @@ function generate(){
       record(`MCR02-D${d}-${String(i+1).padStart(3,"0")}`,"rational_valuation_chambers",{dimension:d,exponents:E,simplex:"nonnegative weights summing to 1",halfspace_convention:"h dot w >= 0; sum w = 1",index_base:0},{chambers:C},"Enumerate active constraint bases of rank d with the simplex equality; exact feasible intersections are all vertices. Boundedness gives the convex-hull representation. Minimum attained at some exponent proves the cover; all ties must be preserved.","exact rational Gaussian elimination and independent Cramer determinants; complete active-basis enumeration; exact grid replay");
     }
   }
+  ok(Object.values(stats.chambers).every(s=>s.distinct_supports===24&&s.lower_dimensional>0),"diversity and lower-dimensional fixtures");
   function power(x,n){return Q(x[0]**BigInt(n),x[1]**BigInt(n))}
   for(const mode of ["sum","difference_squared"]){
     const s=stats.polynomial[mode]={fixtures:0,radial:0,angular:0,tied:0,simple:0,double:0};
