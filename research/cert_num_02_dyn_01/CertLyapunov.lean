@@ -5,6 +5,8 @@ import Mathlib.Tactic.NormNum
 
 namespace CertDyn02
 
+noncomputable section
+
 def energy (s x y : ℝ) : ℝ := (x+s*y)^2+y^2
 
 /-- The shear metric is positive on every nonzero state. -/
@@ -71,6 +73,8 @@ theorem disturbedRadius (q R r e : ℝ) (hq : 0 ≤ q) (hr : r ≤ R)
     (he : e ≤ (1-q)*R) : q*r+e ≤ R := by
   have h := mul_le_mul_of_nonneg_left hr hq
   nlinarith only [he,h]
+
+end
 
 end CertDyn02
 
