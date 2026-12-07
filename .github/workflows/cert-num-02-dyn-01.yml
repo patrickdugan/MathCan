@@ -189,12 +189,38 @@ jobs:
           OPENBLAS_NUM_THREADS: '1'
         run: |
           set -euo pipefail
-          /usr/bin/time -v timeout 25s python native_interval_block.py /tmp/trm-step-21700 /tmp/bpd-pinned > native_interval_receipt.json
+          mkdir -p /tmp/cert-dyn-06-arms
+          for arm in $(seq 0 8); do
+            set +e
+            /usr/bin/time -v timeout 25s python native_interval_block.py /tmp/trm-step-21700 /tmp/bpd-pinned --arm "$arm" > "/tmp/cert-dyn-06-arms/$arm.json"
+            status=$?
+            set -e
+            echo "$status" > "/tmp/cert-dyn-06-arms/$arm.status"
+          done
           python - <<'PY'
           import json
-          r=json.load(open('native_interval_receipt.json'))
-          assert r['source_last_block_parity'] and len(r['arms'])==9
-          print(json.dumps({k:v if k!='arms' else [{a:b for a,b in arm.items() if a!='rows'} for arm in v] for k,v in r.items()},indent=2))
+          from pathlib import Path
+          root=Path('/tmp/cert-dyn-06-arms')
+          arms=[]
+          envelope=None
+          for i in range(9):
+              status=int((root/f'{i}.status').read_text())
+              if status!=0:
+                  arms.append({'arm':i,'status':'timeout' if status==124 else 'process_failed','exit_code':status})
+                  continue
+              d=json.loads((root/f'{i}.json').read_text())
+              assert d['source_last_block_parity'] and len(d['arms'])==1
+              if envelope is None:
+                  envelope={k:v for k,v in d.items() if k not in ('arms','seconds','peak_rss_kib')}
+              else:
+                  assert all(d[k]==v for k,v in envelope.items())
+              arms.append(dict(d['arms'][0],arm=i,process_peak_rss_kib=d['peak_rss_kib']))
+          assert envelope is not None,'no completed native interval processes'
+          envelope['arms']=arms
+          Path('native_interval_receipt.json').write_text(json.dumps(envelope,indent=2)+'\n')
+          print(json.dumps({k:v if k!='arms' else [{a:b for a,b in arm.items() if a!='rows'} for arm in v] for k,v in envelope.items()},indent=2))
+          if any(a['status']=='process_failed' for a in arms):
+              raise SystemExit('native process failed')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
