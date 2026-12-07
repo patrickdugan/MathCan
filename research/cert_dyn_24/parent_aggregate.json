@@ -1,0 +1,56 @@
+{
+  "schema": "cert-dyn-23-aggregate-v1",
+  "run_id": 47857821606,
+  "source_commit": "c4bae3d79d4df35aa87b11a7452612056cc1bd73",
+  "completed": 30,
+  "certificates": [
+    {
+      "variant": 1,
+      "radius": 9.313225746154785e-10,
+      "certified": 48,
+      "correct": 48,
+      "all_eight": 6,
+      "mean_width": 0.00006786237160364787,
+      "mean_seconds": 18.166418814833325
+    },
+    {
+      "variant": 2,
+      "radius": 3.725290298461914e-9,
+      "certified": 48,
+      "correct": 48,
+      "all_eight": 6,
+      "mean_width": 0.0002537425607442856,
+      "mean_seconds": 17.9341735455
+    },
+    {
+      "variant": 3,
+      "radius": 7.450580596923828e-9,
+      "certified": 48,
+      "correct": 48,
+      "all_eight": 6,
+      "mean_width": 0.0004883245564997196,
+      "mean_seconds": 17.974126225833327
+    },
+    {
+      "variant": 4,
+      "radius": 1.4901161193847656e-8,
+      "certified": 48,
+      "correct": 48,
+      "all_eight": 6,
+      "mean_width": 0.0009438619017601013,
+      "mean_seconds": 17.96726382216667
+    }
+  ],
+  "probe": {
+    "roots": 6,
+    "center_agreement": 48,
+    "samples": 144,
+    "changed_labels": 0,
+    "maximum_margin_change": 0.000022689443866852343,
+    "minimum_sampled_margin": 65.80125686122022,
+    "min_gradient_l1": 144.6744035845951,
+    "max_gradient_l1": 253.77689577473163,
+    "max_native_fp64_logit_difference": 0.000010291650447413758
+  },
+  "scope": "six exposed generated roots, conditional ideal-real local certificates; FP64 diagnostic not certified"
+}
