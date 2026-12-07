@@ -26,6 +26,7 @@ jobs:
           timeout 25s node coupled_gain.mjs | diff -u coupled_gain_receipt.json -
           timeout 25s node trajectory_bounds.mjs | diff -u trajectory_bounds_receipt.json -
           timeout 25s node interval_exp_audit.mjs | diff -u interval_exp_audit_receipt.json -
+          timeout 25s node coordinate_rms_audit.mjs | diff -u coordinate_rms_audit_receipt.json -
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -55,9 +56,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .lake/build/lib/lean
-          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov,Robust,Coupled,Trajectory,Interval}.lean .
+          cp ../../cert_num_02_dyn_01/Cert{Matrix,Dynamics,Lyapunov,Robust,Coupled,Trajectory,Interval,Coordinate}.lean .
           failed=0
-          for mod in CertMatrix CertDynamics CertLyapunov CertRobust CertCoupled CertTrajectory CertInterval; do
+          for mod in CertMatrix CertDynamics CertLyapunov CertRobust CertCoupled CertTrajectory CertInterval CertCoordinate; do
             if /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$mod.olean" "$mod.lean" 2>&1 | tee "$mod.audit.txt"; then
               lake env leanchecker -v "$mod" || failed=1
             else
@@ -67,9 +68,9 @@ jobs:
           test "$failed" -eq 0
           python - <<'PY'
           import re
-          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius','CertDyn03.cauchyTwo','CertDyn03.rankOneTwo','CertDyn03.marginFromSquared','CertDyn03.sumLipschitz','CertDyn03.invariantBall','CertDyn03.boundedOrbit','CertDyn04.gainWitness','CertDyn04.feedbackObstruction','CertDyn04.weightedTubeStep','CertDyn04.tubeOrbit','CertDyn04.protectedReadout','CertDyn05.regionalNormLower','CertDyn05.denominatorWitness','CertDyn05.signedProduct','CertDyn05.offDiagonalBound','CertDyn05.diagonalBound','CertDyn06.centeredProduct','CertDyn06.centeredSum','CertDyn06.winningMargin'}
+          expected = {'CertNum02.leftProductUnit','CertNum02.inverseError','CertNum02.ldlt2','CertDyn01.cubicLipschitz','CertDyn01.transientExpansion','CertDyn01.twoStepLipschitz','CertDyn01.radiusContraction','CertDyn01.invariantTwoStep','CertDyn01.evenOrbit','CertDyn02.energyPositive','CertDyn02.shearRotationEnergy','CertDyn02.psd2','CertDyn02.psd2ZeroPivot','CertDyn02.exampleEnergy','CertDyn02.orbitEnergy','CertDyn02.disturbedRadius','CertDyn03.cauchyTwo','CertDyn03.rankOneTwo','CertDyn03.marginFromSquared','CertDyn03.sumLipschitz','CertDyn03.invariantBall','CertDyn03.boundedOrbit','CertDyn04.gainWitness','CertDyn04.feedbackObstruction','CertDyn04.weightedTubeStep','CertDyn04.tubeOrbit','CertDyn04.protectedReadout','CertDyn05.regionalNormLower','CertDyn05.denominatorWitness','CertDyn05.signedProduct','CertDyn05.offDiagonalBound','CertDyn05.diagonalBound','CertDyn06.centeredProduct','CertDyn06.centeredSum','CertDyn06.winningMargin','CertDyn07.ownEnergyMonotone','CertDyn07.otherEnergyAntitone','CertDyn07.positiveScaleOrdering','CertDyn07.pairedMargin'}
           seen={}
-          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt','CertRobust.audit.txt','CertCoupled.audit.txt','CertTrajectory.audit.txt','CertInterval.audit.txt'):
+          for file in ('CertMatrix.audit.txt','CertDynamics.audit.txt','CertLyapunov.audit.txt','CertRobust.audit.txt','CertCoupled.audit.txt','CertTrajectory.audit.txt','CertInterval.audit.txt','CertCoordinate.audit.txt'):
               for line in open(file):
                   m=re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]",line.strip())
                   if m:
@@ -90,6 +91,7 @@ jobs:
             research/cert_num_01/lean/CertCoupled.audit.txt
             research/cert_num_01/lean/CertTrajectory.audit.txt
             research/cert_num_01/lean/CertInterval.audit.txt
+            research/cert_num_01/lean/CertCoordinate.audit.txt
   native-weight-probe:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -222,6 +224,42 @@ jobs:
           if any(a['status']=='process_failed' for a in arms):
               raise SystemExit('native process failed')
           PY
+      - name: Native coordinate RMS and paired margin comparison
+        if: always()
+        working-directory: research/cert_num_02_dyn_01
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cert-dyn-07-arms
+          for arm in $(seq 0 5); do
+            set +e
+            /usr/bin/time -v timeout 25s python native_coordinate_rms.py /tmp/trm-step-21700 /tmp/bpd-pinned --arm "$arm" > "/tmp/cert-dyn-07-arms/$arm.json"
+            status=$?
+            set -e
+            echo "$status" > "/tmp/cert-dyn-07-arms/$arm.status"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/tmp/cert-dyn-07-arms')
+          rows=[]
+          for i in range(6):
+              status=int((p/f'{i}.status').read_text())
+              if status:
+                  rows.append({'arm':i,'status':'timeout' if status==124 else 'process_failed','exit_code':status})
+              else:
+                  d=json.loads((p/f'{i}.json').read_text())
+                  assert d['arm']==i and d['input_dimension']==49664 and len(d['rows'])==2
+                  rows.append(d)
+          Path('native_coordinate_rms_receipt.json').write_text(json.dumps(rows,indent=2)+'\n')
+          print(json.dumps([dict(d,rows=[{k:v for k,v in row.items() if k!='rows'} for row in d.get('rows',[])]) for d in rows],indent=2))
+          assert not any(d.get('status')=='process_failed' for d in rows)
+          assert any('input_dimension' in d for d in rows),'no completed native comparisons'
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -233,3 +271,4 @@ jobs:
             research/cert_num_02_dyn_01/native_global_receipt.json
             research/cert_num_02_dyn_01/native_trajectory_receipt.json
             research/cert_num_02_dyn_01/native_interval_receipt.json
+            research/cert_num_02_dyn_01/native_coordinate_rms_receipt.json
