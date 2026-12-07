@@ -24,15 +24,16 @@ CPU-only investigation of semiclassical observable estimation for interacting os
 | [IX-QFT-16](IX-QFT-16/README.md) | Locality-restricted backward transport | 5,350/5,350 checks; all primary gates fail; 33-mode short-time nine-mode window achieves 3.93–4.00x speedup at .001015 maximum root error. |
 | [IX-QFT-17](IX-QFT-17/README.md) | Exterior-forced backward transport | 7,408/7,408 checks; seven-mode solver passes primary gate and fresh late-time challenge, 2.94–8.32x pilot cohort speedup at maximum .002861 root error. |
 | [IX-QFT-18](IX-QFT-18/README.md) | End-to-end variance efficiency | 8,655/8,655 checks; primary and matched-budget efficiency gates fail; expanded audit finds seven-mode root error above .005. |
+| [IX-QFT-19](IX-QFT-19/README.md) | Unbiased sparse spatial control variates | 19,605 audit/replay checks; charged gate fails for both windows; residual variance is tiny but efficiency is cohort-sensitive. |
 
-The original experiment bundles are byte-preserved in `archives/`. All 272 experiment files are also expanded under the numbered experiment directories, with Git hashes checked against local originals. The first archive's original `phase_space_gym/` directory is normalized to `IX-QFT-01/`. Verify with `cd archives && sha256sum -c SHA256SUMS`. Their READMEs describe each model, sampling and reference setup, measured results, and reproduction procedure.
+The original experiment bundles are byte-preserved in `archives/`. IX-QFT-01 through IX-QFT-18 have 272 expanded experiment files. IX-QFT-19 has browsable source, summaries and a byte-preserved eight-part ZIP with `IX-QFT-19/restore.py` for verified reconstruction of the original archive and raw receipts. The first archive's original `phase_space_gym/` directory is normalized to `IX-QFT-01/`. Verify with `cd archives && sha256sum -c SHA256SUMS`. Their READMEs describe each model, sampling and reference setup, measured results, and reproduction procedure.
 
 ## Research status
 
-These experiments are numerical research pilots. They do not establish quantum simulation complexity, rigorous total quantum-observable error bounds, a general-purpose efficient classical quantum simulator, or a formal Lean theorem. Distinguish leading-correction error, spatial truncation, sampling, numerical discretization, and perturbative remainder. Preserve negative results and archived receipts. No GPU or QPU was used for IX-QFT-01 through IX-QFT-18.
+These experiments are numerical research pilots. They do not establish quantum simulation complexity, rigorous total quantum-observable error bounds, a general-purpose efficient classical quantum simulator, or a formal Lean theorem. Distinguish leading-correction error, spatial truncation, sampling, numerical discretization, and perturbative remainder. Preserve negative results and archived receipts. No GPU or QPU was used for IX-QFT-01 through IX-QFT-19.
 
 ## Next research direction
 
-IX-QFT-18 rejects end-to-end advancement of complete conditional exterior-forced integration at the tested budgets. Next, test sparse spatial control variates with unbiased full-chain residual correction, matched charged costs and independent residual-tail diagnostics. Preserve the expanded spatial-error failure and negative matched-budget results.
+IX-QFT-19 rejects advancement of the tested block-based spatial control variates despite very low residual variance. Next, test a single larger Sobol panel for the inexpensive local response and a smaller independent residual panel, with prespecified allocation and full cost charging. Preserve the failed efficiency gates and cross-case seed audit.
 
 Background reading: Paul Teller, *An Interpretive Introduction to Quantum Field Theory*; phase-space evolution and semiclassical nonlinear-response methods.

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/data/qft19_work/QFT/IX-QFT-19/confirm_audit.py", line 26, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/qft19_work/QFT/IX-QFT-19/confirm_audit.py", line 18, in main
+    seed=19500000+i*10000+k;assert seed not in seeds;seeds.add(seed);checks+=1
+                                   ^^^^^^^^^^^^^^^^^
+AssertionError
