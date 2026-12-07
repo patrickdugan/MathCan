@@ -1,0 +1,101 @@
+{
+  "schema": "cert-dyn-22-aggregate-v1",
+  "source_commit": "86530cc38e54804ab6c872bbfd969b24846b8548",
+  "run_id": 47850574232,
+  "completed": 30,
+  "diagnostics": [
+    {
+      "visit": 1,
+      "roots": 6,
+      "selected_correct": 9,
+      "blank_correct": 52,
+      "blank_count": 291,
+      "fully_solved": 0,
+      "minimum_native_margin": 0.1288050413131714
+    },
+    {
+      "visit": 3,
+      "roots": 6,
+      "selected_correct": 48,
+      "blank_correct": 278,
+      "blank_count": 291,
+      "fully_solved": 3,
+      "minimum_native_margin": 9.312952041625977
+    },
+    {
+      "visit": 6,
+      "roots": 6,
+      "selected_correct": 48,
+      "blank_correct": 291,
+      "blank_count": 291,
+      "fully_solved": 6,
+      "minimum_native_margin": 67.42144775390625
+    },
+    {
+      "visit": 12,
+      "roots": 6,
+      "selected_correct": 48,
+      "blank_correct": 291,
+      "blank_count": 291,
+      "fully_solved": 6,
+      "minimum_native_margin": 65.80126953125
+    },
+    {
+      "visit": 24,
+      "roots": 6,
+      "selected_correct": 48,
+      "blank_correct": 291,
+      "blank_count": 291,
+      "fully_solved": 6,
+      "minimum_native_margin": 66.46417236328125
+    }
+  ],
+  "certificates": [
+    {
+      "variant": 1,
+      "target_visit": 3,
+      "upstream_radius": 5.960464477539063e-8,
+      "completed": 6,
+      "certified": 0,
+      "correct_certified": 0,
+      "all_eight": 0,
+      "mean_width": 0.00475710832203428,
+      "mean_seconds": 20.991115944500006
+    },
+    {
+      "variant": 2,
+      "target_visit": 12,
+      "upstream_radius": 0,
+      "completed": 6,
+      "certified": 48,
+      "correct_certified": 48,
+      "all_eight": 6,
+      "mean_width": 0.000005038299908240636,
+      "mean_seconds": 16.200387002666655
+    },
+    {
+      "variant": 3,
+      "target_visit": 12,
+      "upstream_radius": 5.960464477539063e-8,
+      "completed": 6,
+      "certified": 0,
+      "correct_certified": 0,
+      "all_eight": 0,
+      "mean_width": 0.003667266108095646,
+      "mean_seconds": 21.969908467166675
+    },
+    {
+      "variant": 4,
+      "target_visit": 12,
+      "upstream_radius": 8.940696716308594e-8,
+      "completed": 6,
+      "certified": 0,
+      "correct_certified": 0,
+      "all_eight": 0,
+      "mean_width": 0.005482848112781842,
+      "mean_seconds": 21.862408324833336
+    }
+  ],
+  "grouping_parity": 6,
+  "scope": "six previously exposed synthetic roots; native FP32 trajectories empirical and two-block interval certificates conditional ideal-real"
+}
