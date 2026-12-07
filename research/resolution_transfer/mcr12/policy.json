@@ -1,5 +1,5 @@
 {
-  "version": "MCR12-3",
+  "version": "MCR12-4",
   "scope": "public raw research corpus; no evaluation admission",
   "groups": {
     "valuation_geometry": [
@@ -41,7 +41,14 @@
       "semisimple_residual_power",
       "latent_residual_identity",
       "rank_one_residual_return",
-      "finite_spectral_reconstruction"
+      "finite_spectral_reconstruction",
+      "nonsemisimple_jordan_pair",
+      "nonsemisimple_power_local",
+      "noncommuting_layer_series",
+      "intermediate_gauge_observation",
+      "nonlinear_scalar_recurrence",
+      "nonlinear_monomial_recurrence",
+      "recurrent_mutation_control"
     ]
   },
   "provisional_routing": {
@@ -95,6 +102,10 @@
     {
       "path": "mcr14/raw_fixtures.jsonl",
       "git_blob_sha": "972e69d2b0b1260c0b3f794265635196895b9f9d"
+    },
+    {
+      "path": "mcr15_19/raw_fixtures.jsonl",
+      "git_blob_sha": "c94b0e6424a114a61308df33ab906add96b66115"
     }
   ],
   "lean_files": [
@@ -108,7 +119,8 @@
     "mcr11d_f/Jordan.lean",
     "mcr13/NonzeroTarget.lean",
     "mcr14/ResidualPower.lean",
-    "mcr14/FiniteSpectral.lean"
+    "mcr14/FiniteSpectral.lean",
+    "mcr15_19/RecurrentMutation.lean"
   ],
   "allowed_axioms": [
     "Classical.choice",
