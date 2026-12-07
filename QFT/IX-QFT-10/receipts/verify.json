@@ -1,0 +1,33 @@
+{
+  "checks": 25356,
+  "passed": 25356,
+  "gate": false,
+  "unique_stratum_seeds": 4416,
+  "panels": 480,
+  "conditional_radius_means": [
+    {
+      "k": 0,
+      "analytic": 6.530189367798627,
+      "observed": 6.530204832720539
+    },
+    {
+      "k": 1,
+      "analytic": 11.805768441300039,
+      "observed": 11.805766808639966
+    },
+    {
+      "k": 2,
+      "analytic": 17.036190498825395,
+      "observed": 17.036190483439395
+    },
+    {
+      "k": 3,
+      "analytic": 22.739177323145334,
+      "observed": 22.73987771587882
+    }
+  ],
+  "max_radius_mean_error": 0.0007003927334849891,
+  "max_mixture_mean_error": 0.0011207805158531248,
+  "max_mixture_second_moment_error": 0.0025271096073634647,
+  "raw_sha256": "712f1bff4c770aa922298267a45255402c9452c71c7e5e6abd0441fff6fdb9b0"
+}
