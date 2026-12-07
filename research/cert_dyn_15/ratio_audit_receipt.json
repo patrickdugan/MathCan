@@ -1,0 +1,12 @@
+{
+  "schema": "cert-dyn-15-ratio-v1",
+  "cases": 128,
+  "exact_fractional_extrema": 256,
+  "independent_vertex_evaluations": 12482,
+  "strict_width_improvements": 113,
+  "zero_lower_mass_cases": 15,
+  "inward_grid_mutations_rejected": 256,
+  "constant_value_controls": 2,
+  "aggregate_width_ratio": 1.2061867120827856,
+  "scope": "exact rational weighted-average extrema on independent nonnegative weight boxes with positive denominator; box relaxation of softmax scores and values"
+}
