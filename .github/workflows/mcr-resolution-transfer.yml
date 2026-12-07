@@ -49,6 +49,9 @@ jobs:
           node research/resolution_transfer/mcr14/generate.mjs > /tmp/mcr14.jsonl 2> /tmp/mcr14.json
           cmp /tmp/mcr14.jsonl research/resolution_transfer/mcr14/raw_fixtures.jsonl
           cmp /tmp/mcr14.json research/resolution_transfer/mcr14/receipt.json
+          node research/resolution_transfer/mcr15_19/generate.mjs > /tmp/mcr15_19.jsonl 2> /tmp/mcr15_19.json
+          cmp /tmp/mcr15_19.jsonl research/resolution_transfer/mcr15_19/raw_fixtures.jsonl
+          cmp /tmp/mcr15_19.json research/resolution_transfer/mcr15_19/receipt.json
       - name: Install pinned Lean
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -70,6 +73,7 @@ jobs:
           lean research/resolution_transfer/mcr13/NonzeroTarget.lean | tee /tmp/mcr-lean/mcr13.txt
           lean research/resolution_transfer/mcr14/ResidualPower.lean | tee /tmp/mcr-lean/mcr14-general.txt
           lean research/resolution_transfer/mcr14/FiniteSpectral.lean | tee /tmp/mcr-lean/mcr14-finite.txt
+          lean research/resolution_transfer/mcr15_19/RecurrentMutation.lean | tee /tmp/mcr-lean/mcr15_19.txt
           if grep -E 'sorryAx|uses.*sorry' /tmp/mcr-lean/*.txt; then exit 1; fi
       - name: Build MCR-12 proof-state corpus and gate axiom reports
         run: bash research/resolution_transfer/mcr12/replay.sh
@@ -88,5 +92,6 @@ jobs:
             /tmp/mcr11df.json
             /tmp/mcr13.json
             /tmp/mcr14.json
+            /tmp/mcr15_19.json
             /tmp/mcr12/
             /tmp/mcr-lean/
