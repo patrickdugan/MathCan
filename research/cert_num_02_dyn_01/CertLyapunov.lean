@@ -35,12 +35,17 @@ theorem psd2 (a b c x y : ℝ) (ha : 0 < a) (hd : 0 ≤ a*c-b^2) :
   have hp : 0 ≤ a*(a*x^2+2*b*x*y+c*y^2) := by
     rw [hid]
     exact add_nonneg (sq_nonneg _) (mul_nonneg hd (sq_nonneg _))
-  exact nonneg_of_mul_nonneg_right hp ha
+  by_contra! hn
+  have hneg := mul_neg_of_pos_of_neg ha hn
+  linarith only [hp,hneg]
 
 /-- Degenerate first pivot of a PSD witness: its off-diagonal must vanish. -/
 theorem psd2ZeroPivot (b c x y : ℝ) (hc : 0 ≤ c) (hd : 0 ≤ -b^2) :
     0 ≤ 2*b*x*y+c*y^2 := by
-  have hb : b = 0 := by nlinarith only [hd, sq_nonneg b]
+  have hb : b = 0 := by
+    by_contra hn
+    have hpos := sq_pos_of_ne_zero hn
+    linarith only [hd,hpos]
   simpa [hb] using mul_nonneg hc (sq_nonneg y)
 
 def step (z : ℝ × ℝ) : ℝ × ℝ :=
