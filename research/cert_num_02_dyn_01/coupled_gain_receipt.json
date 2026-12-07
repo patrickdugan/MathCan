@@ -1,0 +1,62 @@
+{
+  "schema": "cert-dyn-04-v1",
+  "accepted": 64,
+  "invalid_witness_mutations_rejected": 512,
+  "unweighted_one_step_failed": 64,
+  "optimized_weights_improved_bound": 62,
+  "unstable_same_first_column_controls": 64,
+  "point_checks": 5184,
+  "pair_checks": 207360,
+  "minimum_coordinate_invariance_slack": "57/128",
+  "readout_margin": "1/8",
+  "examples": [
+    {
+      "gains": [
+        [
+          "19/128",
+          "144/128"
+        ],
+        [
+          "2/128",
+          "23/128"
+        ]
+      ],
+      "box": [
+        4,
+        1
+      ],
+      "q": "55/128",
+      "optimized_q": "39/128",
+      "optimized_weights": [
+        "144",
+        "20"
+      ],
+      "unstable_reverse_gain": "5723/128"
+    },
+    {
+      "gains": [
+        [
+          "26/128",
+          "159/128"
+        ],
+        [
+          "2/128",
+          "32/128"
+        ]
+      ],
+      "box": [
+        4,
+        1
+      ],
+      "q": "66/128",
+      "optimized_q": "48/128",
+      "optimized_weights": [
+        "159",
+        "22"
+      ],
+      "unstable_reverse_gain": "4897/128"
+    }
+  ],
+  "scope": "synthetic coupled scalar blocks; finite integer reference, analytic uniform gain proof separate",
+  "qpu_seconds": 0
+}
