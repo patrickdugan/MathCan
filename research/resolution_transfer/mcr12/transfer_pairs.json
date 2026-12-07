@@ -136,5 +136,29 @@
     "target": "MathCan.ResolutionTransfer.RecurrentMutation.parabolic1",
     "mechanism": "recurrence coefficient reconstruction",
     "prompt": "Compute the iterated scalar coefficient and refute the unchanged-coefficient mutation."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Cocycle.pathGauge",
+    "target": "MathCan.ResolutionTransfer.PowerSchedule.agreementListSum",
+    "mechanism": "induction and telescoping",
+    "prompt": "Use agreement on each summand to prove agreement on their sum."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.RecurrentMutation.gaugeCancellation",
+    "target": "MathCan.ResolutionTransfer.PowerSchedule.agreementAtOne",
+    "mechanism": "invertible recurrence observability",
+    "prompt": "Recover agreement at exponent one using the three given observations and a signed combination."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.ResidualPower.residualScalarFactor",
+    "target": "MathCan.ResolutionTransfer.PowerSchedule.agreementMultiple",
+    "mechanism": "iteration under a homomorphism",
+    "prompt": "Prove agreement at every natural multiple of an observed exponent by induction."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.RecurrentMutation.jet1",
+    "target": "MathCan.ResolutionTransfer.PowerSchedule.pairwiseGcdTrap",
+    "mechanism": "integer arithmetic counterexample",
+    "prompt": "Verify that every pair of the three times shares a factor while their joint gcd is one."
   }
 ]
