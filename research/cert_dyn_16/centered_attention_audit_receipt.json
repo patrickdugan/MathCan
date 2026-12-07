@@ -1,0 +1,9 @@
+{
+  "schema": "cert-dyn-16-centered-attention-v1",
+  "cases": 128,
+  "exact_joint_qkv_transport_identities": 256,
+  "exact_probability_moment_checks": 4096,
+  "exact_curvature_range_checks": 4096,
+  "uniform_score_shift_controls": 128,
+  "scope": "exact integer/rational moment and transport identities at constructed points; the continuous softmax Taylor theorem and native interval construction are separate"
+}
