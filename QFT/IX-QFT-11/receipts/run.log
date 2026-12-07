@@ -1,0 +1,12 @@
+reference 0 max SE 0.0018612658243274125
+case 0 cohort 0 [('joint', 1.0, 1.193), ('padded', 0.838, 1.0), ('radial1', 0.846, 1.009), ('radial3', 0.828, 0.988), ('radial5', 0.547, 0.653), ('radial_all', 0.37, 0.441)]
+case 0 cohort 1 [('joint', 1.0, 1.162), ('padded', 0.861, 1.0), ('radial1', 0.966, 1.122), ('radial3', 1.089, 1.265), ('radial5', 0.578, 0.672), ('radial_all', 1.252, 1.455)]
+reference 1 max SE 0.028252714200419318
+case 1 cohort 0 [('joint', 1.0, 0.768), ('padded', 1.302, 1.0), ('radial1', 0.765, 0.588), ('radial3', 0.455, 0.35), ('radial5', 0.543, 0.417), ('radial_all', 0.841, 0.646)]
+case 1 cohort 1 [('joint', 1.0, 1.162), ('padded', 0.861, 1.0), ('radial1', 1.01, 1.173), ('radial3', 0.72, 0.837), ('radial5', 0.742, 0.863), ('radial_all', 1.288, 1.497)]
+reference 2 max SE 0.0008576483762721209
+case 2 cohort 0 [('joint', 1.0, 0.922), ('padded', 1.084, 1.0), ('radial1', 0.846, 0.78), ('radial3', 0.807, 0.745), ('radial5', 0.543, 0.501), ('radial_all', 0.635, 0.586)]
+case 2 cohort 1 [('joint', 1.0, 1.676), ('padded', 0.597, 1.0), ('radial1', 0.655, 1.098), ('radial3', 0.626, 1.049), ('radial5', 0.601, 1.007), ('radial_all', 0.526, 0.881)]
+reference 3 max SE 0.01513285105696567
+case 3 cohort 0 [('joint', 1.0, 0.697), ('padded', 1.434, 1.0), ('radial1', 2.234, 1.557), ('radial3', 1.186, 0.827), ('radial5', 1.018, 0.71), ('radial_all', 1.931, 1.346)]
+case 3 cohort 1 [('joint', 1.0, 0.899), ('padded', 1.112, 1.0), ('radial1', 0.45, 0.404), ('radial3', 1.607, 1.444), ('radial5', 0.703, 0.632), ('radial_all', 1.14, 1.025)]
