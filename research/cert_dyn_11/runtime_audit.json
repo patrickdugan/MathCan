@@ -1,0 +1,74 @@
+{
+  "schema": "cert-dyn-11-runtime-audit-v1",
+  "failed_hosted_run": {
+    "run_id": 47765930978,
+    "job_id": 146450975073,
+    "artifact_id": 16035464443,
+    "source_commit": "95b714bf218a8ef94ecf72cae7f8518658b1f83e",
+    "conclusion": "failure",
+    "arms": [
+      {
+        "arm": 0,
+        "status": "timeout",
+        "exit_code": 124
+      },
+      {
+        "arm": 1,
+        "status": "timeout",
+        "exit_code": 124
+      },
+      {
+        "arm": 2,
+        "status": "timeout",
+        "exit_code": 124
+      },
+      {
+        "arm": 3,
+        "status": "timeout",
+        "exit_code": 124
+      },
+      {
+        "arm": 4,
+        "status": "timeout",
+        "exit_code": 124
+      },
+      {
+        "arm": 5,
+        "status": "timeout",
+        "exit_code": 124
+      },
+      {
+        "arm": 6,
+        "status": "timeout",
+        "exit_code": 124
+      },
+      {
+        "arm": 7,
+        "status": "timeout",
+        "exit_code": 124
+      }
+    ],
+    "memory_note": "reported peak RSS below 804000 KiB for every timed-out arm",
+    "scope": "no completed native Taylor certificate"
+  },
+  "local_synthetic_microbenchmark": {
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "threads": 1,
+    "shape": [
+      8,
+      8,
+      1536,
+      512
+    ],
+    "integer_outputs": 32768,
+    "absolute_partial_sum_cap": 850325405696,
+    "int64_seconds": 0.005466385000005403,
+    "guarded_binary64_seconds": 0.005906386999996016,
+    "speedup": 0.92550403487091,
+    "python_bigint_checks": 64,
+    "all_integer_outputs_equal": true,
+    "peak_rss_kib": 274784,
+    "scope": "single synthetic local matrix-product comparison; no native checkpoint and no demonstrated speedup; hosted Torch 2.8 runtime remains unmeasured"
+  }
+}
