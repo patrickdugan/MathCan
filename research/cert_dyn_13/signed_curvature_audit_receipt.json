@@ -1,0 +1,12 @@
+{
+  "schema": "cert-dyn-13-signed-curvature-v1",
+  "cases": 128,
+  "strict_width_improvements": 128,
+  "lower_remainder_improvements": 117,
+  "upper_remainder_improvements": 118,
+  "exact_lattice_remainder_checks": 13320,
+  "attained_endpoint_controls": 32,
+  "inward_endpoint_mutations_rejected": 32,
+  "aggregate_remainder_width_ratio": 1.2137151377857043,
+  "scope": "constructed signed quadratic-gate surrogates with exact integer remainder arithmetic; no native SiLU or full-region evidence from lattice samples"
+}
