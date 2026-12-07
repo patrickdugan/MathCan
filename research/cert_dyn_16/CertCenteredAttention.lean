@@ -39,7 +39,7 @@ theorem curvatureBudget (cov third a b c : ℝ)
 previous bound without losing a separately certified offset increment. -/
 theorem replaceLinearLower (constant linear error oldLinear newLinear delta old : ℝ)
     (h : old = constant+oldLinear+error+delta)
-    (hl : newLinear ≤ linear) (hd : oldLinear ≤ newLinear) :
+    (hl : newLinear ≤ linear) :
     old+(newLinear-oldLinear) ≤ constant+linear+error+delta := by
   linarith only [h,hl]
 
