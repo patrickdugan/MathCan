@@ -25,13 +25,13 @@ private theorem leFromSq (a b : ℝ) (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) :
 The last two witnesses are positive-branch bounds, adequate for the three
 selected intermediate events. The zero-clipped branch is separate future work. -/
 theorem fromLedger (a b x y L U m M t al au bl bu D G X Y : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (_hx : 0 ≤ x) (_hy : 0 ≤ y)
     (hunit : x ^ 2 + y ^ 2 = 1)
     (hL : L ≤ a ^ 2 + b ^ 2) (hU : a ^ 2 + b ^ 2 ≤ U)
     (hm : m ≤ a ^ 2) (hM : a ^ 2 ≤ M)
     (hdisp : (x-a) ^ 2 + (y-b) ^ 2 ≤ t ^ 2)
     (hLp : 0 < L)
-    (hal : 0 ≤ al) (hau : 0 ≤ au) (hbl : 0 ≤ bl) (hbu : 0 ≤ bu)
+    (_hal : 0 ≤ al) (hau : 0 ≤ au) (_hbl : 0 ≤ bl) (hbu : 0 ≤ bu)
     (hal2 : al ^ 2 ≤ m) (hau2 : M ≤ au ^ 2)
     (hbl2 : bl ^ 2 ≤ L - M) (hbu2 : U - m ≤ bu ^ 2)
     (hD : 0 ≤ D) (hG : 0 ≤ G)
