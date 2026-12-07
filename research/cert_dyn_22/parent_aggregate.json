@@ -1,0 +1,88 @@
+{
+  "schema": "cert-dyn-21-aggregate-v1",
+  "source_commit": "260218d6df94f9132074d772c83cd6ba1211f8c9",
+  "run_id": 47804356008,
+  "roster_sha256": "e627a38185535bc2f54e86e87d608b2592286c103260e61401f62f24f9e96159",
+  "root_count": 6,
+  "results": [
+    {
+      "variant": 0,
+      "completed": 6,
+      "all_eight": 6,
+      "certified": 48,
+      "correct_certified": 9,
+      "native_correct": 9,
+      "mean_seconds": 11.348508023333338,
+      "mean_upstream_seconds": 9.27788082916667
+    },
+    {
+      "variant": 1,
+      "completed": 6,
+      "all_eight": 4,
+      "certified": 46,
+      "correct_certified": 8,
+      "native_correct": 9,
+      "mean_seconds": 12.061278262499991,
+      "mean_upstream_seconds": 9.215226019166677
+    },
+    {
+      "variant": 2,
+      "completed": 6,
+      "all_eight": 2,
+      "certified": 43,
+      "correct_certified": 8,
+      "native_correct": 9,
+      "mean_seconds": 12.911225460666659,
+      "mean_upstream_seconds": 9.206461423333337
+    },
+    {
+      "variant": 3,
+      "completed": 6,
+      "all_eight": 3,
+      "certified": 44,
+      "correct_certified": 8,
+      "native_correct": 9,
+      "mean_seconds": 19.582059552666678,
+      "mean_upstream_seconds": 16.227270312666665
+    }
+  ],
+  "matched_polarization": [
+    {
+      "root": "fresh-01",
+      "width_ratio": 0.8625175240060505,
+      "seconds_ratio": 1.6760484055834766,
+      "labels_delta": 0
+    },
+    {
+      "root": "fresh-02",
+      "width_ratio": 0.8624279336176386,
+      "seconds_ratio": 1.53843630262618,
+      "labels_delta": 0
+    },
+    {
+      "root": "fresh-03",
+      "width_ratio": 0.8615767053213742,
+      "seconds_ratio": 1.4786704646482647,
+      "labels_delta": 1
+    },
+    {
+      "root": "fresh-04",
+      "width_ratio": 0.8608832757330106,
+      "seconds_ratio": 1.5166664515770336,
+      "labels_delta": 0
+    },
+    {
+      "root": "fresh-05",
+      "width_ratio": 0.8633577597018669,
+      "seconds_ratio": 1.48933682768382,
+      "labels_delta": 0
+    },
+    {
+      "root": "fresh-06",
+      "width_ratio": 0.8556272305862083,
+      "seconds_ratio": 1.4613534028936537,
+      "labels_delta": 0
+    }
+  ],
+  "scope": "descriptive statistics over six generated roots; accuracy and label stability distinct; no population inference"
+}
