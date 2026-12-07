@@ -1,0 +1,37 @@
+{
+  "checks": 6921,
+  "passed": true,
+  "panels": 48,
+  "timed_arms": 576,
+  "roots": 192,
+  "adapt_reasons": {
+    "exact": 10,
+    "screen": 38
+  },
+  "adapt_screen_failures": 0,
+  "primary_gate": {
+    "crop2": false,
+    "force2": false,
+    "crop3": false,
+    "force3": true,
+    "crop4": false,
+    "force4": false,
+    "crop6": false,
+    "force6": false,
+    "crop8": false,
+    "force8": false,
+    "adapt": false
+  },
+  "signed_decomposition_error": 2.220446049250313e-16,
+  "fresh": {
+    "sparse_point_count": 2016,
+    "max_scaled": 1.1657341758564144e-14,
+    "max_abs": 3.863576125695545e-14,
+    "full_window_error": 0.0,
+    "uncoupled_crop_error": 1.9539925233402755e-14,
+    "harmonic_error": 0.0,
+    "explicit_path_error": 6.439293542825908e-15,
+    "mp_third_count": 24,
+    "mp_third_max_abs": 4.579669976578771e-16
+  }
+}

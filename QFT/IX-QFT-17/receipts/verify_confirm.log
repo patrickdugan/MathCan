@@ -1,0 +1,17 @@
+{
+  "checks": 487,
+  "passed": true,
+  "panels": 24,
+  "roots": 192,
+  "timed_arms": 72,
+  "worst": {
+    "force3": {
+      "speedup": 3.868116889226462,
+      "root_max": 0.002503112332418622
+    },
+    "force4": {
+      "speedup": 1.9128888108983386,
+      "root_max": 7.388780777195514e-05
+    }
+  }
+}
