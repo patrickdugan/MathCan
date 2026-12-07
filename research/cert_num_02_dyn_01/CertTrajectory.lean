@@ -11,8 +11,10 @@ theorem regionalNormLower {E : Type*} [NormedAddCommGroup E]
     (x c : E) (ell r : ℝ) (hc : ell ≤ ‖c‖) (hx : ‖x-c‖ ≤ r) :
     ell-r ≤ ‖x‖ := by
   have hrev : ‖c-x‖ ≤ r := by
-    rw [norm_sub_rev c x]
-    exact hx
+    calc
+      ‖c-x‖ = ‖-(c-x)‖ := (norm_neg _).symm
+      _ = ‖x-c‖ := by rw [neg_sub]
+      _ ≤ r := hx
   have htri : ‖c‖ ≤ ‖c-x‖ + ‖x‖ := by
     simpa only [sub_add_cancel] using norm_add_le (c-x) x
   linarith only [hc,hrev,htri]
@@ -38,12 +40,12 @@ theorem signedProduct (t e₁ e₂ f₁ f₂ x y : ℝ) :
 theorem offDiagonalBound (t e f p q : ℝ)
     (ht : 0 ≤ t) (he : 0 ≤ e) (hep : e ≤ p)
     (hf : 0 ≤ f) (hfq : f ≤ q) :
-    |t*(f-e/2)| ≤ t*(q+p/2) := by
-  have hp : 0 ≤ p := he.trans hep
-  have hq : 0 ≤ q := hf.trans hfq
-  have h : |f-e/2| ≤ q+p/2 := by
+    |t*(f-e/2)| ≤ t*max q (p/2) := by
+  have hleft := le_max_left q (p/2)
+  have hright := le_max_right q (p/2)
+  have h : |f-e/2| ≤ max q (p/2) := by
     apply abs_le.mpr
-    constructor <;> linarith only [he,hep,hf,hfq,hp,hq]
+    constructor <;> linarith only [he,hep,hf,hfq,hleft,hright]
   rw [abs_mul,abs_of_nonneg ht]
   exact mul_le_mul_of_nonneg_left h ht
 
