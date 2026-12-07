@@ -60,6 +60,10 @@ jobs:
               m=re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]",line.strip())
               if m:
                   seen[m[1]]=set(m[2].split(', ')) if m[2] else set()
+              else:
+                  m=re.fullmatch(r"'([\w.]+)' does not depend on any axioms",line.strip())
+                  if m:
+                      seen[m[1]]=set()
           expected={'CertDyn17.'+x for x in ('composeRegion','boxLink','compositeMargin','unionCertified')}
           assert seen.keys()==expected,seen
           assert all(x<={'propext','Classical.choice','Quot.sound'} for x in seen.values()),seen
