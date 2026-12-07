@@ -1,0 +1,19 @@
+{
+  "assertions": 30817,
+  "cases": 280,
+  "chart_roundtrips": 280,
+  "exact_fit_rank_checks": 280,
+  "by_target_rank": {
+    "1": 206,
+    "2": 61,
+    "3": 12,
+    "4": 1
+  },
+  "orders": {
+    "1": 248,
+    "2": 32
+  },
+  "minimal_strata": 100,
+  "regular_residual": 206,
+  "nontrivial_residual": 74
+}
