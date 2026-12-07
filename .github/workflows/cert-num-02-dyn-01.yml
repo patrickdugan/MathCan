@@ -77,3 +77,41 @@ jobs:
             research/cert_num_01/lean/CertMatrix.audit.txt
             research/cert_num_01/lean/CertDynamics.audit.txt
             research/cert_num_01/lean/CertLyapunov.audit.txt
+  native-weight-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Independent rational weight-probe self-test
+        working-directory: research/cert_num_02_dyn_01
+        run: timeout 25s python native_weight_probe.py
+      - name: Install CPU torch and fetch public pinned checkpoint
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          curl --fail --location --silent --show-error --max-time 120 https://huggingface.co/gaoxin492/TinyRecursiveModels-Sudoku-Extreme-att/resolve/main/step_21700 -o /tmp/trm-step-21700
+          echo '932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3  /tmp/trm-step-21700' | sha256sum -c -
+      - name: Exact native weight-block certificate
+        working-directory: research/cert_num_02_dyn_01
+        env:
+          CUDA_VISIBLE_DEVICES: ''
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v timeout 25s python native_weight_probe.py /tmp/trm-step-21700 > native_weight_receipt.json
+          python - <<'PY'
+          import json
+          r=json.load(open('native_weight_receipt.json'))
+          assert r['pairs']==64,r
+          print({k:v for k,v in r.items() if k!='rows'})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-weight-probe
+          path: research/cert_num_02_dyn_01/native_weight_receipt.json
