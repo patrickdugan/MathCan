@@ -12,7 +12,7 @@ theorem gainWitness (a b c d q : ℝ) (hb : 0 < b) (ha : a < q)
     a*b+b*(q-a) ≤ q*b ∧ c*b+d*(q-a) ≤ q*(q-a) := by
   refine ⟨hb,sub_pos.mpr ha,?_,?_⟩
   · have h : a*b+b*(q-a) = q*b := by ring
-    rw [h]
+    exact le_of_eq h
   · nlinarith only [hprod]
 
 /-- If reverse feedback exceeds the product of diagonal slacks, no
@@ -83,7 +83,7 @@ theorem tubeOrbit (x y : ℕ → ℝ) (a b c d w v q ε R : ℝ)
 /-- Two-sided readout control from both state components. -/
 theorem protectedReadout (x y a b R S bias m : ℝ)
     (hx : |x| ≤ R) (hy : |y| ≤ S)
-    (hmargin : m ≤ bias-|a|*R-|b|*S) :
+    (hmargin : m ≤ bias - |a| * R - |b| * S) :
     m ≤ bias+a*x+b*y := by
   have hax : |a*x| ≤ |a|*R := by
     rw [abs_mul]
