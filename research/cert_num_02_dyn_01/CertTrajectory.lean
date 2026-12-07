@@ -27,7 +27,7 @@ theorem denominatorWitness (ell n q eps d : ℝ) (h0 : 0 ≤ ell)
   have hn0 : 0 ≤ n := h0.trans hn
   have hs : ell^2 ≤ n^2 := by
     nlinarith only [mul_nonneg (sub_nonneg.mpr hn) (add_nonneg hn0 h0)]
-  exact hcert.trans (mul_le_mul_of_nonneg_left (add_le_add_right hs eps) (sq_nonneg q))
+  exact hcert.trans (mul_le_mul_of_nonneg_left (add_le_add hs (le_refl eps)) (sq_nonneg q))
 
 /-- The signed composition of the two triangular Jacobian families. -/
 theorem signedProduct (t e₁ e₂ f₁ f₂ x y : ℝ) :
@@ -59,7 +59,7 @@ theorem diagonalBound (e f p q : ℝ)
         (show (1:ℝ) ≤ 1+e by linarith only [he])
         (show (0:ℝ) ≤ 1 by norm_num) (show 0 ≤ 1/2+f by linarith only [hf])
     simpa only [mul_one] using h
-  · exact mul_le_mul (add_le_add_left hfq _) (add_le_add_left hep _)
+  · exact mul_le_mul (add_le_add (le_refl (1/2:ℝ)) hfq) (add_le_add (le_refl (1:ℝ)) hep)
       (by linarith only [he]) (by linarith only [hf,hfq])
 
 end CertDyn05
