@@ -1,8 +1,8 @@
 {
-  "records": 2609,
-  "unique_ids": 2609,
-  "exact_duplicate_payloads": 15,
-  "repeated_family_inputs": 15,
+  "records": 3161,
+  "unique_ids": 3161,
+  "exact_duplicate_payloads": 21,
+  "repeated_family_inputs": 21,
   "conflicting_family_inputs": 0,
   "supplemental_links": 264,
   "by_family": {
@@ -36,19 +36,26 @@
     "semisimple_residual_power": 120,
     "latent_residual_identity": 36,
     "rank_one_residual_return": 90,
-    "finite_spectral_reconstruction": 24
+    "finite_spectral_reconstruction": 24,
+    "nonsemisimple_jordan_pair": 220,
+    "nonsemisimple_power_local": 36,
+    "noncommuting_layer_series": 48,
+    "intermediate_gauge_observation": 64,
+    "nonlinear_scalar_recurrence": 72,
+    "nonlinear_monomial_recurrence": 72,
+    "recurrent_mutation_control": 40
   },
   "by_group": {
     "valuation_geometry": 472,
     "finite_characteristic": 128,
     "gluing_topology": 203,
     "termination": 72,
-    "matrix_geometry": 1734
+    "matrix_geometry": 2286
   },
   "by_route": {
     "train_source_candidate": 672,
     "development_source_candidate": 203,
-    "cross_domain_transfer_source_only": 1734
+    "cross_domain_transfer_source_only": 2286
   },
   "by_source": {
     "raw_fixtures.jsonl": 192,
@@ -61,6 +68,7 @@
     "mcr11b_c/raw_fixtures.jsonl": 533,
     "mcr11d_f/raw_fixtures.jsonl": 323,
     "mcr13/raw_fixtures.jsonl": 280,
-    "mcr14/raw_fixtures.jsonl": 270
+    "mcr14/raw_fixtures.jsonl": 270,
+    "mcr15_19/raw_fixtures.jsonl": 552
   }
 }
