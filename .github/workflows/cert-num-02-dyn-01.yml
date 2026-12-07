@@ -25,6 +25,7 @@ jobs:
           timeout 25s node robust_nonlinear.mjs | diff -u robust_nonlinear_receipt.json -
           timeout 25s node coupled_gain.mjs | diff -u coupled_gain_receipt.json -
           timeout 25s node trajectory_bounds.mjs | diff -u trajectory_bounds_receipt.json -
+          timeout 25s node interval_exp_audit.mjs | diff -u interval_exp_audit_receipt.json -
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -192,7 +193,7 @@ jobs:
           python - <<'PY'
           import json
           r=json.load(open('native_interval_receipt.json'))
-          assert r['source_last_block_parity'] and len(r['arms'])==7
+          assert r['source_last_block_parity'] and len(r['arms'])==9
           print(json.dumps({k:v if k!='arms' else [{a:b for a,b in arm.items() if a!='rows'} for arm in v] for k,v in r.items()},indent=2))
           PY
       - uses: actions/upload-artifact@v4
