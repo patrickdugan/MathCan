@@ -272,6 +272,7 @@ def certify(model,x0,selected,winner,region,save_objective):
     t0=coarse_trace(t0,36);t1=coarse_trace(t1,36)
     delta=add(region,neg(regrid(center,36,30)))
     rows=[]
+    save_objective(info,rows)
     # Fixed roster; no objective or sample-based selection after running.
     for rival in range(9):
         if rival==winner:
