@@ -125,6 +125,7 @@ def main():
         "gate_up":block.gate_up_proj.weight,"down":block.down_proj.weight,
         "head":model.lm_head.weight[2:11]}
     assert tuple(x.shape)==(97,512)
+    assert model.lm_head.bias is None
     S=1<<30
     p=POWERS[args.arm]
     r=0 if p is None else 1<<(30-p)
@@ -134,17 +135,32 @@ def main():
         try:
             weights={k:grid.ingress(v) for k,v in source_weights.items()}
             co=grid.ingress(model.cos.unsqueeze(0));si=grid.ingress(model.sin.unsqueeze(0))
+            last_rms=[]
+            original_rms=grid.rms
+            def capture_rms(a):
+                last_rms.append(a)
+                return original_rms(a)
+            grid.rms=capture_rms
             z,logits,widths=grid.block(grid.ingress(x,r),weights,co,si,selected)
+            assert len(last_rms)==2
             assert all(bool((v[0]<=v[1]).all()) for v in (z,logits))
             paired=paired_margins(grid,z,weights["head"],winners)
+            # The last RMS normalization multiplies every head logit at a
+            # given token by the same strictly positive real factor.
+            pre_rms=paired_margins(grid,last_rms[-1],weights["head"],winners)
             margins=[]
             for i,w in enumerate(winners):
                 m=int(logits[0][i,w])-max(int(logits[1][i,j]) for j in range(9) if j!=w)
                 margins.append({"cell":base.CELLS[i],"digit":w+1,
                                 "separate_margin_grid":m,"paired_margin_grid":paired[i],
-                                "combined_margin_grid":max(m,paired[i])})
+                                "combined_margin_grid":max(m,paired[i]),
+                                "pre_rms_margin_grid":pre_rms[i],
+                                "certified_via_any":max(m,paired[i],pre_rms[i])>0})
             rows.append({"method":label,"status":"completed","separate_certified":sum(v["separate_margin_grid"]>0 for v in margins),
                          "combined_certified":sum(v["combined_margin_grid"]>0 for v in margins),
+                         "pre_rms_certified":sum(v["pre_rms_margin_grid"]>0 for v in margins),
+                         "any_certified":sum(v["certified_via_any"] for v in margins),
+                         "minimum_pre_rms_margin_grid":min(v["pre_rms_margin_grid"] for v in margins),
                          "minimum_separate_margin_grid":min(v["separate_margin_grid"] for v in margins),
                          "minimum_combined_margin_grid":min(v["combined_margin_grid"] for v in margins),
                          "native_hidden_enclosed":grid.contains_float(z,native_h),
