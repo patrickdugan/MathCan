@@ -1,0 +1,14 @@
+{
+  "schema": "cert-dyn-24-scaled-dot-v1",
+  "boxes": 192,
+  "shifts": [
+    0,
+    12,
+    20
+  ],
+  "exact_unscaled_corner_checks": 65280,
+  "restored_numerators_exceed_signed_int64": 192,
+  "negative_lower_bounds": 192,
+  "inward_grid_mutations_rejected": 192,
+  "scope": "directed seed scaling and exact restoration of signed dot; assumes exact linearity of the adjoint in the objective seed"
+}
