@@ -58,7 +58,9 @@ function run(){
   const z=bound(G,U,r,g,u,1n);
   if(z.P!==0n||z.L<=0n||z.direct!==0n)throw Error("cancellation");
   // Exact linear functional is identically zero. Both endpoints attained.
-  if(!(0n<1n&&0n>-1n))throw Error("mutant");
+  const witness=r.map((v,j)=>j===0?v:-v);
+  const attained=2n*(z.a*dot(G,witness)+z.b*dot(U,witness));
+  if(attained!==0n||attained>=1n||attained<=-1n)throw Error("inward mutation witness");
   controls++;mutants+=2;
  }
  return {schema:"cert-dyn-20-polarized-v1",cases,linear_width_improved:linearImproved,product_width_improved:productImproved,exact_lattice_enclosure_checks:lattice,exact_polarization_identities:identity,exact_linear_cancellation_controls:controls,inward_zero_linear_mutations_rejected:mutants,aggregate_product_width_ratio:Number(old)/Number(neu),scope:"constructed signed quadratic-gate affine-deviation fixtures; exact polynomial remainder; native SiLU analytic bound and implementation checked separately"}
