@@ -1,0 +1,222 @@
+{
+  "schema": "cert-dyn-03-v1",
+  "cases": 64,
+  "invalid_witness_mutations_rejected": 448,
+  "unit_disk_lattice_points": 49,
+  "invariance_and_margin_checks": 3136,
+  "pairwise_lipschitz_checks": 75264,
+  "minimum_invariance_slack": "8/2560",
+  "uniform_readout_margin": "320/2560",
+  "examples": [
+    {
+      "rotation": [
+        "3",
+        "3",
+        "5"
+      ],
+      "shear": "1",
+      "cubic": "1/512",
+      "rank_one_norm": "1/128",
+      "q": "2467/2560",
+      "residual": "10/2560",
+      "slack": "83/2560"
+    },
+    {
+      "rotation": [
+        "3",
+        "3",
+        "5"
+      ],
+      "shear": "8",
+      "cubic": "4/512",
+      "rank_one_norm": "2/128",
+      "q": "2532/2560",
+      "residual": "20/2560",
+      "slack": "8/2560"
+    },
+    {
+      "rotation": [
+        "4",
+        "3",
+        "6"
+      ],
+      "shear": "1",
+      "cubic": "1/512",
+      "rank_one_norm": "1/128",
+      "q": "2467/2560",
+      "residual": "10/2560",
+      "slack": "83/2560"
+    },
+    {
+      "rotation": [
+        "4",
+        "3",
+        "6"
+      ],
+      "shear": "8",
+      "cubic": "4/512",
+      "rank_one_norm": "2/128",
+      "q": "2532/2560",
+      "residual": "20/2560",
+      "slack": "8/2560"
+    },
+    {
+      "rotation": [
+        "5",
+        "4",
+        "7"
+      ],
+      "shear": "1",
+      "cubic": "1/512",
+      "rank_one_norm": "1/128",
+      "q": "2467/2560",
+      "residual": "10/2560",
+      "slack": "83/2560"
+    },
+    {
+      "rotation": [
+        "5",
+        "4",
+        "7"
+      ],
+      "shear": "8",
+      "cubic": "4/512",
+      "rank_one_norm": "2/128",
+      "q": "2532/2560",
+      "residual": "20/2560",
+      "slack": "8/2560"
+    },
+    {
+      "rotation": [
+        "5",
+        "5",
+        "8"
+      ],
+      "shear": "1",
+      "cubic": "1/512",
+      "rank_one_norm": "1/128",
+      "q": "2467/2560",
+      "residual": "10/2560",
+      "slack": "83/2560"
+    },
+    {
+      "rotation": [
+        "5",
+        "5",
+        "8"
+      ],
+      "shear": "8",
+      "cubic": "4/512",
+      "rank_one_norm": "2/128",
+      "q": "2532/2560",
+      "residual": "20/2560",
+      "slack": "8/2560"
+    },
+    {
+      "rotation": [
+        "6",
+        "5",
+        "9"
+      ],
+      "shear": "1",
+      "cubic": "1/512",
+      "rank_one_norm": "1/128",
+      "q": "2467/2560",
+      "residual": "10/2560",
+      "slack": "83/2560"
+    },
+    {
+      "rotation": [
+        "6",
+        "5",
+        "9"
+      ],
+      "shear": "8",
+      "cubic": "4/512",
+      "rank_one_norm": "2/128",
+      "q": "2532/2560",
+      "residual": "20/2560",
+      "slack": "8/2560"
+    },
+    {
+      "rotation": [
+        "7",
+        "6",
+        "10"
+      ],
+      "shear": "1",
+      "cubic": "1/512",
+      "rank_one_norm": "1/128",
+      "q": "2467/2560",
+      "residual": "10/2560",
+      "slack": "83/2560"
+    },
+    {
+      "rotation": [
+        "7",
+        "6",
+        "10"
+      ],
+      "shear": "8",
+      "cubic": "4/512",
+      "rank_one_norm": "2/128",
+      "q": "2532/2560",
+      "residual": "20/2560",
+      "slack": "8/2560"
+    },
+    {
+      "rotation": [
+        "7",
+        "7",
+        "11"
+      ],
+      "shear": "1",
+      "cubic": "1/512",
+      "rank_one_norm": "1/128",
+      "q": "2467/2560",
+      "residual": "10/2560",
+      "slack": "83/2560"
+    },
+    {
+      "rotation": [
+        "7",
+        "7",
+        "11"
+      ],
+      "shear": "8",
+      "cubic": "4/512",
+      "rank_one_norm": "2/128",
+      "q": "2532/2560",
+      "residual": "20/2560",
+      "slack": "8/2560"
+    },
+    {
+      "rotation": [
+        "8",
+        "7",
+        "12"
+      ],
+      "shear": "1",
+      "cubic": "1/512",
+      "rank_one_norm": "1/128",
+      "q": "2467/2560",
+      "residual": "10/2560",
+      "slack": "83/2560"
+    },
+    {
+      "rotation": [
+        "8",
+        "7",
+        "12"
+      ],
+      "shear": "8",
+      "cubic": "4/512",
+      "rank_one_norm": "2/128",
+      "q": "2532/2560",
+      "residual": "20/2560",
+      "slack": "8/2560"
+    }
+  ],
+  "scope": "synthetic nonlinear maps in shear-metric coordinates; analytic component bounds and exact finite checks, no native neural-network claim",
+  "qpu_seconds": 0
+}
