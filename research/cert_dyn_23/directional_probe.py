@@ -110,7 +110,7 @@ def probe(model,x0,selected,winners,native_logits,seed):
                 samples.append(row)
     return {"schema":"cert-dyn-23-fp64-probe-v1",
             "scope":"uncertified FP64 ideal-real proxy evaluations and point derivatives; finite samples are not a robustness guarantee",
-            "native_digits":list(winners),"fp64_center_digits":y.detach().argmax(-1).tolist(),
+            "native_digits":[w+1 for w in winners],"fp64_center_digits":[w+1 for w in y.detach().argmax(-1).tolist()],
             "center_digit_agreement":sum(a==b for a,b in zip(y.detach().argmax(-1).tolist(),winners,strict=True)),
             "minimum_native_margin":float(native.min()),
             "minimum_fp64_center_margin":float(center.min()),
