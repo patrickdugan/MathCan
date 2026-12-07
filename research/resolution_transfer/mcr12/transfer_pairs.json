@@ -70,5 +70,17 @@
     "target": "MathCan.ResolutionTransfer.Jordan.companionThree",
     "mechanism": "characteristic coefficient recursion",
     "prompt": "Use the scalar recurrence structure to reconstruct the next companion-coordinate identity."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.normalizedSchur",
+    "target": "MathCan.ResolutionTransfer.NonzeroTarget.firstTargetShear",
+    "mechanism": "bounded shear coordinate algebra",
+    "prompt": "Reconstruct the scalar correction that removes the top-row target residual from the bottom block."
+  },
+  {
+    "source": "MathCan.ResolutionTransfer.Factorization.excessNullityIdentity",
+    "target": "MathCan.ResolutionTransfer.NonzeroTarget.regularSquareShift",
+    "mechanism": "rank-stratum dimension arithmetic",
+    "prompt": "Separate the regular rank-s contribution from the smaller zero-product stratum."
   }
 ]
