@@ -29,7 +29,7 @@ function audit(policy,files){
    }
  }
  stats.unique_ids=ids.size;
- if(stats.records!==3161||stats.supplemental_links!==264||stats.conflicting_family_inputs!==0||groupOf.size!==Object.keys(stats.by_family).length)throw Error("corpus inventory mismatch "+JSON.stringify(stats));
+ if(stats.records!==3353||stats.supplemental_links!==264||stats.conflicting_family_inputs!==0||groupOf.size!==Object.keys(stats.by_family).length)throw Error("corpus inventory mismatch "+JSON.stringify(stats));
  return {rows,stats};
 }
 const files=policy.registry.map(({path:p,git_blob_sha})=>{const data=fs.readFileSync(path.join(root,p));const actual=crypto.createHash('sha1').update(Buffer.from('blob '+data.length+String.fromCharCode(0))).update(data).digest('hex');if(actual!==git_blob_sha)throw Error('source blob mismatch '+p);return {path:p,content:data.toString('utf8')}});
