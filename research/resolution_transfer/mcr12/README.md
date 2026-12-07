@@ -19,3 +19,9 @@ Run with Node >=18 and the pinned Lean toolchain:
     bash research/resolution_transfer/mcr12/replay.sh
 
 The dedicated workflow archives the manifest, catalog, traces, receipts and logs. At preparation time the raw inventory was audited against GitHub blobs; the proof-state pipeline and new Jordan Lean candidates await hosted replay. No verified state count should be reported until the head succeeds. No model or GPU runs.
+
+## Hosted repair and MCR-13 extension
+
+Run 47753549589 compiled all 51 declarations but failed the plain-text trace parser because Lean emitted unpositioned information messages. The collector now consumes structured `lean --json` diagnostics and fails closed on missing positions, errors, missing states and unapproved axioms. Run 47753952504 completed successfully: 51 declarations (11 axiom-free), 76 states (51 initial, 25 intermediate), and 12 cross-file tasks, all evaluation-ineligible. Artifact: https://github.com/patrickdugan/MathCan/actions/runs/47753952504/artifacts/16031755629. This is the verified pre-MCR-13 snapshot.
+
+Policy MCR12-2 expands the raw registry to ten JSONL files, 2,339 rows and 27 families; exact duplicate and supplemental counts remain 15 and 264, and identical family inputs have zero conflicts. The matrix-geometry group contains 1,464 records. The proof instrumentation now targets 55 declarations across nine files and 14 cross-file tasks; these expanded outputs require new hosted replay. No public row is eligible for independent confirmation.
