@@ -1,0 +1,47 @@
+{
+  "archive": "IX-QFT-19.zip",
+  "size": 4149913,
+  "sha256": "fe712fce256dc1ac99c7b261ad4d1b8dd6dcc6ce044fe77509a80f6b6e156c3c",
+  "parts": [
+    {
+      "name": "IX-QFT-19.zip.part00",
+      "size": 524288,
+      "sha256": "948128a37ef6ef84c1d160f7a931b9fc197565ada97a184a920ce83c28ee57e3"
+    },
+    {
+      "name": "IX-QFT-19.zip.part01",
+      "size": 524288,
+      "sha256": "d6c91427c042a9934e26e4f60ac8e014b4204007692431d825de93a946dace85"
+    },
+    {
+      "name": "IX-QFT-19.zip.part02",
+      "size": 524288,
+      "sha256": "2dfa8c655c9c7282b58a973f1a48919197c2d092481f800cdc52e57508729551"
+    },
+    {
+      "name": "IX-QFT-19.zip.part03",
+      "size": 524288,
+      "sha256": "5cb7e5dafc914b70dc58b355b3e577196b3d77321ca8ea5edf85c2885ba7cfcc"
+    },
+    {
+      "name": "IX-QFT-19.zip.part04",
+      "size": 524288,
+      "sha256": "78f7485b3ec709d8386423c667b0b014a6e366d6241fcb2593aa69bb5eb9f5be"
+    },
+    {
+      "name": "IX-QFT-19.zip.part05",
+      "size": 524288,
+      "sha256": "110a726e42fa4f34efe5eb48ecc59916e51c1e37d12b24a95426c3716b301715"
+    },
+    {
+      "name": "IX-QFT-19.zip.part06",
+      "size": 524288,
+      "sha256": "a43ed3cfb3ab2c6667eec898cfdaaa68e6980411487af3628c63cf1ebf054df0"
+    },
+    {
+      "name": "IX-QFT-19.zip.part07",
+      "size": 479897,
+      "sha256": "5170479164564d75f67f11b2c01c66fe0585a72caa37f8d84786b947072790b9"
+    }
+  ]
+}
