@@ -17,15 +17,16 @@ CPU-only investigation of semiclassical observable estimation for interacting os
 | [IX-QFT-09](IX-QFT-09/README.md) | Variance-budgeted insertion-time allocation | 523/523 audit checks; twofold primary gate fails after fit costs, modest gains transfer to two larger-chain workloads. |
 | [IX-QFT-10](IX-QFT-10/README.md) | Gaussian radial and time stratification | 25,356/25,356 receipt and sampler checks; crossed-strata primary gate fails; coordinate change alone merits a follow-up. |
 | [IX-QFT-11](IX-QFT-11/README.md) | Gaussian coordinate transport and rare-response audit | 7,965/7,965 checks; all radial arms fail primary gate; large late-time reference remains noisy. |
+| [IX-QFT-12](IX-QFT-12/README.md) | Conditional insertion-time quadrature | 5,968/5,968 checks; all five rules fail the joint bias/efficiency gate; 32 nodes alone pass the bias screen across workloads. |
 
-The original experiment bundles are byte-preserved in `archives/`. All 169 experiment files are also expanded under the numbered experiment directories, with Git hashes checked against local originals. The first archive's original `phase_space_gym/` directory is normalized to `IX-QFT-01/`. Verify with `cd archives && sha256sum -c SHA256SUMS`. Their READMEs describe each model, sampling and reference setup, measured results, and reproduction procedure.
+The original experiment bundles are byte-preserved in `archives/`. All 180 experiment files are also expanded under the numbered experiment directories, with Git hashes checked against local originals. The first archive's original `phase_space_gym/` directory is normalized to `IX-QFT-01/`. Verify with `cd archives && sha256sum -c SHA256SUMS`. Their READMEs describe each model, sampling and reference setup, measured results, and reproduction procedure.
 
 ## Research status
 
-These experiments are numerical research pilots. They do not establish quantum simulation complexity, rigorous total quantum-observable error bounds, a general-purpose efficient classical quantum simulator, or a formal Lean theorem. Distinguish leading-correction error, spatial truncation, sampling, numerical discretization, and perturbative remainder. Preserve negative results and archived receipts. No GPU or QPU was used for IX-QFT-01 through IX-QFT-11.
+These experiments are numerical research pilots. They do not establish quantum simulation complexity, rigorous total quantum-observable error bounds, a general-purpose efficient classical quantum simulator, or a formal Lean theorem. Distinguish leading-correction error, spatial truncation, sampling, numerical discretization, and perturbative remainder. Preserve negative results and archived receipts. No GPU or QPU was used for IX-QFT-01 through IX-QFT-12.
 
 ## Next research direction
 
-IX-QFT-11 completed as a pilot. Next, test conditional integration of insertion time at fixed initial Gaussian coordinates, with measured quadrature bias and matched charged costs. Retain all rare responses and preserve the failed radial-transport gates.
+IX-QFT-12 completed as a pilot. Next, test unbiased conditional time control variates on the 128-node target, charging interpolation and residual evaluations. Retain all rare responses and preserve the failed quadrature gates.
 
 Background reading: Paul Teller, *An Interpretive Introduction to Quantum Field Theory*; phase-space evolution and semiclassical nonlinear-response methods.
