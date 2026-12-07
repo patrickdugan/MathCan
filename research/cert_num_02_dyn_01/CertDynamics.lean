@@ -9,6 +9,7 @@ noncomputable section
 
 /-- A uniform Lipschitz certificate on the unit interval, proved algebraically.
 This covers every pair of real points, not just samples. -/
+set_option maxHeartbeats 1000000 in
 theorem cubicLipschitz (u v x y : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
     (hx : |x| ≤ 1) (hy : |y| ≤ 1) :
     |(u*x+v*x^3)-(u*y+v*y^3)| ≤ (u+3*v)* |x-y| := by
@@ -24,18 +25,24 @@ theorem cubicLipschitz (u v x y : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v)
     calc
       _ ≤ (1:ℝ)*1 := mul_le_mul hy hy (abs_nonneg y) (by norm_num)
       _ = _ := by norm_num
+  have hx2 : |x^2| ≤ 1 := by
+    simpa only [abs_pow, pow_two] using hxx
+  have hxy2 : |x*y| ≤ 1 := by
+    simpa only [abs_mul] using hxy
+  have hy2 : |y^2| ≤ 1 := by
+    simpa only [abs_pow, pow_two] using hyy
   have hsum : |x^2+x*y+y^2| ≤ 3 := by
+    have hfirst : |x^2+x*y| ≤ 1+1 :=
+      (abs_add_le (x^2) (x*y)).trans (add_le_add hx2 hxy2)
     calc
-      _ ≤ |x^2+x*y| + |y^2| := abs_add_le _ _
-      _ ≤ (|x^2| + |x*y|)+|y^2| := add_le_add_right (abs_add_le _ _) _
-      _ ≤ _ := by
-        simp only [abs_pow, abs_mul, pow_two]
-        nlinarith only [hxx,hxy,hyy]
+      |x^2+x*y+y^2| ≤ |x^2+x*y| + |y^2| := abs_add_le (x^2+x*y) (y^2)
+      _ ≤ (1+1)+1 := add_le_add hfirst hy2
+      _ = 3 := by norm_num
   have hfactor : |u+v*(x^2+x*y+y^2)| ≤ u+3*v := by
     calc
       _ ≤ |u| + |v*(x^2+x*y+y^2)| := abs_add_le _ _
       _ = u+v* |x^2+x*y+y^2| := by rw [abs_mul, abs_of_nonneg hu, abs_of_nonneg hv]
-      _ ≤ u+v*3 := add_le_add_left (mul_le_mul_of_nonneg_left hsum hv) _
+      _ ≤ u+v*3 := add_le_add (le_refl u) (mul_le_mul_of_nonneg_left hsum hv)
       _ = _ := by ring
   rw [show (u*x+v*x^3)-(u*y+v*y^3) = (x-y)*(u+v*(x^2+x*y+y^2)) by ring, abs_mul]
   calc
