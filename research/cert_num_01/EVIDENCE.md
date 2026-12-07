@@ -14,3 +14,7 @@
 | Nonlinear native TRM contraction | unavailable checkpoint in current runner | untested |
 
 All new experiments consume zero QPU seconds. The initial exact reference used JS BigInt. The signed benchmark ran in a Linux Python process. Neither is a Lean proof. The three generated instance statements use outward-rounded rational source assumptions and imply a probability radius at most 1/200 if those assumptions hold. The hosted proof job checks axioms and kernel replay; actual logs determine status. The upstream event is a finite synthetic quantum simulation, not hardware or cryptographic-scale evidence.
+
+## First hosted integration attempt
+
+[Run 47740378097](https://github.com/patrickdugan/MathCan/actions/runs/47740378097) on 122109ed: Lean toolchain and pinned dependency resolution succeeded. The four target declarations elaborated and printed exactly propext, Classical.choice, Quot.sound, but warning-as-error failed on four unused bindings; leanchecker was not reached. The job reported maximum RSS 1896712 KiB. Renamed the unused bindings on f223c64. The hosted raw receipt fetch failed with 404 because the source repo is private. The full source was independently read and hashed in the authenticated connector execution, not copied into the public MathCan bundle. Hosted source replay now explicitly reports a skip without an authorized read-only secret; the selected witness replay remains unconditional. The rerun and full FloatLib/SymLean build are outstanding.
