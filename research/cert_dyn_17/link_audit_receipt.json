@@ -1,0 +1,10 @@
+{
+  "schema": "cert-dyn-17-link-v1",
+  "cases": 128,
+  "validated_links": 128,
+  "direct_box_recovered_cases": 128,
+  "invalid_link_or_margin_mutations_rejected": 512,
+  "exact_corner_checks": 1920,
+  "exact_margin_checks": 15360,
+  "scope": "constructed integer affine composition with exact box images and strict signed margins; native nonlinear enclosure is a separate implementation"
+}

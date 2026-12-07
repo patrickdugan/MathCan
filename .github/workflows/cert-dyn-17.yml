@@ -1,0 +1,152 @@
+name: CERT-DYN-17 two-block linkage
+on:
+  pull_request:
+    paths:
+      - 'research/cert_dyn_17/**'
+      - '.github/workflows/cert-dyn-17.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact box composition and invalid-link replay
+        working-directory: research/cert_dyn_17
+        run: |
+          set -o pipefail
+          timeout 25s node link_audit.mjs | diff -u link_audit_receipt.json -
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned proof workspace
+        working-directory: research/cert_num_01/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          python - <<'PY'
+          import json
+          p={x['name'].lower():x['rev'] for x in json.load(open('lake-manifest.json'))['packages']}
+          assert p['mathlib']=='fc4f59e577feb1a4956671bc04ac18aaaf8cd842',p
+          assert p['floatlib']=='cae852a3ad458573386ec4574c0a46960fb5ac30',p
+          assert p['symlean']=='27d1ee4cf3ecfca6255ab19679a7850be10caa10',p
+          PY
+          lake exe cache get Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Basic.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
+      - name: Compile and replay block linkage lemmas
+        working-directory: research/cert_num_01/lean
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          cp ../../cert_dyn_17/CertBlockLink.lean .
+          /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CertBlockLink.olean CertBlockLink.lean 2>&1 | tee CertBlockLink.audit.txt
+          lake env leanchecker -v CertBlockLink
+          python - <<'PY'
+          import re
+          seen={}
+          for line in open('CertBlockLink.audit.txt'):
+              m=re.fullmatch(r"'([\w.]+)' depends on axioms: \[(.*)\]",line.strip())
+              if m:
+                  seen[m[1]]=set(m[2].split(', ')) if m[2] else set()
+              else:
+                  m=re.fullmatch(r"'([\w.]+)' does not depend on any axioms",line.strip())
+                  if m:
+                      seen[m[1]]=set()
+          expected={'CertDyn17.'+x for x in ('composeRegion','boxLink','compositeMargin','unionCertified')}
+          assert seen.keys()==expected,seen
+          assert all(x<={'propext','Classical.choice','Quot.sound'} for x in seen.values()),seen
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-17-kernel
+          path: research/cert_num_01/lean/CertBlockLink.audit.txt
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies and verify public inputs
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          curl --fail --location --silent --show-error --max-time 120 https://huggingface.co/gaoxin492/TinyRecursiveModels-Sudoku-Extreme-att/resolve/main/step_21700 -o /tmp/trm-step-21700
+          echo '932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3  /tmp/trm-step-21700' | sha256sum -c -
+          pin=d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c
+          root=/tmp/bpd-pinned
+          dir=mechinterp/loopscope02/scripts
+          mkdir -p "$root/$dir"
+          for file in trm_sudoku.py sudoku_prop.py; do
+            curl --fail --location --silent --show-error --max-time 45 "https://raw.githubusercontent.com/MoralityLabAI/BPD/$pin/$dir/$file" -o "$root/$dir/$file"
+          done
+      - name: Native two-block all-token linkage pilot
+        working-directory: research/cert_dyn_17
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cert-dyn-17-arms
+          for arm in $(seq 0 5); do
+            set +e
+            /usr/bin/time -v timeout 25s python native_two_block_link.py /tmp/trm-step-21700 /tmp/bpd-pinned --arm "$arm" --partial "/tmp/cert-dyn-17-arms/$arm.partial.json" > "/tmp/cert-dyn-17-arms/$arm.json"
+            status=$?
+            set -e
+            echo "$status" > "/tmp/cert-dyn-17-arms/$arm.status"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('/tmp/cert-dyn-17-arms')
+          rows=[]
+          for i in range(6):
+              status=int((root/f'{i}.status').read_text())
+              partial=root/f'{i}.partial.json'
+              if status:
+                  d=json.loads(partial.read_text()) if partial.exists() else {'arm':i}
+                  d.update(status='timeout' if status==124 else 'process_failed',exit_code=status)
+                  rows.append(d)
+              else:
+                  d=json.loads((root/f'{i}.json').read_text())
+                  assert d['arm']==i and d['input_dimension']==49664 and d['status']=='completed'
+                  rows.append(d)
+          Path('native_link_receipt.json').write_text(json.dumps(rows,indent=2)+'\n')
+          summaries=[]
+          for d in rows:
+              summary={k:v for k,v in d.items() if k!='stages'}
+              summary['stages']={}
+              for name,stage in d.get('stages',{}).items():
+                  summary['stages'][name]={k:v for k,v in stage.items() if k not in ('rows','details')}
+                  if 'details' in stage:
+                      detail=stage['details']
+                      summary['stages'][name]['details']={k:v for k,v in detail.items() if k!='chunks'}
+              summaries.append(summary)
+          print(json.dumps(summaries,indent=2))
+          assert not any(d.get('status')=='process_failed' for d in rows)
+          assert any(d.get('status')=='completed' and d.get('stages',{}).get('upstream',{}).get('status')=='completed' and (d.get('stages',{}).get('direct',{}).get('status')=='completed' or d.get('stages',{}).get('fixed_target',{}).get('status')=='completed') for d in rows)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-17-native
+          path: |
+            research/cert_dyn_17/native_link_receipt.json
+            /tmp/cert-dyn-17-arms/*.partial.json
