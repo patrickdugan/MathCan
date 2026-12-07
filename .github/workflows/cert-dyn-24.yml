@@ -31,6 +31,7 @@ jobs:
         run: |
           set -o pipefail
           timeout 25s node adjoint_audit.mjs | diff -u adjoint_audit_receipt.json -
+          timeout 25s node scaled_dot_audit.mjs | diff -u scaled_dot_audit_receipt.json -
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -79,7 +80,7 @@ jobs:
                   m=re.fullmatch(r"'([\w.]+)' does not depend on any axioms",line.strip())
                   if m:
                       seen[m[1]]=set()
-          expected={'CertDyn24.'+x for x in ('rmsBilinear','softmaxBilinear','meanValueLower')}
+          expected={'CertDyn24.'+x for x in ('rmsBilinear','softmaxBilinear','meanValueLower','restoreScaledLower')}
           assert seen.keys()==expected,seen
           assert all(x<={'propext','Classical.choice','Quot.sound'} for x in seen.values()),seen
           PY
