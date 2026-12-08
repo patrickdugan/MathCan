@@ -1,0 +1,122 @@
+name: CERT-DYN-31 archived singleton rescue
+on:
+  pull_request:
+    paths:
+      - 'research/cert_dyn_31/**'
+      - '.github/workflows/cert-dyn-31.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay parent roster and frozen rescue complement
+        run: |
+          set -euo pipefail
+          cd research/cert_dyn_21
+          echo 'e627a38185535bc2f54e86e87d608b2592286c103260e61401f62f24f9e96159  roster.json' | sha256sum -c -
+          timeout 25s python verify_roster.py
+          cd ../cert_dyn_30
+          timeout 25s python radius_ledger.py
+          cd ../cert_dyn_31
+          timeout 25s python rescue_ledger.py | tee rescue_ledger_receipt.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("parent_summaries.json").read_text())
+          expected=[[],[65,70],[],[],list(range(56,64)),[57,60]]
+          assert len(p)==6
+          for i,x in enumerate(p):
+              a=next(v for v in x["data"]["arms"] if v["radius_grid"]==40)
+              assert x["root"]==i and x["run_id"]==47997730610
+              assert x["source_commit"]=="824366b1e8dcb154800ea31e5963965c7aaab77d"
+              assert x["rescue_cells"]==expected[i]==[c for c in range(81) if c not in a["certified_indices"]]
+              assert x["certified_at_40"]==a["certified_cells"]
+          assert sum(x["certified_at_40"] for x in p)==474
+          assert sum(map(len,expected))==12
+          print("Frozen complement: 12/486 cells.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cert-dyn-31-ledger-audit
+          path: research/cert_dyn_31/rescue_ledger_receipt.json
+  native:
+    needs: exact
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [0, 1, 2, 3, 4, 5]
+    timeout-minutes: 15
+    env:
+      ROOT_INDEX: ${{ matrix.root }}
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned numpy and restore authenticated parent artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          read -r artifact digest < <(python - <<'PY'
+          import json,os
+          x=json.load(open("research/cert_dyn_31/parent_summaries.json"))[int(os.environ["ROOT_INDEX"])]
+          print(x["artifact"],x["artifact_sha256"])
+          PY
+          )
+          curl --fail --location --silent --show-error --retry 2 --max-time 120 \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" \
+            -o /tmp/dyn30-parent.zip
+          echo "$digest  /tmp/dyn30-parent.zip" | sha256sum -c -
+      - name: Install CPU dependencies and verify public inputs
+        if: matrix.root == 1 || matrix.root == 4 || matrix.root == 5
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          curl --fail --location --silent --show-error --max-time 120 https://huggingface.co/gaoxin492/TinyRecursiveModels-Sudoku-Extreme-att/resolve/main/step_21700 -o /tmp/trm-step-21700
+          echo '932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3  /tmp/trm-step-21700' | sha256sum -c -
+          pin=d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c
+          root=/tmp/bpd-pinned
+          dir=mechinterp/loopscope02/scripts
+          mkdir -p "$root/$dir"
+          for file in trm_sudoku.py sudoku_prop.py; do
+            curl --fail --location --silent --show-error --max-time 45 "https://raw.githubusercontent.com/MoralityLabAI/BPD/$pin/$dir/$file" -o "$root/$dir/$file"
+          done
+      - name: Re-audit prior board and attempt every frozen singleton
+        working-directory: research/cert_dyn_31
+        run: |
+          set -euo pipefail
+          work="/tmp/cert-dyn-31-root-$ROOT_INDEX"
+          set +e
+          python run_rescue.py /tmp/trm-step-21700 /tmp/bpd-pinned --root "$ROOT_INDEX" --archive /tmp/dyn30-parent.zip --work "$work"
+          status=$?
+          set -e
+          if test "$status" -ne 0 && test -d "$work"; then
+            find "$work" -maxdepth 1 -name '*.log' -type f -exec sh -c 'echo "=== $1 ==="; tail -30 "$1"' sh {} \;
+          fi
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-31-native-root-${{ matrix.root }}
+          path: |
+            /tmp/cert-dyn-31-root-${{ matrix.root }}/rescue_receipt.json
+            /tmp/cert-dyn-31-root-${{ matrix.root }}/partial_attempts.json
+            /tmp/cert-dyn-31-root-${{ matrix.root }}/cell_*.json
+            /tmp/cert-dyn-31-root-${{ matrix.root }}/cell_*.log
+          if-no-files-found: warn
