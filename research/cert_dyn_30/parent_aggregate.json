@@ -1,0 +1,53 @@
+{
+  "schema": "cert-dyn-29-aggregate-v1",
+  "source_commit": "966848a6ed70b417dd53ffdbe8645dc77adb432c",
+  "run_id": 47966662609,
+  "roots": 6,
+  "matched_roots": 6,
+  "nested_coordinate_checks": 893952,
+  "completed_producers": 18,
+  "per_radius": [
+    {
+      "radius_grid": 8,
+      "full_boards": 6,
+      "certified": 486,
+      "evaluated": 486,
+      "completed_groups": 66,
+      "timeout_groups": 0,
+      "min_width": 0.00010100007057189941,
+      "max_width": 0.00012559257447719574,
+      "min_movable": 3754,
+      "max_movable": 3873,
+      "max_path_ns": 22389670444,
+      "shared_total_wall_ns": 373737463864
+    },
+    {
+      "radius_grid": 32,
+      "full_boards": 6,
+      "certified": 486,
+      "evaluated": 486,
+      "completed_groups": 66,
+      "timeout_groups": 0,
+      "min_width": 0.0013309288769960403,
+      "max_width": 0.0015562204644083977,
+      "min_movable": 22363,
+      "max_movable": 22738,
+      "max_path_ns": 22292726583,
+      "shared_total_wall_ns": 373404247652
+    },
+    {
+      "radius_grid": 128,
+      "full_boards": 0,
+      "certified": 0,
+      "evaluated": 162,
+      "completed_groups": 22,
+      "timeout_groups": 44,
+      "min_width": 0.013084696605801582,
+      "max_width": 0.014966989867389202,
+      "min_movable": 48527,
+      "max_movable": 48618,
+      "max_path_ns": 23187780572,
+      "shared_total_wall_ns": 667172320201
+    }
+  ]
+}
