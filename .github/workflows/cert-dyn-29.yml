@@ -1,0 +1,114 @@
+name: CERT-DYN-29 rounded operand radius ladder
+on:
+  pull_request:
+    paths:
+      - 'research/cert_dyn_29/**'
+      - '.github/workflows/cert-dyn-29.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay frozen root custody
+        working-directory: research/cert_dyn_21
+        run: |
+          set -euo pipefail
+          echo 'e627a38185535bc2f54e86e87d608b2592286c103260e61401f62f24f9e96159  roster.json' | sha256sum -c -
+          timeout 25s node generate_roster.mjs | diff -u roster.json -
+          timeout 25s python verify_roster.py | tee roster_audit_receipt.json
+      - name: Exact restricted binary32 endpoint and ledger replay
+        working-directory: research/cert_dyn_27
+        run: |
+          set -euo pipefail
+          timeout 25s node injection_audit.mjs | diff -u injection_audit_receipt.json -
+          timeout 25s python injection.py | tee injection_python_receipt.json
+          timeout 25s python bridge_ledger.py | tee bridge_ledger_receipt.json
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          timeout 25s python fast_bridge.py | tee fast_bridge_receipt.json
+          cd ../cert_dyn_28
+          timeout 25s python sparse_lattice.py | tee sparse_lattice_receipt.json
+          timeout 25s python rounded_ledger.py | tee rounded_ledger_receipt.json
+          cd ../cert_dyn_29
+          timeout 25s python radius_lattice.py | tee radius_lattice_receipt.json
+          timeout 25s python radius_ledger.py | tee radius_ledger_receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-29-exact-audit
+          path: |
+            research/cert_dyn_21/roster_audit_receipt.json
+            research/cert_dyn_27/injection_python_receipt.json
+            research/cert_dyn_27/bridge_ledger_receipt.json
+            research/cert_dyn_27/fast_bridge_receipt.json
+            research/cert_dyn_28/sparse_lattice_receipt.json
+            research/cert_dyn_28/rounded_ledger_receipt.json
+            research/cert_dyn_29/radius_lattice_receipt.json
+            research/cert_dyn_29/radius_ledger_receipt.json
+  native:
+    needs: exact
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [0, 1, 2, 3, 4, 5]
+    timeout-minutes: 15
+    env:
+      ROOT_INDEX: ${{ matrix.root }}
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies and verify public inputs
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          curl --fail --location --silent --show-error --max-time 120 https://huggingface.co/gaoxin492/TinyRecursiveModels-Sudoku-Extreme-att/resolve/main/step_21700 -o /tmp/trm-step-21700
+          echo '932b5e0df4e90021c21a064d4e716154086c46fda7afa676ea294484a30e38c3  /tmp/trm-step-21700' | sha256sum -c -
+          pin=d93fb15ec5d9e87caefb5a7c8c983d982ef08e6c
+          root=/tmp/bpd-pinned
+          dir=mechinterp/loopscope02/scripts
+          mkdir -p "$root/$dir"
+          for file in trm_sudoku.py sudoku_prop.py; do
+            curl --fail --location --silent --show-error --max-time 45 "https://raw.githubusercontent.com/MoralityLabAI/BPD/$pin/$dir/$file" -o "$root/$dir/$file"
+          done
+      - name: Certify all 81 solution digits at each preregistered radius
+        working-directory: research/cert_dyn_29
+        run: |
+          set -euo pipefail
+          work="/tmp/cert-dyn-29-root-$ROOT_INDEX"
+          mkdir -p "$work"
+          for radius in 8 32 128; do
+            set +e
+            python run_radius_board.py /tmp/trm-step-21700 /tmp/bpd-pinned --root "$ROOT_INDEX" --radius "$radius" --work "$work/r$radius" >"$work/r$radius.log" 2>&1
+            status=$?
+            set -e
+            mkdir -p "$work/r$radius"
+            echo "$status" > "$work/r$radius/run.status"
+            if test "$status" -ne 0; then
+              tail -30 "$work/r$radius.log"
+              find "$work/r$radius" -name '*.log' -type f -exec sh -c 'echo "=== $1 ==="; tail -30 "$1"' sh {} \;
+            fi
+          done
+          python audit_radius_root.py "$work" --root "$ROOT_INDEX"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-dyn-29-native-root-${{ matrix.root }}
+          path: /tmp/cert-dyn-29-root-${{ matrix.root }}/
+          if-no-files-found: warn
