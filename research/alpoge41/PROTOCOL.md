@@ -57,3 +57,19 @@ The announced absolute shtuki definition is absent from the statement index. Lea
 ## Agent goal
 
 On a network-capable CPU host, finish Phase A with the exact registered source. Deliver a 41-row audit receipt, all negative results, compatible toolchain pin, and five initial prerequisite obligations with checked proofs where possible. Do not train on the original statements. Run the synthetic self-tests and independently check the receipt before committing to the research/alpoge41 branch. Keep all downloaded third-party source and protected data out of Git. Update the draft PR and verify the exact remote commit and test receipts.
+
+## Phase B evidence gate (2026-12-08 amendment)
+
+The release ledger now has a machine-readable schema and a validator in semantic_ledger.py. Initialize it only after a real inventory exists:
+
+```sh
+python research/alpoge41/semantic_ledger.py --self-test
+python research/alpoge41/semantic_ledger.py --inventory /private/inventory.json --ledger /private/ledger.json --archive /private/statements_only.tar.gz --init
+python research/alpoge41/semantic_ledger.py --inventory /private/inventory.json --ledger /private/ledger.json --archive /private/statements_only.tar.gz
+```
+
+The gate requires all 41 registered names, matching source hashes, the original holdout designation, consistent elaboration status, and pinned Mathlib/toolchain metadata for attempted elaboration. A completed semantic row needs an elaboration PASS, a declaration, target, standard reference, comparison evidence, six structured checks and two agreeing reviewer records tied to the same source hash. A negative disposition must identify at least one issue. Review disagreements, elaboration failures, and incomplete reviews stay in the private work log and inventory until adjudicated; do not discard them. The decision to require elaboration for release-ledger closure is a conservative reporting convention, not a claim that failed files cannot be inspected mathematically.
+
+A ledger run without --archive checks the supplied inventory's structure and cross-references only. Even with --archive, report authenticity, reviewer independence, theorem semantics and actual proof verification require separate checks. The statement-only ledger always reports zero frontier proofs verified. Use a separate future proof-evaluation protocol for newly authored candidate proofs.
+
+Local verification: 8/8 semantic-ledger test methods passed, with 24 named adversarial mutations, duplicate JSON key rejection, and invalid archive rejection. Previous inventory tests 3/3 and 19,144 bounded prerequisite replay cases also passed again locally. All test inventories are artificial. Original/HF source retrieval remained unavailable; actual semantic audit and elaboration remain 0/41. Prior hosted Lean checks remained queued. No additional mathematical proof claims.
