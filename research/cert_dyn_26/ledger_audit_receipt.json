@@ -1,0 +1,9 @@
+{
+  "schema": "cert-dyn-26-ledger-audit-v1",
+  "fixtures": 128,
+  "exact_positive_cell_checks": 10368,
+  "malformed_ledgers_rejected": 1536,
+  "censored_controls": 128,
+  "zero_margin_controls": 128,
+  "scope": "constructed exact receipt coverage, binding, strict signs and cap checks; numerical soundness of producer/readout remains external"
+}
