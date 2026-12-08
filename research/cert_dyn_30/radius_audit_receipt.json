@@ -1,0 +1,18 @@
+{
+  "schema": "cert-dyn-30-exact-ladder-audit-v1",
+  "fixtures": 256,
+  "radii_grid": [
+    1,
+    32,
+    40,
+    48,
+    64
+  ],
+  "directed_endpoint_oracle_checks": 5120,
+  "rounded_extremum_oracle_checks": 2560,
+  "feasible_endpoint_witnesses": 2560,
+  "feasible_sample_containment_checks": 11520,
+  "exact_nested_images": 1024,
+  "outward_grid_nested_images": 1024,
+  "scope": "finite binary32 operand lattice; synthetic exact integer arithmetic, independent ordered-bit search; no neural certificate claim"
+}
