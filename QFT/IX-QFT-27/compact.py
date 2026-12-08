@@ -14,6 +14,12 @@ def make(i):
   b=R.load(bp);fit=b['cal'];cal=sorted((r for rows in fit['rows'].values() for r in rows),key=lambda r:r['parts'][0]['seed']);q=fit['alloc']['q'];ledger.update(b_sha=sha(bp),mode=b['mode'],cal=pack([r['t'] for r in cal]+[fit['opt']]),counts=[[q[a][k] for k in ('m','k','n')] for a in R.ARMS],test=pack([r['t'] for h in b['co'] for a in R.ARMS for r in h['rows'][a]]),expected=pack(endpoints(b)),gate=b['gate'])
  (R.ROOT/'receipts'/f'ledger{i}.json').write_text(json.dumps(ledger,separators=(',',':'))+'\n')
 def replay(d,raw=False,only_a=False):
+ transfer=d.get('transfer',False)
+ if transfer:
+  d=dict(d)
+  for key in ('a_t','test'):
+   if key in d:d[key]=pack(np.frombuffer(zlib.decompress(base64.b64decode(d[key])),dtype=d[key+'_dtype']).astype(float)*1e-5)
+  d['expected']=pack(np.frombuffer(zlib.decompress(base64.b64decode(d['expected'])),dtype='<f4'))
  i=d['i'];case=R.CASES[i];assert d['parent']==R.PARENT;rows=[];a_t=unpack(d['a_t']).reshape(32,8)
  arch=R.load(R.ROOT/'receipts'/f'a{i}.json.gz') if raw else None
  if raw:assert sha(R.ROOT/'receipts'/f'a{i}.json.gz')==d['a_sha']
@@ -47,9 +53,9 @@ def replay(d,raw=False,only_a=False):
    rr[a]=[]
    for p in src['rows'][a]:rr[a].append(dict(y=p['y'],t=float(ts[j])));j+=1
   co.append(dict(rows=rr,summary=R.stats(rr,q)))
- assert j==len(ts);c=dict(co=co,boot=R.bootstrap(co,q,R.seed(i,5,0)));v=np.asarray(endpoints(c));expected=unpack(d['expected']);assert np.allclose(v,expected,rtol=1e-10,atol=1e-12);assert R.gate(c)==d['gate'];out.update(comparisons=len(v),max_abs_error=float(np.max(np.abs(v-expected))),gate=R.gate(c));return out
+ assert j==len(ts);c=dict(co=co,boot=R.bootstrap(co,q,R.seed(i,5,0)));v=np.asarray(endpoints(c));expected=unpack(d['expected']);assert np.allclose(v,expected,rtol=1e-3 if transfer else 1e-10,atol=1e-12);assert R.gate(c)==d['gate'];out.update(comparisons=len(v),max_abs_error=float(np.max(np.abs(v-expected))),max_relative_error=float(np.max(np.abs(v-expected)/np.maximum(np.abs(expected),1e-30))),gate=R.gate(c));return out
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('action',choices=['make','replay']);p.add_argument('--raw',action='store_true');p.add_argument('--only-a',action='store_true');p.add_argument('--cases',type=int,nargs='+',default=list(range(4)));args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('action',choices=['make','replay']);p.add_argument('--raw',action='store_true');p.add_argument('--only-a',action='store_true');p.add_argument('--transfer',action='store_true');p.add_argument('--cases',type=int,nargs='+',default=list(range(4)));args=p.parse_args()
  for i in args.cases:
   if args.action=='make':make(i)
-  else:print(json.dumps(replay(json.loads((R.ROOT/'receipts'/f'ledger{i}.json').read_text()),args.raw,args.only_a)),flush=True)
+  else:print(json.dumps(replay(json.loads((R.ROOT/'receipts'/f'{"transfer" if args.transfer else "ledger"}{i}.json').read_text()),args.raw,args.only_a)),flush=True)
