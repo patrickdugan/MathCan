@@ -39,6 +39,7 @@ jobs:
           timeout 25s python sparse_lattice.py | tee sparse_lattice_receipt.json
           timeout 25s python rounded_ledger.py | tee rounded_ledger_receipt.json
           cd ../cert_dyn_29
+          timeout 25s node radius_audit.mjs | diff -u radius_audit_receipt.json -
           timeout 25s python radius_lattice.py | tee radius_lattice_receipt.json
           timeout 25s python radius_ledger.py | tee radius_ledger_receipt.json
       - uses: actions/upload-artifact@v4
@@ -52,6 +53,7 @@ jobs:
             research/cert_dyn_27/fast_bridge_receipt.json
             research/cert_dyn_28/sparse_lattice_receipt.json
             research/cert_dyn_28/rounded_ledger_receipt.json
+            research/cert_dyn_29/radius_audit_receipt.json
             research/cert_dyn_29/radius_lattice_receipt.json
             research/cert_dyn_29/radius_ledger_receipt.json
   native:
