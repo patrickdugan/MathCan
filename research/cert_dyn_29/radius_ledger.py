@@ -2,7 +2,10 @@
 import copy
 import hashlib
 import json
+import sys
+from pathlib import Path
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"cert_dyn_28"))
 from coverage_ledger import audit as board_audit,synthetic_fixture,require,digest_string,CAP_NS,groups
 
 RADII=(8,32,128)
