@@ -80,7 +80,7 @@ def verify(rec,direct=False):
     r=c['co'][0]['rows'][a][0];group=a[1:] if a in R.CANDS else a;s=R.seed(i,4,16*R.GROUPS.index(group));z=q[a];fresh=R.fullpanel(case,z['m'],z['k'],s) if a in R.BASE else R.localpanel(case,a,z['m'],s,f,True)
     close(r['y'],fresh['y']);err=max(err,float(np.abs(np.asarray(r['y'])-fresh['y']).max()))
     if a not in R.BASE:
-     for key in ('v','w','weights'):close(r['g'][key],fresh['g'][key]);err=max(err,float(np.max(np.abs(np.asarray(r['g'][key])-fresh['g'][key]))))
+     for key in ('v','w','weights'):close(r['g'][key],fresh['g'][key]);err=max(err,float(np.abs(np.asarray(r['g'][key])-fresh['g'][key]).max()))
  ok(rec['gate']=={a:rec['complete'] and all(c['gate'][a] for c in rec['cases']) for a in R.CANDS});return dict(checks=checks,distinct_component_seeds=len(seeds),evaluated_roots=roots,test_panels=panels,direct=direct,direct_max_abs_error=err,complete=rec['complete'],gate=rec['gate'])
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--direct',action='store_true');a=p.parse_args();print(json.dumps(verify(R.load(R.ROOT/'receipts/run.json.gz'),a.direct),sort_keys=True))
