@@ -1,0 +1,1 @@
+{"checks": 59721, "complete": true, "direct": true, "direct_max_abs_error": 2.220446049250313e-16, "distinct_component_seeds": 4524, "evaluated_roots": 192364, "gate": {"wexact": false, "wp4": false}, "test_panels": 3080}
