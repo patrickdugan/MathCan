@@ -22,7 +22,7 @@ from native_centered_link import (base,LinkGrid,WideGrid,regrid,assert_box,
     contains,box_digest,source_weights,BudgetGrid,certify_final,self_test)
 from verify_roster import validate_entry
 from board_ledger import groups
-from injection import bridge,OPERAND_RADIUS
+from fast_bridge import bridge,OPERAND_RADIUS
 
 def bridge_digest(data):
     return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(",",":")).encode()).hexdigest()
