@@ -29,10 +29,12 @@ jobs:
       - name: Exact binary32 injection and bridge ledger replay
         working-directory: research/cert_dyn_27
         run: |
-          set -o pipefail
+          set -euo pipefail
           timeout 25s node injection_audit.mjs | diff -u injection_audit_receipt.json -
           timeout 25s python injection.py | tee injection_python_receipt.json
           timeout 25s python bridge_ledger.py | tee bridge_ledger_receipt.json
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          timeout 25s python fast_bridge.py | tee fast_bridge_receipt.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -41,6 +43,7 @@ jobs:
             research/cert_dyn_21/roster_audit_receipt.json
             research/cert_dyn_27/injection_python_receipt.json
             research/cert_dyn_27/bridge_ledger_receipt.json
+            research/cert_dyn_27/fast_bridge_receipt.json
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
