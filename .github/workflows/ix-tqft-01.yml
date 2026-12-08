@@ -1,0 +1,34 @@
+name: IX-TQFT-01 finite coefficient certificate
+on:
+  push:
+    branches:
+      - research/ix-tqft-01
+    paths:
+      - 'QFT/Cobordism/**'
+      - '.github/workflows/ix-tqft-01.yml'
+  pull_request:
+    paths:
+      - 'QFT/Cobordism/**'
+      - '.github/workflows/ix-tqft-01.yml'
+permissions:
+  contents: read
+jobs:
+  finite-certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Check standalone finite identities
+        run: |
+          set -euo pipefail
+          lean QFT/Cobordism/FiniteFrobenius.lean | tee /tmp/ix-tqft-01-axioms.txt
+          if grep -Eq 'sorryAx|^error:|declaration uses .sorry.' /tmp/ix-tqft-01-axioms.txt; then
+            exit 1
+          fi
