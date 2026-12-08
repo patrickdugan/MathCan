@@ -38,7 +38,7 @@ theorem integer_derivation_zero (D : ℤ → ℤ)
     omega
   have hn : D (-1) = 0 := by
     have h : D 0 = D 1 + D (-1) := by
-      simpa only [add_right_neg] using hadd 1 (-1)
+      simpa using hadd 1 (-1)
     omega
   refine Int.inductionOn' z 0 h0 ?_ ?_
   · intro k _ ih

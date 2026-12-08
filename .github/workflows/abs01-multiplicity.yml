@@ -1,11 +1,12 @@
-name: ABS-01 arithmetic multiplicity
+name: ABS-01/02 arithmetic multiplicity
 on:
   push:
     branches: [research/mathcan-abs01-multiplicity]
   pull_request:
     paths:
       - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicity.lean'
-      - 'research/absolute_multiplicity/abs01/**'
+      - 'research/absolute_multiplicity/**'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityLattice.lean'
       - '.github/workflows/abs01-multiplicity.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +25,8 @@ jobs:
       - run: |
           python research/absolute_multiplicity/abs01/replay.py > abs01.json
           diff -u research/absolute_multiplicity/abs01/expected.json abs01.json
+          python research/absolute_multiplicity/abs02/replay.py > abs02.json
+          diff -u research/absolute_multiplicity/abs02/expected.json abs02.json
   lean-kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -44,4 +47,5 @@ jobs:
           lake update
           lake exe cache get
           lake env lean Deligne04/AbsoluteMultiplicity.lean | tee abs01-axioms.txt
-          if grep -Eq 'sorryAx|ofReduceBool|^error:' abs01-axioms.txt; then exit 1; fi
+          lake env lean Deligne04/AbsoluteMultiplicityLattice.lean | tee abs02-axioms.txt
+          if grep -Eq 'sorryAx|ofReduceBool|^error:' abs01-axioms.txt abs02-axioms.txt; then exit 1; fi
