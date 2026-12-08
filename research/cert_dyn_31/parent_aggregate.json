@@ -1,0 +1,85 @@
+{
+  "schema": "cert-dyn-30-aggregate-v1",
+  "source_commit": "824366b1e8dcb154800ea31e5963965c7aaab77d",
+  "run_id": 47997730610,
+  "matched_roots": 6,
+  "nested_coordinate_checks": 893952,
+  "same_capture_radius32_checks": 893952,
+  "per_radius": [
+    {
+      "radius_grid": 40,
+      "full_boards": 3,
+      "certified": 474,
+      "evaluated": 478,
+      "completed_groups": 65,
+      "timeout_groups": 1,
+      "minimum_width": 0.001407075673341751,
+      "maximum_width": 0.0016587432473897934,
+      "maximum_admitted_path_ns": 23485569505
+    },
+    {
+      "radius_grid": 48,
+      "full_boards": 0,
+      "certified": 200,
+      "evaluated": 421,
+      "completed_groups": 57,
+      "timeout_groups": 9,
+      "minimum_width": 0.00167841836810112,
+      "maximum_width": 0.0019646286964416504,
+      "maximum_admitted_path_ns": 23237069676
+    },
+    {
+      "radius_grid": 64,
+      "full_boards": 0,
+      "certified": 0,
+      "evaluated": 405,
+      "completed_groups": 55,
+      "timeout_groups": 11,
+      "minimum_width": 0.00468063447624445,
+      "maximum_width": 0.005426582880318165,
+      "maximum_admitted_path_ns": 23037883969
+    }
+  ],
+  "rescue_cells": [
+    {
+      "root": 0,
+      "cells": []
+    },
+    {
+      "root": 1,
+      "cells": [
+        65,
+        70
+      ]
+    },
+    {
+      "root": 2,
+      "cells": []
+    },
+    {
+      "root": 3,
+      "cells": []
+    },
+    {
+      "root": 4,
+      "cells": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ]
+    },
+    {
+      "root": 5,
+      "cells": [
+        57,
+        60
+      ]
+    }
+  ],
+  "rescue_count": 12
+}
