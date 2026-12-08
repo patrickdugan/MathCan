@@ -1,0 +1,45 @@
+{
+  "schema": "cert-dyn-25-aggregate-v1",
+  "run_id": 47945370034,
+  "source_commit": "c37958cdaa2d70a42f766edefa0c203da5e80bfa",
+  "completed": 13,
+  "timeouts": 5,
+  "planned_objectives": 1152,
+  "computed_objectives": 912,
+  "computed_positive_norm": 0,
+  "computed_positive_direct": 0,
+  "parent_digest_matches": 6,
+  "same_runner_parity": 18,
+  "per_radius": [
+    {
+      "radius_grid": 16,
+      "completed": 4,
+      "computed_objectives": 336,
+      "certified_completed": 0,
+      "minimum_loss": 163.7623095549643,
+      "maximum_loss": 258.45430343877524,
+      "best_norm_lower": -53.82159528788179,
+      "total_tightened_coordinates": 0
+    },
+    {
+      "radius_grid": 64,
+      "completed": 5,
+      "computed_objectives": 320,
+      "certified_completed": 0,
+      "minimum_loss": 3128.3312403382733,
+      "maximum_loss": 6571.472045547329,
+      "best_norm_lower": -3015.196236386895,
+      "total_tightened_coordinates": 0
+    },
+    {
+      "radius_grid": 96,
+      "completed": 4,
+      "computed_objectives": 256,
+      "certified_completed": 0,
+      "minimum_loss": 10953.235485840589,
+      "maximum_loss": 25029.19531376846,
+      "best_norm_lower": -10843.967368794605,
+      "total_tightened_coordinates": 0
+    }
+  ]
+}
