@@ -1,0 +1,14 @@
+{
+  "schema": "cert-dyn-26-aggregate-v1",
+  "source_commit": "465aa9f535fda1bcfcad0943efff66ee3984c62b",
+  "run_id": 47953895127,
+  "roots": 6,
+  "full_boards": 6,
+  "certified_cells": 486,
+  "certified_blank_cells": 291,
+  "certified_given_cells": 195,
+  "completed_groups": 66,
+  "max_admitted_path_ns": 21687719384,
+  "shared_total_wall_ns": 328457253829,
+  "scope": "conditional full-board correct digit argmax for each actual hashed H12 ideal-real two-block input box; full native per-cell and array receipts in linked artifacts"
+}
