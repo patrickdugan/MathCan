@@ -1,0 +1,17 @@
+{
+  "schema": "cert-dyn-28-aggregate-v1",
+  "source_commit": "750a6392d6b23f140e7afd26d730870d93b5306f",
+  "run_id": 47965044744,
+  "completed_roots": 6,
+  "full_boards": 6,
+  "certified_digits": 486,
+  "completed_groups": 66,
+  "certified_blank_digits": 291,
+  "certified_given_digits": 195,
+  "max_admitted_path_ns": 22389508902,
+  "shared_total_wall_ns": 392449058965,
+  "min_upstream_width": 0.00000782497227191925,
+  "max_upstream_width": 0.000008911825716495514,
+  "min_movable": 107,
+  "max_movable": 138
+}
