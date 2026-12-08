@@ -1,0 +1,11 @@
+{
+  "schema": "cert-dyn-27-injection-audit-v1",
+  "exact_finite_sum_rounding_checks": 512,
+  "nearest_even_tie_checks": 10,
+  "real_region_checks": 6912,
+  "rounded_region_checks": 6912,
+  "inward_grid_mutations_rejected": 1536,
+  "nonfinite_rejected": 3,
+  "overflow_rejected": 1,
+  "scope": "exact finite binary32 dyadic sums, ideal-real region endpoints and monotone RN-even image endpoints; independent ordered-bit nearest-neighbor oracle"
+}
