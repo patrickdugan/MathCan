@@ -31,6 +31,8 @@ jobs:
           diff -u research/alpoge41/prerequisite_receipt.json /tmp/alpoge41.json
           python3 research/alpoge41/skolem_two_root.py > /tmp/skolem.json
           diff -u research/alpoge41/skolem_two_root_receipt.json /tmp/skolem.json
+          python3 research/alpoge41/skolem_integer_roots.py > /tmp/skolem_integer_roots.json
+          diff -u research/alpoge41/skolem_integer_roots_receipt.json /tmp/skolem_integer_roots.json
       - name: Install Lean using repository toolchain
         run: |
           set -euo pipefail
