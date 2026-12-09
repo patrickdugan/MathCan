@@ -47,6 +47,8 @@ jobs:
           python3 research/alpoge41/trace_export.py
           node research/alpoge41/composition_replay.mjs > /tmp/composition.json
           diff -u research/alpoge41/composition_receipt.json /tmp/composition.json
+          node research/alpoge41/algebra_replay.mjs > /tmp/algebra.json
+          diff -u research/alpoge41/algebra_receipt.json /tmp/algebra.json
       - name: Install Lean using repository toolchain
         run: |
           set -euo pipefail
@@ -127,4 +129,29 @@ jobs:
                   assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
           assert seen == names, (seen, names - seen)
           print('15/15 composition axiom reports accepted')
+          PY
+
+      - name: Trace algebra kernel and axiom audit
+        run: |
+          set -euo pipefail
+          lean research/alpoge41/TraceAlgebra.lean | tee /tmp/alpoge41-algebra-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/alpoge41-algebra-axioms.txt').read_text()
+          names = {'pascal_eval','poly_shift','eval_scale','mix_length','eval_mix',
+                   'step_eval','step_length_le','step_length_eq_drop',
+                   'term_transform','lane_transform','lane_length_le','lane_length_drop',
+                   'bernoulli_cross','block_doubles','base_power_mono','repeated_blocks',
+                   'block_remainder','envelope_dominance','selected_step_fixture',
+                   'other_step_fixture','zero_coeff_fixture','close_base_fixture','short_block_reject'}
+          seen = set()
+          for line in text.splitlines():
+              m = re.fullmatch(r"'Alpoge41\.Algebra\.([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])", line.strip())
+              if m:
+                  seen.add(m[1])
+                  axioms = {a.strip() for a in (m[2] or '').split(',') if a.strip()}
+                  assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
+          assert seen == names, (seen, names - seen)
+          print('23/23 trace algebra axiom reports accepted')
           PY
