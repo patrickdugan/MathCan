@@ -1,4 +1,4 @@
-name: ABS-01/02/03/04/05/06/07/08 arithmetic multiplicity
+name: ABS-01/02/03/04/05/06/07/08/09 arithmetic multiplicity
 on:
   push:
     branches: [research/mathcan-abs01-multiplicity]
@@ -13,6 +13,7 @@ on:
       - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityRational.lean'
       - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityVector.lean'
       - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityEvaluation.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityQuotient.lean'
       - '.github/workflows/abs01-multiplicity.yml'
   workflow_dispatch:
 permissions:
@@ -45,6 +46,8 @@ jobs:
           diff -u research/absolute_multiplicity/abs07/expected.json abs07.json
           python research/absolute_multiplicity/abs08/replay.py > abs08.json
           diff -u research/absolute_multiplicity/abs08/expected.json abs08.json
+          python research/absolute_multiplicity/abs09/replay.py > abs09.json
+          diff -u research/absolute_multiplicity/abs09/expected.json abs09.json
   lean-kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -72,4 +75,5 @@ jobs:
           lake env lean Deligne04/AbsoluteMultiplicityRational.lean | tee abs06-axioms.txt
           lake env lean Deligne04/AbsoluteMultiplicityVector.lean | tee abs07-axioms.txt
           lake env lean Deligne04/AbsoluteMultiplicityEvaluation.lean | tee abs08-axioms.txt
-          if grep -Eq 'sorryAx|ofReduceBool|^error:' abs01-axioms.txt abs02-axioms.txt abs03-axioms.txt abs04-axioms.txt abs05-axioms.txt abs06-axioms.txt abs07-axioms.txt abs08-axioms.txt; then exit 1; fi
+          lake env lean Deligne04/AbsoluteMultiplicityQuotient.lean | tee abs09-axioms.txt
+          if grep -Eq 'sorryAx|ofReduceBool|^error:' abs01-axioms.txt abs02-axioms.txt abs03-axioms.txt abs04-axioms.txt abs05-axioms.txt abs06-axioms.txt abs07-axioms.txt abs08-axioms.txt abs09-axioms.txt; then exit 1; fi
