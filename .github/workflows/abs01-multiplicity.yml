@@ -1,0 +1,90 @@
+name: ABS-01/02/03/04/05/06/07/08/09/10/11 arithmetic multiplicity
+on:
+  push:
+    branches: [research/mathcan-abs01-multiplicity]
+  pull_request:
+    paths:
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicity.lean'
+      - 'research/absolute_multiplicity/**'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityLattice.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityMark.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityHeight.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityWitness.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityRational.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityVector.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityEvaluation.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityQuotient.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicityCoupled.lean'
+      - 'experiments/deligne_mathlib/Deligne04/AbsoluteMultiplicitySlope.lean'
+      - '.github/workflows/abs01-multiplicity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install sympy==1.14.0
+      - run: |
+          python research/absolute_multiplicity/abs01/replay.py > abs01.json
+          diff -u research/absolute_multiplicity/abs01/expected.json abs01.json
+          python research/absolute_multiplicity/abs02/replay.py > abs02.json
+          diff -u research/absolute_multiplicity/abs02/expected.json abs02.json
+          python research/absolute_multiplicity/abs03/replay.py > abs03.json
+          diff -u research/absolute_multiplicity/abs03/expected.json abs03.json
+          python research/absolute_multiplicity/abs04/replay.py > abs04.json
+          diff -u research/absolute_multiplicity/abs04/expected.json abs04.json
+          python research/absolute_multiplicity/abs05/replay.py > abs05.json
+          diff -u research/absolute_multiplicity/abs05/expected.json abs05.json
+          python research/absolute_multiplicity/abs06/replay.py > abs06.json
+          diff -u research/absolute_multiplicity/abs06/expected.json abs06.json
+          python research/absolute_multiplicity/abs07/replay.py > abs07.json
+          diff -u research/absolute_multiplicity/abs07/expected.json abs07.json
+          python research/absolute_multiplicity/abs08/replay.py > abs08.json
+          diff -u research/absolute_multiplicity/abs08/expected.json abs08.json
+          python research/absolute_multiplicity/abs09/replay.py > abs09.json
+          diff -u research/absolute_multiplicity/abs09/expected.json abs09.json
+          node research/absolute_multiplicity/abs10/replay.js > abs10.json
+          diff -u research/absolute_multiplicity/abs10/expected.json abs10.json
+          node research/absolute_multiplicity/abs11/replay.js > abs11.json
+          diff -u research/absolute_multiplicity/abs11/expected.json abs11.json
+  lean-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - working-directory: experiments/deligne_mathlib
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake env lean Deligne04/AbsoluteMultiplicity.lean | tee abs01-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityLattice.lean | tee abs02-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityMark.lean | tee abs03-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityHeight.lean | tee abs04-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityWitness.lean | tee abs05-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityRational.lean | tee abs06-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityVector.lean | tee abs07-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityEvaluation.lean | tee abs08-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityQuotient.lean | tee abs09-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicityCoupled.lean | tee abs10-axioms.txt
+          lake env lean Deligne04/AbsoluteMultiplicitySlope.lean | tee abs11-axioms.txt
+          if grep -Eq 'sorryAx|ofReduceBool|^error:' abs01-axioms.txt abs02-axioms.txt abs03-axioms.txt abs04-axioms.txt abs05-axioms.txt abs06-axioms.txt abs07-axioms.txt abs08-axioms.txt abs09-axioms.txt abs10-axioms.txt abs11-axioms.txt; then exit 1; fi
