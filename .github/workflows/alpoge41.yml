@@ -45,6 +45,8 @@ jobs:
           node research/alpoge41/trace_cli.mjs --self-test > /tmp/trace-checker.json
           diff -u research/alpoge41/trace_checker_receipt.json /tmp/trace-checker.json
           python3 research/alpoge41/trace_export.py
+          node research/alpoge41/composition_replay.mjs > /tmp/composition.json
+          diff -u research/alpoge41/composition_receipt.json /tmp/composition.json
       - name: Install Lean using repository toolchain
         run: |
           set -euo pipefail
@@ -97,4 +99,32 @@ jobs:
                   assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
           assert seen == names, (seen, names - seen)
           print('17/17 certificate core axiom reports accepted')
+          PY
+
+      - name: Trace composition kernel and axiom audit
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          tmp="$(mktemp -d)"
+          cd "$root/research/alpoge41"
+          lean -o "$tmp/CertificateCore.olean" CertificateCore.lean > /tmp/alpoge41-core-build.txt
+          LEAN_PATH="$tmp" lean TraceComposition.lean | tee /tmp/alpoge41-composition-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/alpoge41-composition-axioms.txt').read_text()
+          names = {'cover_complete','certified_cover_sound','child_up',
+                   'compressed_piece_sound','power_step_sound','power_steps_sound',
+                   'power_sound','power_accept','power_exponent_reject',
+                   'power_inward_reject','power_ratio_reject','cover_accept',
+                   'cover_gap_reject','cover_overlap_reject','cover_empty_reject'}
+          seen = set()
+          for line in text.splitlines():
+              m = re.fullmatch(r"'Alpoge41\.Certificate\.([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])", line.strip())
+              if m:
+                  seen.add(m[1])
+                  axioms = {a.strip() for a in (m[2] or '').split(',') if a.strip()}
+                  assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
+          assert seen == names, (seen, names - seen)
+          print('15/15 composition axiom reports accepted')
           PY
