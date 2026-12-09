@@ -39,6 +39,8 @@ jobs:
           diff -u research/alpoge41/skolem_dominance_receipt.json /tmp/dominance.json
           python3 research/alpoge41/skolem_isolation.py > /tmp/isolation.json
           diff -u research/alpoge41/skolem_isolation_receipt.json /tmp/isolation.json
+          python3 research/alpoge41/certificate_replay.py > /tmp/certificate.json
+          diff -u research/alpoge41/certificate_receipt.json /tmp/certificate.json
       - name: Install Lean using repository toolchain
         run: |
           set -euo pipefail
@@ -66,4 +68,29 @@ jobs:
                   assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
           assert seen == names, (seen, names - seen)
           print('11/11 axiom reports accepted')
+          PY
+
+      - name: Certificate core kernel and axiom audit
+        run: |
+          set -euo pipefail
+          lean research/alpoge41/CertificateCore.lean | tee /tmp/alpoge41-certificate-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/alpoge41-certificate-axioms.txt').read_text()
+          names = {'scaled_cross','propagate','up_nonneg','up_positive',
+                   'endpoints_sound','scan_sound','window_sound','product_sound',
+                   'interval_sign_sound','window_accept','window_down_accept',
+                   'window_interior_reject','window_bad_base_reject',
+                   'window_bad_order_reject','product_accept','product_inward_reject',
+                   'interval_ambiguous_reject'}
+          seen = set()
+          for line in text.splitlines():
+              m = re.fullmatch(r"'Alpoge41\.Certificate\.([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])", line.strip())
+              if m:
+                  seen.add(m[1])
+                  axioms = {a.strip() for a in (m[2] or '').split(',') if a.strip()}
+                  assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
+          assert seen == names, (seen, names - seen)
+          print('17/17 certificate core axiom reports accepted')
           PY
