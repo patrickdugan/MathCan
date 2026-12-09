@@ -1,0 +1,20 @@
+{
+  "schema": "alpoge41-algebra-replay-v1",
+  "counts": {
+    "conversion_cases": 781,
+    "conversion_values": 6248,
+    "scaled_difference_cases": 11715,
+    "scaled_difference_values": 93720,
+    "selected_drops": 2340,
+    "other_length_preserved": 9372,
+    "lane_cases": 186,
+    "lane_values": 2418,
+    "bernoulli_cases": 1183,
+    "admitted_blocks": 723,
+    "block_remainder_checks": 14460,
+    "envelope_checks": 12288,
+    "explicit_negative_controls": 4
+  },
+  "largest_polynomial_index": "10000000000000000000000000000000000000037",
+  "scope": "independent BigInt Newton conversion and difference checks; bounded dominance replay, not Lean execution"
+}

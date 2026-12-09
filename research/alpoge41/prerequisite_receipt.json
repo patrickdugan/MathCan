@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "bounded_zero": 3586,
+    "count": 9841,
+    "degree_one": 256,
+    "product": 1365,
+    "relax_bound": 4096
+  },
+  "negative_controls": {
+    "missing_completeness": true,
+    "missing_inclusion": true,
+    "reversed_bound": true,
+    "wrong_degree": true,
+    "zero_divisor": true
+  },
+  "schema": "alpoge41-prerequisite-replay-v1",
+  "scope": "bounded independent elementary fixtures; no frontier source or Lean proof checking",
+  "total": 19144
+}

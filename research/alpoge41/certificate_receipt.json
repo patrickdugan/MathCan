@@ -1,0 +1,17 @@
+{
+  "confirmation_access": 0,
+  "counts": {
+    "explicit_negative_controls": 6,
+    "exponential_accepted": 26708,
+    "exponential_windows": 35100,
+    "interval_accepted": 21,
+    "interval_candidates": 243,
+    "inward_mutations_rejected": 5850,
+    "rounded_products": 3645,
+    "window_accepted": 368,
+    "window_candidates": 70290,
+    "window_sign_checks": 1414
+  },
+  "schema": "alpoge41-certificate-core-v1",
+  "scope": "bounded reference predicate replay; no Lean execution or full solver proof trace"
+}
