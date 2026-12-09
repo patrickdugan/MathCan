@@ -41,6 +41,10 @@ jobs:
           diff -u research/alpoge41/skolem_isolation_receipt.json /tmp/isolation.json
           python3 research/alpoge41/certificate_replay.py > /tmp/certificate.json
           diff -u research/alpoge41/certificate_receipt.json /tmp/certificate.json
+          node --version
+          node research/alpoge41/trace_cli.mjs --self-test > /tmp/trace-checker.json
+          diff -u research/alpoge41/trace_checker_receipt.json /tmp/trace-checker.json
+          python3 research/alpoge41/trace_export.py
       - name: Install Lean using repository toolchain
         run: |
           set -euo pipefail
