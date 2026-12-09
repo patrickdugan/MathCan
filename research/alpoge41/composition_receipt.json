@@ -1,0 +1,15 @@
+{
+  "schema": "alpoge41-composition-replay-v1",
+  "counts": {
+    "cover_candidates": 244140,
+    "cover_accepted": 30,
+    "cover_point_checks": 68,
+    "power_cases": 4752,
+    "power_steps": 19584,
+    "mutations_rejected": 19008,
+    "huge_endpoint_cases": 10,
+    "huge_steps": 1624
+  },
+  "max_huge_trace_steps": 512,
+  "scope": "independent JS reference tests of half-open cover and MSB-first power predicates; not Lean execution"
+}
