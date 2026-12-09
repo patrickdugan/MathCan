@@ -35,6 +35,8 @@ jobs:
           diff -u research/alpoge41/skolem_integer_roots_receipt.json /tmp/skolem_integer_roots.json
           python3 research/alpoge41/skolem_polynomial.py > /tmp/poly.json
           diff -u research/alpoge41/skolem_polynomial_receipt.json /tmp/poly.json
+          python3 research/alpoge41/skolem_dominance.py > /tmp/dominance.json
+          diff -u research/alpoge41/skolem_dominance_receipt.json /tmp/dominance.json
       - name: Install Lean using repository toolchain
         run: |
           set -euo pipefail
