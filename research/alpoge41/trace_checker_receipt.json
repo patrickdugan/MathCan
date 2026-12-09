@@ -1,0 +1,23 @@
+{
+  "schema": "alpoge41-trace-checker-replay-v1",
+  "counts": {
+    "small": 325,
+    "direct_signs": 10400,
+    "huge": 5,
+    "mutations": 55,
+    "interval_enclosures": 2448,
+    "queries": 1430,
+    "nodes": 1092
+  },
+  "largest_crossing": "9293584264128987901384440660653081117630633404975079641076009770578364573633075645167623918067512986930843040596952636663673675798576024949780480621393958",
+  "largest_proof_bytes": 1588,
+  "largest_stats": {
+    "nodes": 4,
+    "pieces": 6,
+    "queries": 6,
+    "same": 2,
+    "exact": 0,
+    "interval": 4
+  },
+  "scope": "independent JS checker; finite prefix and dominance tail; no Lean certification"
+}
