@@ -1,0 +1,30 @@
+{
+  "confirmation_access": 0,
+  "counts": {
+    "direct_original_checks": 32058,
+    "forced_abstentions": 3,
+    "huge_crossing_cases": 5,
+    "interval_enclosure_checks": 2448,
+    "previous_huge_prefixes_closed": 4,
+    "small_cases": 1795
+  },
+  "crossings": {
+    "160": "1013035739299659071135698605846798551586536899367",
+    "20": "726818",
+    "40": "762123384787",
+    "512": "9293584264128987901384440660653081117630633404975079641076009770578364573633075645167623918067512986930843040596952636663673675798576024949780480621393958",
+    "80": "837963523372001241319909"
+  },
+  "max_interval_precision": 2048,
+  "oracle_stats": {
+    "ambiguous_sign": 2,
+    "difference_nodes": 3778,
+    "exact": 5410,
+    "interval": 1640,
+    "interval_attempts": 8058,
+    "queries": 15808,
+    "same_sign": 8756
+  },
+  "schema": "alpoge41-recursive-isolation-v1",
+  "scope": "nonzero integer characteristic bases; budgeted exact sign isolation; no Lean certificate"
+}
