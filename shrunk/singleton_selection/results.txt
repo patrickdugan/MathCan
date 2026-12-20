@@ -1,0 +1,29 @@
+N= 4 first=0   one=1.28568738   many=3.17230646   max c^2 gap=0
+N= 4 first=1   one=2.89279661   many=7.13768953   max c^2 gap=3.7e-10
+N= 5 first=0   one=1.80261871   many=7.13768953   max c^2 gap=3.5e-10
+N= 5 first=1   one=1.80261871   many=7.13768953   max c^2 gap=3.5e-10
+N= 6 first=0   one=1.34659303   many=3.32258511   max c^2 gap=1.3e-10
+N= 6 first=1   one=1.34659303   many=3.32258511   max c^2 gap=1.3e-10
+N= 8 first=0   one=0.94458665   many=2.33067413   max c^2 gap=4.4e-16
+N= 8 first=1   one=1.60188612   many=7.13768953   max c^2 gap=2.4e-10
+N=15 first=0   one=0.94458665   many=2.33067413   max c^2 gap=1.2e-10
+N=15 first=1   one=0.94458665   many=2.33067413   max c^2 gap=1.2e-10
+N=16 first=0   one=0.82283992   many=2.03027613   max c^2 gap=0
+N=16 first=1   one=1.11920699   many=7.13768953   max c^2 gap=3.4e-10
+N=31 first=0   one=0.82283992   many=2.03027613   max c^2 gap=1.1e-10
+N=31 first=1   one=0.82283992   many=2.03027613   max c^2 gap=1.1e-10
+N=32 first=0   one=0.77060971   many=1.90140325   max c^2 gap=4.4e-16
+N=32 first=1   one=0.91207858   many=7.13768953   max c^2 gap=2.1e-10
+24 explicit walk and correction tests, max error 6.44e-15
+Finite strategies, N=q^3, N independent branches for many
+     q   full one   full many   separated many
+    32   0.1030180   0.2706958   1.0761388
+    64   0.2980985   0.7737855   3.0792828
+   128   0.4712402   1.1998943   4.7844813
+   256   0.5855308   1.4701258   5.8703707
+   512   0.6511687   1.6214696   6.4800449
+  1024   0.6863472   1.7014566   6.8027016
+  2048   0.7045591   1.7425623   6.9686326
+  4096   0.7138250   1.7633974   7.0527676
+  8192   0.7184984   1.7738861   7.0951299
+ limit   0.7231992   1.7844224   7.1376895
