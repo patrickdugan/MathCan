@@ -1,0 +1,5 @@
+{"dot": 1593067, "lane_bits": 32, "n": 16, "pack_ns": 3725, "packed_total_ns": 4527, "peak_rss_kib": 95380, "product_and_correction_ns": 892, "repetitions": 11, "scalar_ns": 1442}
+{"dot": -2156099, "lane_bits": 32, "n": 64, "pack_ns": 10226, "packed_total_ns": 14472, "peak_rss_kib": 95452, "product_and_correction_ns": 4247, "repetitions": 11, "scalar_ns": 3696}
+{"dot": -2045901, "lane_bits": 32, "n": 256, "pack_ns": 38037, "packed_total_ns": 70537, "peak_rss_kib": 95372, "product_and_correction_ns": 32429, "repetitions": 11, "scalar_ns": 13049}
+{"dot": 17384851, "lane_bits": 32, "n": 1024, "pack_ns": 177668, "packed_total_ns": 464912, "peak_rss_kib": 95504, "product_and_correction_ns": 277439, "repetitions": 11, "scalar_ns": 53931}
+{"dot": -3963335, "lane_bits": 40, "n": 10000, "pack_ns": 1429309, "packed_total_ns": 16118790, "peak_rss_kib": 97552, "product_and_correction_ns": 14633365, "repetitions": 11, "scalar_ns": 515269}

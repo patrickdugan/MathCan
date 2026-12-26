@@ -1,0 +1,88 @@
+name: CERT-NUM-01 reference
+on:
+  pull_request:
+    paths:
+      - 'research/cert_num_01/**'
+      - '.github/workflows/cert-num-01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay deterministic receipt
+        working-directory: research/cert_num_01
+        run: |
+          set -o pipefail
+          node reference.mjs | diff -u reference_receipt.json -
+      - name: Authenticated private IX-28 source replay (optional)
+        working-directory: research/cert_num_01
+        env:
+          IX28_READ_TOKEN: ${{ secrets.IX28_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${IX28_READ_TOKEN:-}" ]; then
+            echo "::notice::Private source replay unavailable without an explicitly provisioned read-only IX28_READ_TOKEN. Local replay is recorded; hosted source replay not executed."
+            exit 0
+          fi
+          curl --fail --silent --show-error --location --max-time 45 -H "Authorization: Bearer $IX28_READ_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/patrickdugan/semaev-index-calculus/contents/paper/strategy9/ix28_certified_hadamard/receipts/certificate.json?ref=2939ef3c3392ba5db078f71aa1833b4d3dad0b28" -o /tmp/ix28-certificate.json
+          node ix28_replay.mjs /tmp/ix28-certificate.json | diff -u ix28_receipt.json -
+      - name: Reject independently perturbed ledger witnesses
+        working-directory: research/cert_num_01
+        run: |
+          set -o pipefail
+          node ix28_mutants.mjs | diff -u ix28_mutants.json -
+  ledger-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned dependency workspace and cache
+        working-directory: research/cert_num_01/lean
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          python - <<'PY'
+          import json
+          packages = {x['name'].lower(): x['rev'] for x in json.load(open('lake-manifest.json'))['packages']}
+          for k, v in {'symlean':'27d1ee4cf3ecfca6255ab19679a7850be10caa10','floatlib':'cae852a3ad458573386ec4574c0a46960fb5ac30','mathlib':'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'}.items():
+              assert packages[k] == v, (k, packages[k], v)
+          PY
+          lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum
+      - name: Check conditional ledger theorems
+        working-directory: research/cert_num_01/lean
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          /usr/bin/time -v timeout 120s lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/IX28Ledger.olean IX28Ledger.lean | tee ix28-axioms.txt
+          lake env leanchecker -v IX28Ledger
+          python - <<'PY'
+          import re
+          expected = {'fromLedger','admitted511_three_level_union','admitted511_seeded_minority','fresh511_seeded_minority'}
+          seen = {}
+          for line in open('ix28-axioms.txt'):
+              m = re.fullmatch(r"'CertNum01\.IX28\.(\w+)' depends on axioms: \[(.*)\]", line.strip())
+              if m:
+                  seen[m[1]] = set(m[2].split(', ')) if m[2] else set()
+          assert set(seen) == expected, seen
+          assert all(a <= {'propext','Classical.choice','Quot.sound'} for a in seen.values()), seen
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ix28-kernel-receipts
+          path: |
+            research/cert_num_01/lean/lake-manifest.json
+            research/cert_num_01/lean/ix28-axioms.txt

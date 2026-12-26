@@ -1,0 +1,31 @@
+{
+  "schema": "cert-num-01-v1",
+  "seed": 20261207,
+  "counts": {
+    "dot": {
+      "accepted": 64,
+      "rejected": 64
+    },
+    "residual": {
+      "accepted": 64,
+      "rejected": 64
+    },
+    "angle": {
+      "accepted": 64,
+      "rejected": 64
+    },
+    "spectral": {
+      "accepted": 64,
+      "rejected": 64
+    },
+    "affine": {
+      "accepted": 64,
+      "rejected": 64
+    }
+  },
+  "additional_assertions": 135,
+  "execution": "JavaScript BigInt finite reference",
+  "lean_kernel_checked": false,
+  "real_checkpoint_used": false,
+  "qpu_seconds": 0
+}

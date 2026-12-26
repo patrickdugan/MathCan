@@ -1,0 +1,12 @@
+{
+  "python": "3.13.5",
+  "execution": "local Linux container",
+  "memory_cgroup_max_bytes": 4294967296,
+  "rlimit_as_bytes": 6442450944,
+  "timeout_seconds_per_arm": 25,
+  "clock": "perf_counter_ns",
+  "scope": "five distinct synthetic signed input pairs; 11 repeated scalar/packed timing trials per pair",
+  "floatlib_used": false,
+  "lean_checked": false,
+  "qpu_seconds": 0
+}
