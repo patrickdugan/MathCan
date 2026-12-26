@@ -1,0 +1,7 @@
+{
+  "checks": 523,
+  "training_scrambles": 192,
+  "heldout_seed_slots": 864,
+  "arm_panels": 384,
+  "raw_sha256": "9e9738e945d169f6c3df7c7022cd11189acfe2df843dfc243ee7d46e70be1a84"
+}
