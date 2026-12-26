@@ -1,0 +1,26 @@
+{
+  "confirmation_access": 0,
+  "counts": {
+    "cancellation_cases": 3,
+    "cases": 1799,
+    "certificate_mutations_rejected": 10794,
+    "complete_decision_oracle_checks": 1794,
+    "direct_prefix_checks": 12506,
+    "direct_tail_checks": 17950,
+    "grid_cases": 1215,
+    "huge_close_base_cases": 4,
+    "invalid_inputs_rejected": 4,
+    "large_tail_certificates_only": 8,
+    "mixed_cases": 512,
+    "planted_zero_cases": 64,
+    "tail_certificates": 3598,
+    "zero_budget_controls": 1
+  },
+  "largest_stress_tail_lane_index": "248455278346253496094626421561768113341508532305920",
+  "outcomes": {
+    "complete": 1794,
+    "prefix_unresolved": 5
+  },
+  "schema": "alpoge41-mixed-dominance-v1",
+  "scope": "integer nonzero roots; exact eventual signs; finite prefix capped; no Lean certificate"
+}

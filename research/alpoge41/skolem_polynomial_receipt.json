@@ -1,0 +1,17 @@
+{
+  "confirmation_access": 0,
+  "counts": {
+    "invalid_inputs": 4,
+    "large_factored_cases": 128,
+    "large_factored_points": 1906,
+    "parity_cases": 1458,
+    "parity_points": 46656,
+    "polynomial_points": 16919,
+    "polynomials": 3125
+  },
+  "largest_planted_root": "10000000000000000000000000000000000000996",
+  "max_large_case_horner_calls": 9225,
+  "schema": "alpoge41-polynomial-sign-v1",
+  "scope": "equal-absolute-value nonzero integer roots with polynomial coefficients; nonnegative and ultimately nonnegative decisions; no Lean certificate",
+  "total_horner_calls": 657753
+}

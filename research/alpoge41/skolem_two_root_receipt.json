@@ -1,0 +1,68 @@
+{
+  "confirmation_access": 0,
+  "domain": "positive integer a,b,r,s; n >= 0",
+  "groups": {
+    "exhaustive": {
+      "case_families": {
+        "grid": 65536
+      },
+      "cases": 65536,
+      "certificate_kinds": {
+        "all": 256,
+        "denominator_no": 44784,
+        "numerator_no": 12092,
+        "same_base_no": 3840,
+        "unique": 4564
+      },
+      "max_unique_zero_index": 4,
+      "operation_counts": {
+        "crossing_probes": 167784,
+        "recurrence_terms": 243136,
+        "solver_divmods": 52732
+      },
+      "outcomes": {
+        "all": 256,
+        "none": 60716,
+        "unique": 4564
+      },
+      "rejected_mutations": {
+        "bad_exponent": 65536,
+        "bad_quotient": 65536,
+        "unknown_kind": 65536
+      }
+    },
+    "open_diagnostic": {
+      "case_families": {
+        "denominator_mismatch": 128,
+        "numerator_mismatch": 128,
+        "planted": 128,
+        "reversed": 128
+      },
+      "cases": 512,
+      "certificate_kinds": {
+        "denominator_no": 128,
+        "numerator_no": 128,
+        "unique": 256
+      },
+      "max_unique_zero_index": 95,
+      "operation_counts": {
+        "crossing_probes": 6807,
+        "recurrence_terms": 88397,
+        "solver_divmods": 18410
+      },
+      "outcomes": {
+        "none": 256,
+        "unique": 256
+      },
+      "rejected_mutations": {
+        "bad_exponent": 512,
+        "bad_quotient": 512,
+        "unknown_kind": 512
+      }
+    }
+  },
+  "invalid_domain_cases_rejected": 4,
+  "open_diagnostic_roots": 128,
+  "schema": "alpoge41-skolem-two-root-v1",
+  "scope": "exact restricted arithmetic fragment; no general Skolem algorithm or Lean verification"
+}

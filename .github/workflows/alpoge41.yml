@@ -1,0 +1,157 @@
+name: ALPOGE-41 prerequisite replay
+on:
+  pull_request:
+    paths:
+      - 'research/alpoge41/**'
+      - '.github/workflows/alpoge41.yml'
+      - 'lean-toolchain'
+  push:
+    branches:
+      - research/alpoge41
+    paths:
+      - 'research/alpoge41/**'
+      - '.github/workflows/alpoge41.yml'
+      - 'lean-toolchain'
+permissions:
+  contents: read
+jobs:
+  prerequisite-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independent CPU replay
+        run: |
+          set -euo pipefail
+          python3 research/alpoge41/audit.py --self-test
+          python3 research/alpoge41/semantic_ledger.py --self-test
+          python3 research/alpoge41/check_prerequisites.py > /tmp/alpoge41.json
+          diff -u research/alpoge41/prerequisite_receipt.json /tmp/alpoge41.json
+          python3 research/alpoge41/skolem_two_root.py > /tmp/skolem.json
+          diff -u research/alpoge41/skolem_two_root_receipt.json /tmp/skolem.json
+          python3 research/alpoge41/skolem_integer_roots.py > /tmp/skolem_integer_roots.json
+          diff -u research/alpoge41/skolem_integer_roots_receipt.json /tmp/skolem_integer_roots.json
+          python3 research/alpoge41/skolem_polynomial.py > /tmp/poly.json
+          diff -u research/alpoge41/skolem_polynomial_receipt.json /tmp/poly.json
+          python3 research/alpoge41/skolem_dominance.py > /tmp/dominance.json
+          diff -u research/alpoge41/skolem_dominance_receipt.json /tmp/dominance.json
+          python3 research/alpoge41/skolem_isolation.py > /tmp/isolation.json
+          diff -u research/alpoge41/skolem_isolation_receipt.json /tmp/isolation.json
+          python3 research/alpoge41/certificate_replay.py > /tmp/certificate.json
+          diff -u research/alpoge41/certificate_receipt.json /tmp/certificate.json
+          node --version
+          node research/alpoge41/trace_cli.mjs --self-test > /tmp/trace-checker.json
+          diff -u research/alpoge41/trace_checker_receipt.json /tmp/trace-checker.json
+          python3 research/alpoge41/trace_export.py
+          node research/alpoge41/composition_replay.mjs > /tmp/composition.json
+          diff -u research/alpoge41/composition_receipt.json /tmp/composition.json
+          node research/alpoge41/algebra_replay.mjs > /tmp/algebra.json
+          diff -u research/alpoge41/algebra_receipt.json /tmp/algebra.json
+      - name: Install Lean using repository toolchain
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check and axiom audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lean research/alpoge41/Prerequisites.lean | tee /tmp/alpoge41-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/alpoge41-axioms.txt').read_text()
+          names = {'product_zero','degree_one','relax_bound','count_monotone',
+                   'zeroWithin_iff','bounded_zero_decision','zero_divisor_control',
+                   'degree_control','bound_control','count_control','zero_control'}
+          seen = set()
+          for line in text.splitlines():
+              m = re.fullmatch(r"'Alpoge41\.([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])", line.strip())
+              if m:
+                  seen.add(m[1])
+                  axioms = {a.strip() for a in (m[2] or '').split(',') if a.strip()}
+                  assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
+          assert seen == names, (seen, names - seen)
+          print('11/11 axiom reports accepted')
+          PY
+
+      - name: Certificate core kernel and axiom audit
+        run: |
+          set -euo pipefail
+          lean research/alpoge41/CertificateCore.lean | tee /tmp/alpoge41-certificate-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/alpoge41-certificate-axioms.txt').read_text()
+          names = {'scaled_cross','propagate','up_nonneg','up_positive',
+                   'endpoints_sound','scan_sound','window_sound','product_sound',
+                   'interval_sign_sound','window_accept','window_down_accept',
+                   'window_interior_reject','window_bad_base_reject',
+                   'window_bad_order_reject','product_accept','product_inward_reject',
+                   'interval_ambiguous_reject'}
+          seen = set()
+          for line in text.splitlines():
+              m = re.fullmatch(r"'Alpoge41\.Certificate\.([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])", line.strip())
+              if m:
+                  seen.add(m[1])
+                  axioms = {a.strip() for a in (m[2] or '').split(',') if a.strip()}
+                  assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
+          assert seen == names, (seen, names - seen)
+          print('17/17 certificate core axiom reports accepted')
+          PY
+
+      - name: Trace composition kernel and axiom audit
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          tmp="$(mktemp -d)"
+          cd "$root/research/alpoge41"
+          lean -o "$tmp/CertificateCore.olean" CertificateCore.lean > /tmp/alpoge41-core-build.txt
+          LEAN_PATH="$tmp" lean TraceComposition.lean | tee /tmp/alpoge41-composition-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/alpoge41-composition-axioms.txt').read_text()
+          names = {'cover_complete','certified_cover_sound','child_up',
+                   'compressed_piece_sound','power_step_sound','power_steps_sound',
+                   'power_sound','power_accept','power_exponent_reject',
+                   'power_inward_reject','power_ratio_reject','cover_accept',
+                   'cover_gap_reject','cover_overlap_reject','cover_empty_reject'}
+          seen = set()
+          for line in text.splitlines():
+              m = re.fullmatch(r"'Alpoge41\.Certificate\.([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])", line.strip())
+              if m:
+                  seen.add(m[1])
+                  axioms = {a.strip() for a in (m[2] or '').split(',') if a.strip()}
+                  assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
+          assert seen == names, (seen, names - seen)
+          print('15/15 composition axiom reports accepted')
+          PY
+
+      - name: Trace algebra kernel and axiom audit
+        run: |
+          set -euo pipefail
+          lean research/alpoge41/TraceAlgebra.lean | tee /tmp/alpoge41-algebra-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/alpoge41-algebra-axioms.txt').read_text()
+          names = {'pascal_eval','poly_shift','eval_scale','mix_length','eval_mix',
+                   'step_eval','step_length_le','step_length_eq_drop',
+                   'term_transform','lane_transform','lane_length_le','lane_length_drop',
+                   'bernoulli_cross','block_doubles','base_power_mono','repeated_blocks',
+                   'block_remainder','envelope_dominance','selected_step_fixture',
+                   'other_step_fixture','zero_coeff_fixture','close_base_fixture','short_block_reject'}
+          seen = set()
+          for line in text.splitlines():
+              m = re.fullmatch(r"'Alpoge41\.Algebra\.([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])", line.strip())
+              if m:
+                  seen.add(m[1])
+                  axioms = {a.strip() for a in (m[2] or '').split(',') if a.strip()}
+                  assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, (m[1], axioms)
+          assert seen == names, (seen, names - seen)
+          print('23/23 trace algebra axiom reports accepted')
+          PY

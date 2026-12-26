@@ -1,0 +1,29 @@
+{
+  "confirmation_access": 0,
+  "counts": {
+    "distinct_diagnostic": 512,
+    "exhaustive": 44217,
+    "invalid_inputs_rejected": 4,
+    "planted_or_transport_checks": 576,
+    "prefix_checks": 784272,
+    "repeated_diagnostic": 256,
+    "supported_root_discovery": 135,
+    "unsupported_rejected": 954
+  },
+  "exhaustive_families": {
+    "distinct_unequal_magnitude": 32368,
+    "opposite_roots": 2312,
+    "repeated_nonzero": 4624,
+    "zero_root": 4913
+  },
+  "max_planted_or_transported_index": 96,
+  "outcomes": {
+    "both_infinite_tails": 697,
+    "empty": 38659,
+    "finite_nonempty": 5373,
+    "one_infinite_tail": 256
+  },
+  "public_diagnostic_roots": 192,
+  "schema": "alpoge41-skolem-split-integer-v1",
+  "scope": "order-two integer recurrences with split integer characteristic roots; diagnostic replay, no Lean proof"
+}
