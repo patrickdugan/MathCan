@@ -1,0 +1,19 @@
+{
+  "assertions": 109373,
+  "jordan_pairs": 220,
+  "jordan_resonant": 27,
+  "jordan_zero_pairs": 40,
+  "local_nonsemisimple": 36,
+  "noncommuting_series": 48,
+  "commuting_controls": 12,
+  "nonzero_commutators": 36,
+  "heisenberg_controls": 8,
+  "observation_cases": 64,
+  "full_observation_rank": 28,
+  "subset_checks": 960,
+  "submodularity_checks": 21760,
+  "scalar_recurrence": 72,
+  "characteristic_cancellation": 112,
+  "monomial_recurrence": 72,
+  "mutations": 40
+}

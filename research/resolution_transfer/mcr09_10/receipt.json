@@ -1,0 +1,19 @@
+{
+  "assertions": 6808,
+  "degeneration": {
+    "cases": 81,
+    "full_simplex": 18,
+    "proper_skeleton": 63,
+    "boundary_entries": 46353
+  },
+  "cohomology": {
+    "cases": 79,
+    "complex_field_pairs": 36,
+    "exact": 36,
+    "closed_nonexact": 25,
+    "nonclosed": 18,
+    "cycle_witnesses": 43,
+    "triangle_witnesses": 18,
+    "torsion_controls": 3
+  }
+}

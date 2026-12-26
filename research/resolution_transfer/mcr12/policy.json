@@ -1,0 +1,142 @@
+{
+  "version": "MCR12-5",
+  "scope": "public raw research corpus; no evaluation admission",
+  "groups": {
+    "valuation_geometry": [
+      "valuation_chambers",
+      "monomial_chart",
+      "monomial_integrability",
+      "rational_valuation_chambers",
+      "weighted_polynomial_zeta",
+      "positive_newton_integral",
+      "valuation_projective_gluing",
+      "higher_dimensional_positive_newton"
+    ],
+    "finite_characteristic": [
+      "hasse_translation",
+      "padic_cancellation",
+      "truncated_hasse_translation"
+    ],
+    "gluing_topology": [
+      "finite_gluing",
+      "normal_crossing_incidence",
+      "finite_cech_cocycle",
+      "integral_cycle_lattice"
+    ],
+    "termination": [
+      "auxiliary_plateau_rank"
+    ],
+    "matrix_geometry": [
+      "zero_product_stratum",
+      "nonzero_rank_one_target",
+      "matrix_product_origin",
+      "completed_zero_product_stratum",
+      "shared_weight_2x2_power",
+      "symmetric_shared_weight_power",
+      "independent_rank_one_chain",
+      "shared_rank_one_power",
+      "full_rank_latent_power",
+      "nilpotent_jordan_power",
+      "nonzero_exact_fit_stratum",
+      "semisimple_residual_power",
+      "latent_residual_identity",
+      "rank_one_residual_return",
+      "finite_spectral_reconstruction",
+      "nonsemisimple_jordan_pair",
+      "nonsemisimple_power_local",
+      "noncommuting_layer_series",
+      "intermediate_gauge_observation",
+      "nonlinear_scalar_recurrence",
+      "nonlinear_monomial_recurrence",
+      "recurrent_mutation_control",
+      "invertible_power_schedule",
+      "periodic_sensor_schedule",
+      "singular_power_schedule_obstruction"
+    ]
+  },
+  "provisional_routing": {
+    "valuation_geometry": "train_source_candidate",
+    "finite_characteristic": "train_source_candidate",
+    "termination": "train_source_candidate",
+    "gluing_topology": "development_source_candidate",
+    "matrix_geometry": "cross_domain_transfer_source_only"
+  },
+  "registry": [
+    {
+      "path": "raw_fixtures.jsonl",
+      "git_blob_sha": "513d7111a8e79920adcdb0a78ad75b99fd56f300"
+    },
+    {
+      "path": "mcr02_03/raw_fixtures.jsonl",
+      "git_blob_sha": "1b5927aa197f48e4d647f7f6998493d2c44d7d1a"
+    },
+    {
+      "path": "mcr03b_06/raw_fixtures.jsonl",
+      "git_blob_sha": "bb955e9ba218a4df60ff393835c12cee56994a02"
+    },
+    {
+      "path": "mcr07_08/raw_fixtures.jsonl",
+      "git_blob_sha": "27d8780b6757fe7535139485b37bc8a929aa1b07"
+    },
+    {
+      "path": "mcr09_10/raw_fixtures.jsonl",
+      "git_blob_sha": "81d501439c4142265d52393e0ce87187e1642bea"
+    },
+    {
+      "path": "mcr09_10/integral_fixtures.jsonl",
+      "git_blob_sha": "74b8e385016386d803406e31d129d0ecfc2d240e"
+    },
+    {
+      "path": "mcr11/raw_fixtures.jsonl",
+      "git_blob_sha": "8315db0568ff27cce359f6cf5fcf4610ca13c171"
+    },
+    {
+      "path": "mcr11b_c/raw_fixtures.jsonl",
+      "git_blob_sha": "62b9cf41ea9da17deaf49bd8ba4cc0ff8216835a"
+    },
+    {
+      "path": "mcr11d_f/raw_fixtures.jsonl",
+      "git_blob_sha": "ee99e27810a6b1d0539888af75047fe4cf4fe4ec"
+    },
+    {
+      "path": "mcr13/raw_fixtures.jsonl",
+      "git_blob_sha": "8f6ff0a58c65c329b86b33ac94b70314cad1c00b"
+    },
+    {
+      "path": "mcr14/raw_fixtures.jsonl",
+      "git_blob_sha": "972e69d2b0b1260c0b3f794265635196895b9f9d"
+    },
+    {
+      "path": "mcr15_19/raw_fixtures.jsonl",
+      "git_blob_sha": "c94b0e6424a114a61308df33ab906add96b66115"
+    },
+    {
+      "path": "mcr20/raw_fixtures.jsonl",
+      "git_blob_sha": "a5e786f3aa6a2e0b2e5cf7b056ac66448a850f4f"
+    }
+  ],
+  "lean_files": [
+    "ResolutionTransfer.lean",
+    "mcr02_03/CertificateSkeleton.lean",
+    "mcr03b_06/NewtonRays.lean",
+    "mcr07_08/AuxiliaryNewton.lean",
+    "mcr09_10/Cocycle.lean",
+    "mcr11/Factorization.lean",
+    "mcr11b_c/SharedWeights.lean",
+    "mcr11d_f/Jordan.lean",
+    "mcr13/NonzeroTarget.lean",
+    "mcr14/ResidualPower.lean",
+    "mcr14/FiniteSpectral.lean",
+    "mcr15_19/RecurrentMutation.lean",
+    "mcr20/PowerSchedule.lean"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "notes": [
+    "No public raw or proof row is confirm-eligible. Group by mechanism, dependencies, and normalized templates before any fresh benchmark; this routing is a proposal, not a frozen evaluation split.",
+    "Cross-family overlaps and supplemental targets must stay together; no random-row evaluation. Mechanism groups are broad but not a proof of semantic deduplication."
+  ]
+}

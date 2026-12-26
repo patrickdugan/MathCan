@@ -1,0 +1,30 @@
+{
+  "assertions": 3137,
+  "ranking": {
+    "fixtures": 72,
+    "feasible": 24,
+    "plateau_cycle": 24,
+    "primary_increase": 24,
+    "spurious_visible_cycles": 42,
+    "exhaustive_graphs": 1536,
+    "exhaustive_feasible": 45,
+    "exhaustive_plateau_cycle": 659,
+    "exhaustive_primary_increase": 832
+  },
+  "newton": {
+    "fixtures": 56,
+    "by_dimension": {
+      "3": 27,
+      "4": 29
+    },
+    "lp_bases": 4015,
+    "chamber_bases": 12303,
+    "nonempty_full_chambers": 150,
+    "critical_orders": {
+      "1": 38,
+      "2": 14,
+      "3": 3,
+      "4": 1
+    }
+  }
+}

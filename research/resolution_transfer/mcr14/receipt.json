@@ -1,0 +1,27 @@
+{
+  "assertions": 194065,
+  "split_spectrum": 120,
+  "invertible_split": 60,
+  "singular_split": 60,
+  "real_thresholds": 108,
+  "unresolved_zero_blocks": 12,
+  "rank_one": 90,
+  "latent_identity": 36,
+  "real_compatible_latent": 36,
+  "latent_jacobians": 36,
+  "finite_reconstruction": 24,
+  "orders": {
+    "1": 97,
+    "2": 6,
+    "3": 5
+  },
+  "resonant_split": 39,
+  "by_latent_k": {
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "6": 6,
+    "8": 6,
+    "12": 6
+  }
+}

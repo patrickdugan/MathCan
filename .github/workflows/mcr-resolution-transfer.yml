@@ -1,0 +1,105 @@
+name: MCR resolution transfer
+on:
+  pull_request:
+    paths:
+      - 'research/resolution_transfer/**'
+      - '.github/workflows/mcr-resolution-transfer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce finite receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/resolution_transfer/generate.mjs > /tmp/mcr01.jsonl
+          cmp /tmp/mcr01.jsonl research/resolution_transfer/raw_fixtures.jsonl
+          node research/resolution_transfer/mcr02_03/generate.mjs > /tmp/mcr0203.jsonl 2> /tmp/mcr0203-receipt.json
+          cmp /tmp/mcr0203.jsonl research/resolution_transfer/mcr02_03/raw_fixtures.jsonl
+          cmp /tmp/mcr0203-receipt.json research/resolution_transfer/mcr02_03/receipt.json
+          node research/resolution_transfer/mcr03b_06/generate.mjs > /tmp/mcr03b_06.jsonl 2> /tmp/mcr03b_06.json
+          cmp /tmp/mcr03b_06.jsonl research/resolution_transfer/mcr03b_06/raw_fixtures.jsonl
+          cmp /tmp/mcr03b_06.json research/resolution_transfer/mcr03b_06/receipt.json
+          node research/resolution_transfer/mcr07_08/generate.mjs > /tmp/mcr07_08.jsonl 2> /tmp/mcr07_08.json
+          cmp /tmp/mcr07_08.jsonl research/resolution_transfer/mcr07_08/raw_fixtures.jsonl
+          cmp /tmp/mcr07_08.json research/resolution_transfer/mcr07_08/receipt.json
+          node research/resolution_transfer/mcr09_10/generate.mjs > /tmp/mcr09_10.jsonl 2> /tmp/mcr09_10.json
+          cmp /tmp/mcr09_10.jsonl research/resolution_transfer/mcr09_10/raw_fixtures.jsonl
+          cmp /tmp/mcr09_10.json research/resolution_transfer/mcr09_10/receipt.json
+          node research/resolution_transfer/mcr09_10/integral_torsion.mjs > /tmp/mcr09_10_integral.jsonl 2> /tmp/mcr09_10_integral.json
+          cmp /tmp/mcr09_10_integral.jsonl research/resolution_transfer/mcr09_10/integral_fixtures.jsonl
+          cmp /tmp/mcr09_10_integral.json research/resolution_transfer/mcr09_10/integral_receipt.json
+          node research/resolution_transfer/mcr11/generate.mjs > /tmp/mcr11.jsonl 2> /tmp/mcr11.json
+          cmp /tmp/mcr11.jsonl research/resolution_transfer/mcr11/raw_fixtures.jsonl
+          cmp /tmp/mcr11.json research/resolution_transfer/mcr11/receipt.json
+          node research/resolution_transfer/mcr11b_c/generate.mjs > /tmp/mcr11bc.jsonl 2> /tmp/mcr11bc.json
+          cmp /tmp/mcr11bc.jsonl research/resolution_transfer/mcr11b_c/raw_fixtures.jsonl
+          cmp /tmp/mcr11bc.json research/resolution_transfer/mcr11b_c/receipt.json
+          node research/resolution_transfer/mcr11d_f/generate.mjs > /tmp/mcr11df.jsonl 2> /tmp/mcr11df.json
+          cmp /tmp/mcr11df.jsonl research/resolution_transfer/mcr11d_f/raw_fixtures.jsonl
+          cmp /tmp/mcr11df.json research/resolution_transfer/mcr11d_f/receipt.json
+          node research/resolution_transfer/mcr13/generate.mjs > /tmp/mcr13.jsonl 2> /tmp/mcr13.json
+          cmp /tmp/mcr13.jsonl research/resolution_transfer/mcr13/raw_fixtures.jsonl
+          cmp /tmp/mcr13.json research/resolution_transfer/mcr13/receipt.json
+          node research/resolution_transfer/mcr14/generate.mjs > /tmp/mcr14.jsonl 2> /tmp/mcr14.json
+          cmp /tmp/mcr14.jsonl research/resolution_transfer/mcr14/raw_fixtures.jsonl
+          cmp /tmp/mcr14.json research/resolution_transfer/mcr14/receipt.json
+          node research/resolution_transfer/mcr15_19/generate.mjs > /tmp/mcr15_19.jsonl 2> /tmp/mcr15_19.json
+          cmp /tmp/mcr15_19.jsonl research/resolution_transfer/mcr15_19/raw_fixtures.jsonl
+          cmp /tmp/mcr15_19.json research/resolution_transfer/mcr15_19/receipt.json
+          node research/resolution_transfer/mcr20/generate.mjs > /tmp/mcr20.jsonl 2> /tmp/mcr20.json
+          cmp /tmp/mcr20.jsonl research/resolution_transfer/mcr20/raw_fixtures.jsonl
+          cmp /tmp/mcr20.json research/resolution_transfer/mcr20/receipt.json
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check isolated Lean candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          mkdir -p /tmp/mcr-lean
+          lean research/resolution_transfer/ResolutionTransfer.lean | tee /tmp/mcr-lean/mcr01.txt
+          lean research/resolution_transfer/mcr02_03/CertificateSkeleton.lean | tee /tmp/mcr-lean/mcr0203.txt
+          lean research/resolution_transfer/mcr03b_06/NewtonRays.lean | tee /tmp/mcr-lean/mcr03b_06.txt
+          lean research/resolution_transfer/mcr07_08/AuxiliaryNewton.lean | tee /tmp/mcr-lean/mcr07_08.txt
+          lean research/resolution_transfer/mcr09_10/Cocycle.lean | tee /tmp/mcr-lean/mcr09_10.txt
+          lean research/resolution_transfer/mcr11/Factorization.lean | tee /tmp/mcr-lean/mcr11.txt
+          lean research/resolution_transfer/mcr11b_c/SharedWeights.lean | tee /tmp/mcr-lean/mcr11bc.txt
+          lean research/resolution_transfer/mcr11d_f/Jordan.lean | tee /tmp/mcr-lean/mcr11df.txt
+          lean research/resolution_transfer/mcr13/NonzeroTarget.lean | tee /tmp/mcr-lean/mcr13.txt
+          lean research/resolution_transfer/mcr14/ResidualPower.lean | tee /tmp/mcr-lean/mcr14-general.txt
+          lean research/resolution_transfer/mcr14/FiniteSpectral.lean | tee /tmp/mcr-lean/mcr14-finite.txt
+          lean research/resolution_transfer/mcr15_19/RecurrentMutation.lean | tee /tmp/mcr-lean/mcr15_19.txt
+          lean research/resolution_transfer/mcr20/PowerSchedule.lean | tee /tmp/mcr-lean/mcr20.txt
+          if grep -E 'sorryAx|uses.*sorry' /tmp/mcr-lean/*.txt; then exit 1; fi
+      - name: Build MCR-12 proof-state corpus and gate axiom reports
+        run: bash research/resolution_transfer/mcr12/replay.sh
+      - name: Run public-source Lean reconstruction smoke and rejection gates
+        run: node research/resolution_transfer/mcr21/reconstruct.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mcr-resolution-receipts
+          path: |
+            /tmp/mcr0203-receipt.json
+            /tmp/mcr03b_06.json
+            /tmp/mcr07_08.json
+            /tmp/mcr09_10.json
+            /tmp/mcr09_10_integral.json
+            /tmp/mcr11.json
+            /tmp/mcr11bc.json
+            /tmp/mcr11df.json
+            /tmp/mcr13.json
+            /tmp/mcr14.json
+            /tmp/mcr15_19.json
+            /tmp/mcr20.json
+            /tmp/mcr21/
+            /tmp/mcr12/
+            /tmp/mcr-lean/

@@ -1,0 +1,41 @@
+# MCR-14: residual recurrent powers, spectral resonance, and latent identity returns
+
+2026-12-07. Original derivations and finite mathematical exercises for MathCan. The matrix-power differential and semisimple spectral coordinates are standard tools. We use them to construct exact local squared-loss comparisons under stated hypotheses, not claim novelty or native-transformer transfer. No upstream Resolution code is used.
+
+## 1. Matrix-power map at a semisimple base
+
+Let B=I+A, k>=2, B0 a real semisimple matrix (diagonalizable over C), M=B0^k and K=||B^k-M||_F². Integrate over sufficiently small full real parameter neighborhoods with density bounded above and below by positive constants. Let distinct complex eigenvalues of B0 be mu, with multiplicities m_mu. Let z=m_0 (zero if absent). The differential DP_B(H)=sum_{j=0..k-1}B^j H B^(k-1-j). In an eigenbasis the coefficient of H_ij is the divided difference (mu_i^k-mu_j^k)/(mu_i-mu_j) for distinct eigenvalues and k*mu_i^(k-1) for equal eigenvalues. Thus the real derivative rank (equal to the rank after complexification) is
+L = sum_{mu!=0} m_mu² + sum_{mu^k != nu^k} m_mu*m_nu
+where the second sum is ordered. Its nullity is z²+sum_{mu!=nu,mu^k=nu^k}m_mu*m_nu. These formulas are characteristic-zero; finite-field checks choose nonzero k modulo the prime and verify no extra resonance for real split spectra.
+
+### Local coordinate comparison (including resonant mixing)
+
+Group the complex eigenspaces by alpha=mu^k, and let M_alpha=alpha I on each target group. Near B0 there is a local analytic chart B=S diag(B_alpha) S^(-1), S=I+Z, where Z is off-block for the target grouping and B_alpha unrestricted within each group. The map's differential at Z=0,B_alpha=B0_alpha sends variations to block-diagonal variations and [Z,B0] across groups; it is invertible because all eigenvalues in distinct target groups differ. The analytic inverse function theorem proves the chart. For a real B0 with nonreal eigenvalues, choose conjugation-compatible eigenspace bases; complex conjugation permutes the blocks and the coordinates. Restrict the analytic chart and invertible differential to the fixed real subspace (or use real analytic IFT there). Complex Frobenius coordinates are used only via equivalence of finite-dimensional real norms under the fixed basis change.
+
+Put X_alpha=B_alpha^k-alpha I. The output residual is S diag(alpha I+X_alpha) S^(-1)-M. As a function of independent Z and X_alpha, its derivative at zero is invertible: on diagonal blocks it is X, on cross blocks [Z,M] with distinct alpha. Hence the norm of the residual is comparable to ||Z||+||X|| locally (use the IFT and uniform derivative bounds in a smaller neighborhood). Squared norms are comparable to ||Z||²+sum ||X_alpha||².
+
+For each nonzero alpha, subdivide its block by the distinct eigenvalues mu. Repeat the analytic conjugacy chart B_alpha=T diag(mu I+Y_mu) T^(-1), with T=I+off-block coordinates. Since alpha I is scalar, X_alpha=T diag((mu I+Y_mu)^k-alpha I) T^(-1). Each inner power map has invertible differential k*mu^(k-1) times identity; hence its norm is comparable to ||Y_mu||. T and its inverse are bounded. The inner conjugation coordinates are free, even when two distinct mu have equal powers. With the same real-structure restriction, the number of real regular squares is the sum of complex block dimensions, plus cross-target-group dimensions, precisely L. On the zero target group the semisimple base is the zero matrix; its residual is an unrestricted real z-by-z power C^k. Thus in a real analytic coordinate chart
+K ~ ||regular_coordinates||² + ||C^k||_F²
+with free smooth variables and uniformly bounded positive volume Jacobian. Empty zero block means no residual. This proves a local comparison, rather than inferring the loss from Hessian rank alone.
+
+When z=0, lambda=L/2 and divergence order 1. For z>0 add L/2 to the real local threshold of the z-by-z matrix power at zero, retaining the residual divergence order. Justification: on nested product neighborhoods the heat integrals factor, with regular part comparable to t^(-L/2); Mellin integration gives the sum rule (as in MCR-11B). In the covered z=1 case the residual threshold is 1/(2k), order 1. For z=2 use MCR-11C's real formula min(3/[2(k-1)],2/k), order 2 for k=2,3; order 3 for k=4; order 1 for k>=5. For z>=3 the residual threshold is left unspecified. All thresholds refer to real divergence, not meromorphic continuation.
+
+Example B0=diag(1,-1), even k: L=2, lambda=1, order 1, with two free conjugation directions. Odd k: L=4, lambda=2, order 1. At A=0 (B=I), L=d² and lambda=d²/2 for every fixed k>=2; the identity shift prevents the nilpotent high-order degeneracy at that base.
+
+## 2. Low-rank residual identity
+
+For full-column-rank U (d x r) and full-row-rank V (r x d), define C=VU. The polynomial identity
+(I+UV)^k-I = U g_k(C) V,  g_k(t)=sum_{j=0..k-1} binom(k,j+1)t^j
+follows by binomial expansion and (UV)^j=U(VU)^(j-1)V for j>=1. Full ranks provide bounded left/right inverses, so the loss at identity is locally comparable to ||g_k(C)||². The latent map is a submersion, since dV can produce any prescribed dC by using a left inverse of U. Therefore this latent loss determines the local threshold at an exact fit.
+
+Over characteristic zero the scalar polynomial g_k has k-1 simple roots mu=zeta-1 for nontrivial k-th roots of unity zeta (g_k(0)=k). Hence g_k(C)=0 implies C is semisimple with only those roots, by its minimal polynomial. Conversely every such C is a zero. For real C multiplicities of conjugate roots must agree. The polynomial derivative in an eigenbasis has diagonal coefficient g'_k(mu)!=0 within one root space, and zero divided differences across different roots. A local conjugacy chart split by distinct roots gives a norm comparison to regular block variations only, with free off-block conjugations, since the target is zero. Its real derivative rank is L=sum_mu m_mu², and lambda=L/2, order 1. For odd k there is no real scalar root, and a real exact-fit C has even dimension. For even k the only real root is -2; the remaining roots are nonreal conjugate pairs. Thus the real full-rank r=1 identity return occurs only at even k and C=-2. No claim is made about arbitrary nonidentity targets or rank-deficient factors via this submersion argument.
+
+### Rank-one zero-factor and resonant controls
+
+For u,v in R^d the loss ||(I+uv^T)^k-I||² equals ||u||²||v||²*g_k(v^T u)². At both factors zero or exactly one zero, g_k(0)=k stays bounded away from zero, giving the MCR-11 outer-product thresholds: d/2 and order 2 at both zero, d/2 and order 1 at exactly one zero. At both nonzero with overlap -2 and even k, the simple root yields lambda=1/2 and order 1. At overlap -2 and odd k the loss is nonzero and the local integral is finite for every real s. This shows how the residual identity changes singular geometry compared with the nilpotent power of an unshifted low-rank matrix.
+
+## 3. Finite evidence and fresh source tasks
+
+The generator checks 120 real split spectral types in F_65521; it computes the entire derivative rank by exact elimination, compares it to divided differences, and verifies explicit resonant conjugations that preserve the target. It checks 36 full-rank latent identity-return types in F_97 with roots of unity, exact submersion and full V-derivative ranks. Those root-index multiplicities are invariant under complex conjugation, specifying admissible real semisimple types independently of the finite-field matrices. It also checks 90 rank-one residual identities and creates 24 separately enumerated integer spectral reconstruction records. The field experiments are not real analytic proofs. In particular zero-block sizes beyond the MCR-11C scope remain unresolved, and no native weights or nonlinear recurrent architecture are tested.
+
+Run node research/resolution_transfer/mcr14/generate.mjs > /tmp/mcr14.jsonl 2> /tmp/mcr14.json and compare archived files. All 270 records remain raw, public, unpartitioned and evaluation-ineligible. The fresh reconstruction templates are independently generated source exercises, not sealed held-out evaluation. Closed Lean certificates check the integer counting arithmetic only; general matrix rank, polynomial spectral charts and integrals remain written proofs outside Lean.

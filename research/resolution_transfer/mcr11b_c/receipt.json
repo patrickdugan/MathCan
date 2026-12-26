@@ -1,0 +1,20 @@
+{
+  "assertions": 9601,
+  "origin_cases": 216,
+  "strata_cases": 264,
+  "prior_covered": 208,
+  "prior_unresolved_closed": 56,
+  "origin_orders": {
+    "1": 147,
+    "2": 69
+  },
+  "strata_orders": {
+    "1": 224,
+    "2": 40
+  },
+  "recurrent_cases": 11,
+  "matrix_power_checks": 891,
+  "derivative_checks": 132,
+  "symmetric_cases": 42,
+  "angular_polynomial_checks": 539
+}

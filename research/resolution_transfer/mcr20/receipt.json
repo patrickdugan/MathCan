@@ -1,0 +1,11 @@
+{
+  "assertions": 12577,
+  "invertible_reconstruction": 96,
+  "periodic_schedules": 80,
+  "periodic_subset_checks": 11840,
+  "unidentifiable_schedules": 16,
+  "multi_site_optima": 2,
+  "greedy_cost_losses": 27,
+  "singular_controls": 16,
+  "bezout_negative_coefficients": 85
+}
