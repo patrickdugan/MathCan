@@ -1,0 +1,266 @@
+{
+  "field": 2,
+  "seed": "0x937e52a1",
+  "maskSampler": "deterministic elementary row additions; not uniform",
+  "checked": 48,
+  "correctness": 96,
+  "centralChecks": 48,
+  "cases": [
+    {
+      "counts": [
+        2,
+        0
+      ],
+      "width": 4,
+      "commutantDimension": 4,
+      "encodedDims": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "operatorSchmidtRanks": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "projectorRanks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "counts": [
+        1,
+        1
+      ],
+      "width": 4,
+      "commutantDimension": 2,
+      "encodedDims": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "operatorSchmidtRanks": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "projectorRanks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "counts": [
+        3,
+        0
+      ],
+      "width": 6,
+      "commutantDimension": 9,
+      "encodedDims": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "operatorSchmidtRanks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "projectorRanks": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "counts": [
+        2,
+        1
+      ],
+      "width": 6,
+      "commutantDimension": 5,
+      "encodedDims": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "operatorSchmidtRanks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "projectorRanks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "counts": [
+        2,
+        2
+      ],
+      "width": 8,
+      "commutantDimension": 8,
+      "encodedDims": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "operatorSchmidtRanks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "projectorRanks": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "counts": [
+        4,
+        2
+      ],
+      "width": 12,
+      "commutantDimension": 20,
+      "encodedDims": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "operatorSchmidtRanks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "projectorRanks": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "counts": [
+        1,
+        7
+      ],
+      "width": 16,
+      "commutantDimension": 50,
+      "encodedDims": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "operatorSchmidtRanks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "projectorRanks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "counts": [
+        4,
+        4
+      ],
+      "width": 16,
+      "commutantDimension": 32,
+      "encodedDims": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "operatorSchmidtRanks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "projectorRanks": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    }
+  ]
+}

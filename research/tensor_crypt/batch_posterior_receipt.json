@@ -1,0 +1,14 @@
+{
+  "field": 2,
+  "totalMatrices": 65536,
+  "invertibleMasks": 20160,
+  "consistentMasksRepeatedTypes": 6,
+  "consistentMasksMixedTypes": 1,
+  "distinctFirstLaneSubspaces": 3,
+  "orderedDecompositions": 6,
+  "firstLaneMultiplicity": [
+    2,
+    2,
+    2
+  ]
+}

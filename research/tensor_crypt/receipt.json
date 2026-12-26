@@ -1,0 +1,22 @@
+{
+  "seed": "0x1badf00d",
+  "fields": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "programs": 64,
+  "pathChecks": 2688,
+  "queries": 1224,
+  "gaugeChecks": 64,
+  "branchRankChecks": 576,
+  "exactGL2GroupSize": 6,
+  "exactDrawsPerDistribution": 36,
+  "exactDistinctTranscripts": 36,
+  "exactDistributionEqual": true,
+  "projectedChecks": 16,
+  "projectedDistinguishes": 6,
+  "singularChecks": 16,
+  "singularDistinguishes": 6
+}

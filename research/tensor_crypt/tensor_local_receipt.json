@@ -1,0 +1,151 @@
+{
+  "field": 2,
+  "localGroupSize": 216,
+  "rankOneCount": 27,
+  "orbitSizes": [
+    108,
+    54
+  ],
+  "orbitMultiplicities": [
+    2,
+    4
+  ],
+  "flattened": 162,
+  "pencilChecks": 162,
+  "allOrbitChecks": 256,
+  "classes": [
+    {
+      "representative": 0,
+      "size": 1,
+      "tensorRank": 0,
+      "flatteningRanks": [
+        0,
+        0,
+        0
+      ],
+      "pencilRanks": "0,0,0"
+    },
+    {
+      "representative": 1,
+      "size": 27,
+      "tensorRank": 1,
+      "flatteningRanks": [
+        1,
+        1,
+        1
+      ],
+      "pencilRanks": "0,1,1"
+    },
+    {
+      "representative": 6,
+      "size": 18,
+      "tensorRank": 2,
+      "flatteningRanks": [
+        1,
+        2,
+        2
+      ],
+      "pencilRanks": "0,2,2"
+    },
+    {
+      "representative": 18,
+      "size": 18,
+      "tensorRank": 2,
+      "flatteningRanks": [
+        2,
+        1,
+        2
+      ],
+      "pencilRanks": "1,1,1"
+    },
+    {
+      "representative": 20,
+      "size": 18,
+      "tensorRank": 2,
+      "flatteningRanks": [
+        2,
+        2,
+        1
+      ],
+      "pencilRanks": "1,1,1"
+    },
+    {
+      "representative": 22,
+      "size": 54,
+      "tensorRank": 3,
+      "flatteningRanks": [
+        2,
+        2,
+        2
+      ],
+      "pencilRanks": "1,2,2"
+    },
+    {
+      "representative": 24,
+      "size": 108,
+      "tensorRank": 2,
+      "flatteningRanks": [
+        2,
+        2,
+        2
+      ],
+      "pencilRanks": "1,1,2"
+    },
+    {
+      "representative": 107,
+      "size": 12,
+      "tensorRank": 3,
+      "flatteningRanks": [
+        2,
+        2,
+        2
+      ],
+      "pencilRanks": "2,2,2"
+    }
+  ],
+  "degreeResults": [
+    {
+      "degree": 0,
+      "monomials": 1,
+      "possible": false,
+      "dualPoints": [
+        129,
+        104
+      ]
+    },
+    {
+      "degree": 1,
+      "monomials": 9,
+      "possible": false,
+      "dualPoints": [
+        129,
+        241,
+        24,
+        104
+      ]
+    },
+    {
+      "degree": 2,
+      "monomials": 37,
+      "possible": true,
+      "polynomialSupport": [
+        0,
+        24,
+        36,
+        66,
+        129
+      ]
+    }
+  ],
+  "matchedPencilChecks": 384,
+  "defectChecks": 384,
+  "matchedPencilRankProfile": [
+    4,
+    4,
+    4
+  ],
+  "defectRanks": [
+    0,
+    2
+  ]
+}
