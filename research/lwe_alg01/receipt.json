@@ -1,0 +1,85 @@
+{
+  "scope": "abstract homogeneous contraction maps only; no decoding or real cryptographic data",
+  "shadow": [
+    {
+      "n": 3,
+      "D": 4,
+      "q": 5,
+      "monomials": 15,
+      "nonempty_shifted_families": 31,
+      "inequalities": 62,
+      "min_ratio": {
+        "2": 1.7320508075688774,
+        "3": 1.414213562373095
+      }
+    },
+    {
+      "n": 3,
+      "D": 5,
+      "q": 5,
+      "monomials": 18,
+      "nonempty_shifted_families": 45,
+      "inequalities": 135,
+      "min_ratio": {
+        "2": 1.9331820449317625,
+        "3": 1.7411011265922485,
+        "4": 1.0456395525912732
+      }
+    },
+    {
+      "n": 2,
+      "D": 6,
+      "q": 7,
+      "monomials": 7,
+      "nonempty_shifted_families": 7,
+      "inequalities": 28,
+      "min_ratio": {
+        "2": 2.0800838230519045,
+        "3": 2,
+        "4": 1.7099759466766973,
+        "5": 1.3480061545972775
+      }
+    }
+  ],
+  "scalar_checks": 2304,
+  "roots": [
+    3,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    14
+  ],
+  "support": [
+    {
+      "occupied_components": 1,
+      "dimension": 5,
+      "single_row_rank": 2,
+      "eight_shift_rank": 2,
+      "three_direction_control_rank": 5
+    },
+    {
+      "occupied_components": 2,
+      "dimension": 10,
+      "single_row_rank": 4,
+      "eight_shift_rank": 4,
+      "three_direction_control_rank": 10
+    },
+    {
+      "occupied_components": 4,
+      "dimension": 20,
+      "single_row_rank": 8,
+      "eight_shift_rank": 8,
+      "three_direction_control_rank": 20
+    },
+    {
+      "occupied_components": 8,
+      "dimension": 40,
+      "single_row_rank": 16,
+      "eight_shift_rank": 16,
+      "three_direction_control_rank": 40
+    }
+  ]
+}
