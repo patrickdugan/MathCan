@@ -1,0 +1,58 @@
+{
+  "id": "LTS-GYM-05",
+  "frozen": {
+    "dataset_sha256": "f4e57845fcfa041e42ae1f996b30a14bc47dfc476bfa12c768462fe99e2f657e",
+    "tasks": 4,
+    "families": [
+      "mixed_signed_roots",
+      "repeated_signed_roots",
+      "sparse_weighted",
+      "phase_shifted_poly"
+    ],
+    "arms": [
+      "bare",
+      "verify",
+      "fit",
+      "retrieve"
+    ],
+    "seed": 0,
+    "max_calls": 20,
+    "max_completion_tokens": 4096,
+    "per_call_cap": 512,
+    "prior_files_sha256": {
+      "original": "a5ef59d6a0499d5764d25f6af58f36276399384c32599a81e1435b42fe542d73",
+      "confirm": "9df971f0ddfd2a1f716d8b6ff56679e2b351e62f161e0c34125750d701d64430",
+      "previous_fresh": "042c3537668e9be0d59227496f163c4ed9c940977e620b3ecc110c087da8fdd9"
+    },
+    "model_requested": "inkling-2-mini"
+  },
+  "baseline": {
+    "every": {
+      "success": 4,
+      "n": 4,
+      "mean_terms": 19,
+      "mean_verifier_calls": 4.75,
+      "mean_cpu_ms": 1.3907272499999999
+    },
+    "overdetermined": {
+      "success": 4,
+      "n": 4,
+      "mean_terms": 21,
+      "mean_verifier_calls": 1,
+      "mean_cpu_ms": 0.628492
+    },
+    "modular_atoms_only": {
+      "success": 4,
+      "n": 4,
+      "mean_terms": 19,
+      "mean_verifier_calls": 1,
+      "mean_cpu_ms": 1.42377625
+    }
+  },
+  "live": {},
+  "live_attempted": true,
+  "real_model_calls": 0,
+  "successful_model_responses": 0,
+  "lean_compiled": false,
+  "status": "blocked_preflight:HTTPError"
+}
