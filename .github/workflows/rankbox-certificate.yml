@@ -1,0 +1,29 @@
+name: Rank-box certificate kernel audit
+on:
+  pull_request:
+    paths:
+      - 'MathCan/RankBoxCertificate.lean'
+      - '.github/workflows/rankbox-certificate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Check kernel and transitive axioms
+        run: |
+          set -euo pipefail
+          lake env lean MathCan/RankBoxCertificate.lean | tee rankbox-axioms.txt
+          if grep -Eq 'sorryAx|ofReduceBool' rankbox-axioms.txt; then
+            exit 1
+          fi
