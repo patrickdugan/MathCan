@@ -1,0 +1,90 @@
+[
+  {
+    "repo": "microsoft/Nova",
+    "commit": "01b1e2d662a847ed7029770ecbaf6687398899dd",
+    "path": "src/provider/mod.rs",
+    "blob": "064ef9951e0cd59d21a2e0c5a15cb30c06d14c34",
+    "anchors": [
+      "type CE = HyperKZGCommitmentEngine<Self>;",
+      "type CE = PedersenCommitmentEngine<Self>;",
+      "type GE = bn256::Point;"
+    ],
+    "finding": "Provider selects EC-group commitment engines; hash transcript does not replace binding assumption."
+  },
+  {
+    "repo": "microsoft/Nova",
+    "commit": "01b1e2d662a847ed7029770ecbaf6687398899dd",
+    "path": "src/provider/pedersen.rs",
+    "blob": "9eba020ad57f849e9478118caad30c0e94b90fcd",
+    "anchors": [
+      "E::GE: DlogGroupExt",
+      "E::GE::vartime_multiscalar_mul(v, &ck.ck[..v.len()])"
+    ],
+    "finding": "Pedersen vector commitment binding relies on group discrete-log hardness."
+  },
+  {
+    "repo": "microsoft/Nova",
+    "commit": "01b1e2d662a847ed7029770ecbaf6687398899dd",
+    "path": "src/provider/hyperkzg.rs",
+    "blob": "1da0f83b2b4665663ed558cb4aa0d325a90a8e7a",
+    "anchors": [
+      "pub struct CommitmentEngine<E: Engine>",
+      "pub struct EvaluationEngine<E: Engine>"
+    ],
+    "finding": "HyperKZG commitment and evaluation modules require separate pairing-based assumption review."
+  },
+  {
+    "repo": "microsoft/Nova",
+    "commit": "01b1e2d662a847ed7029770ecbaf6687398899dd",
+    "path": "src/provider/mercury.rs",
+    "blob": "8ea07e32919f893efd023c7997ee92c09137770c",
+    "anchors": [
+      "E::GE::pairing(&ll.into_inner(), &lr)"
+    ],
+    "finding": "Mercury verification explicitly checks pairing equations; curve dependence survives setup choice."
+  },
+  {
+    "repo": "Plonky3/Plonky3",
+    "commit": "0d803737b681774186cd283b1fd2d8e493655c82",
+    "path": "uni-stark/src/verifier.rs",
+    "blob": "074775a7b31757a56e61164511843293594e11e5",
+    "anchors": [
+      "config.initialise_challenger()",
+      "pcs.verify_with_preprocessing(claims, opening_proof, challenger, preprocessed_index)"
+    ],
+    "finding": "STARK verifier uses config-selected PCS/challenger. Generic implementation cannot establish PQ status of deployed configuration."
+  },
+  {
+    "repo": "Plonky3/Plonky3",
+    "commit": "0d803737b681774186cd283b1fd2d8e493655c82",
+    "path": "fri/src/verifier.rs",
+    "blob": "1caf54815d139112d9d850d46e3274756c04c4d6",
+    "anchors": [
+      "use p3_commit::{CommitmentOpening, MatrixOpening, Mmcs, PointOpening};",
+      "FriMmcs: Mmcs<Challenge>"
+    ],
+    "finding": "FRI depends on concrete commitment backend, transcript and parameters; audit their instantiation."
+  },
+  {
+    "repo": "risc0/risc0",
+    "commit": "83ce70900394ccbbde0c50796f5da1bcb01dd850",
+    "path": "risc0/zkvm/src/receipt/groth16.rs",
+    "blob": "8443e269ed8cacb5b70be458722c3546f9340d76",
+    "anchors": [
+      "params.bn254_control_id",
+      "&params.verifying_key"
+    ],
+    "finding": "Groth16 receipt route depends on BN254 verifier. Post-quantum policy must reject this route."
+  },
+  {
+    "repo": "risc0/risc0",
+    "commit": "83ce70900394ccbbde0c50796f5da1bcb01dd850",
+    "path": "risc0/zkvm/src/receipt/succinct.rs",
+    "blob": "356161d9e83242d8f81a91d1a0156db33f538361",
+    "anchors": [
+      ".get(&self.hashfn)",
+      "risc0_zkp::verify::verify(&CIRCUIT, suite, &self.seal, check_code)?"
+    ],
+    "finding": "Succinct route selects hash suite and verifies control inclusion and proof; verify concrete suite, recursion and receipt dispatch policy."
+  }
+]

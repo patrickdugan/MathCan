@@ -1,0 +1,58 @@
+[
+  {
+    "repo": "patrickdugan/SatsHedgeZero",
+    "commit": "a852b320f0a9940b6ba23607537f4e4192197979",
+    "path": "crates/shz-oracle/src/frost.rs",
+    "blob": "37d208e660c7453d988bc47ced86010f10b5971a",
+    "anchors": [
+      "use k256::{",
+      "pub fn threshold_sign_digit(",
+      "bip340_verify(&self.group_pubkey_x, &msg, &sig)?;"
+    ],
+    "finding": "Threshold Schnorr remains curve-dependent. Replace authorization and durable event signing together."
+  },
+  {
+    "repo": "patrickdugan/SatsHedgeZero",
+    "commit": "a852b320f0a9940b6ba23607537f4e4192197979",
+    "path": "crates/shz-nova-bitvm/src/bridge.rs",
+    "blob": "00a5d49f4d3fc2592f0ec4ef0d31a54b4badf4fb",
+    "anchors": [
+      "pub fn build_bitvm3_settlement_statement(",
+      "b\"unpinned-native-only-v0\""
+    ],
+    "finding": "Demo uses explicit unpinned verifier placeholder; reject demo material at any production proof boundary."
+  },
+  {
+    "repo": "patrickdugan/SatsHedgeZero",
+    "commit": "a852b320f0a9940b6ba23607537f4e4192197979",
+    "path": "crates/shz-nova-bitvm/src/nova.rs",
+    "blob": "6677cca6be65783e5850e30c237b0b8f712b9501",
+    "anchors": [
+      "pub struct NovaExpectedStatement",
+      "out-of-process"
+    ],
+    "finding": "Expected statement preparation does not establish external verifier security."
+  },
+  {
+    "repo": "patrickdugan/SatsHedgeZero",
+    "commit": "a852b320f0a9940b6ba23607537f4e4192197979",
+    "path": "crates/shz-nova-bitvm/src/bitvm3.rs",
+    "blob": "2ebdf87247e13651c85b57406dfcdc0b2a94b7ef",
+    "anchors": [
+      "pub struct UtxoRefL2SettlementStatementV0",
+      "pub fn public_inputs_be("
+    ],
+    "finding": "Groth16 statement codec, not independent PQ verifier."
+  },
+  {
+    "repo": "patrickdugan/SatsHedgeZero",
+    "commit": "a852b320f0a9940b6ba23607537f4e4192197979",
+    "path": "crates/shz-nova-bitvm/src/secq_claim.rs",
+    "blob": "c44fd91e192a3ec64b51afb408275218b2e0e1af",
+    "anchors": [
+      "verify_bip340(pubkey_x, message, signature)?;",
+      "pub fn verify_against_row_slot("
+    ],
+    "finding": "Statement itself authenticates BIP340; changing the outer proof cannot rescue forged inner authorizations."
+  }
+]
